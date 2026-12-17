@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@abw/badger-css':
-        specifier: ^1.2.8
-        version: 1.2.8
+        specifier: ^2.0.0
+        version: 2.0.0
       '@abw/badger-form':
         specifier: 1.2.0-alpha-3
         version: 1.2.0-alpha-3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -339,6 +339,9 @@ packages:
   '@abw/badger-css@1.2.8':
     resolution: {integrity: sha512-psFeElbGSppYLmibucVGuK/FW5RT94MEMiz2iHvKnTaAZVeg+sYrAoaFvuIoZbDBZrGmqiaM3lbxmKO9H+2YVg==}
     hasBin: true
+
+  '@abw/badger-css@2.0.0':
+    resolution: {integrity: sha512-fcSgn0+EXAEA6ByVvEc0EvRE8K5mpiWfUvY8d9FqAfvdLZ1PfQGA8yxRhD/9YKSdFW9c2b2LCqcqTmBY7EBkKA==}
 
   '@abw/badger-filesystem@1.3.3':
     resolution: {integrity: sha512-9PfHmhWlow92UezeO64kqEcre/X9RJSsK+IDBKM73JhjagSR/x2qWAKPIKDqjerdRKl3yjrZMw/CUYwyIlQPTQ==}
@@ -2945,6 +2948,8 @@ snapshots:
       '@abw/badger': 1.5.1
       '@abw/badger-filesystem': 1.3.3
       '@abw/badger-utils': 1.2.7
+
+  '@abw/badger-css@2.0.0': {}
 
   '@abw/badger-filesystem@1.3.3':
     dependencies:

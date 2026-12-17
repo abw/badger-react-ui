@@ -48,7 +48,7 @@
     "url": "https://github.com/abw/badger-react-ui/issues"
   },
   "dependencies": {
-    "@abw/badger-css": "^1.2.8",
+    "@abw/badger-css": "^2.0.0",
     "@abw/badger-form": "1.2.0-alpha-3",
     "@abw/badger-icon": "^1.0.3",
     "@abw/badger-maths": "^0.0.1",
