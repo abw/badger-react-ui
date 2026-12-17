@@ -1,9 +1,9 @@
 /// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
 import svgr             from 'vite-plugin-svgr'
-import tsconfigPaths    from 'vite-tsconfig-paths'
 import react            from '@vitejs/plugin-react'
 import define           from  './vite.defs.js'
+import aliases          from './aliases.js'
 import copy             from 'rollup-plugin-copy'
 import dts              from 'vite-plugin-dts'
 import pkg              from './package.json' with { type: 'json' }
@@ -25,10 +25,12 @@ const globalName = (id: string) => ({
   .join('')
 
 export default defineConfig({
+  resolve: {
+    alias: aliases
+  },
   plugins: [
     react(),
     svgr(),
-    tsconfigPaths({ loose: true }),
     dts({
       tsconfigPath: './tsconfig.json',
       exclude: [

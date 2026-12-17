@@ -64,6 +64,6 @@ See `src/components/Button/` for a simple example.
 - No semicolons, single quotes, 2-space indent, LF, no final newline.
 - Imports are often column-aligned; follow the surrounding file.
 - Path aliases (`@/src/*`, `@/components/*`, `@/test/*`, ...) are defined in
-  `tsconfig.json`; Vite reads them with `vite-tsconfig-paths`.
+  `tsconfig.json` and mirrored in `aliases.js` for Vite; keep the two in step.
 - Tests use vitest and Testing Library: `test('should ...', ...)`, importing
   from `@/src/index`.

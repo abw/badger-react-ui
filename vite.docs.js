@@ -1,8 +1,8 @@
 import { defineConfig } from 'vite'
 import svgr             from 'vite-plugin-svgr'
-import tsconfigPaths    from 'vite-tsconfig-paths'
 import react            from '@vitejs/plugin-react'
 import define           from  './vite.defs.js'
+import aliases          from './aliases.js'
 import mdx              from '@mdx-js/rollup'
 import rehypeCodeProps  from 'rehype-mdx-code-props'
 import fs               from 'node:fs'
@@ -13,6 +13,9 @@ const https = {
 }
 
 export default defineConfig({
+  resolve: {
+    alias: aliases
+  },
   plugins: [
     {
       enforce: 'pre',
@@ -25,7 +28,6 @@ export default defineConfig({
       include: /\.(jsx|mdx)$/
     }),
     svgr(),
-    tsconfigPaths({ root: '../', loose: true })
   ],
   root: 'web',
   base: '/badger-react-ui',
