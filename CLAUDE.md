@@ -8,11 +8,8 @@ See README.md for usage, TYPESCRIPT.md for the port, TODO.md for open ideas.
 The `ts` branch ports the library from JavaScript to TypeScript, with cleanup.
 It will be a new major release, so some breaking differences are acceptable.
 
-- Prefer `@abw/react-model` over `@abw/react-context` (better with TypeScript).
-- Still on `react-context`: the Range, Search and Pager contexts and
-  `src/context/{Dropdown,Menu,Visible}`.
-- Already on `react-model`: Select, MultiSelect, Dropdown, DropdownMenu,
-  Details, DataTable.
+- Contexts use `@abw/react-model`. The move from `@abw/react-context` is
+  complete and that dependency has been removed.
 - TYPESCRIPT.md holds the component checklist and open questions. Update it as
   work is completed.
 

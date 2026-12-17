@@ -1,5 +1,5 @@
 import { RenderableValue } from '@/src/utils'
-import { ContextConstructorProps, ContextProps } from '@abw/react-context'
+import { DebugOptions } from '@/src/utils/debug'
 
 export type SearchResult = RenderableValue & {
   id?: string | number
@@ -7,7 +7,8 @@ export type SearchResult = RenderableValue & {
 }
 export type SearchResults = Array<SearchResult> | null
 
-export type SearchProps = ContextProps<{
+export type SearchProps = DebugOptions & {
+  children?: React.ReactNode
   onSearch: SearchOnSearch
   value?: SearchResult
   initialValue?: string
@@ -46,7 +47,7 @@ export type SearchProps = ContextProps<{
   Result?: SearchResultType
   NoResults?: SearchNoResultsType
   Error?: SearchErrorType
-}>
+}
 
 export type SearchState = {
   search?: string
@@ -68,15 +69,19 @@ export type SearchActions = {
   selectResult: (value: SearchResult) => void
   setCursor: (cursor: number) => void
   selectCursor: () => void
-  resultsRef: (ref: HTMLDivElement) => void
-  activeRef: (ref: HTMLDivElement) => void
+  resultsRef: (ref: HTMLDivElement | null) => void
+  activeRef: (ref: HTMLDivElement | null) => void
   clear: () => void
   reset: () => void
-  // Hack - this is defined in the config / replacement for defaultProps so
-  // that typescript doesn't try to blag consumers into thinking it may be
-  // undefined
-  displayResult: SearchResultRender,
 }
+
+// Everything that is made available to consumers of the context
+export type SearchRenderProps =
+  Omit<SearchProps, 'value' | 'onFocus' | 'onBlur'> &
+  SearchState &
+  SearchActions & {
+    displayResult: SearchResultRender
+  }
 
 export type SearchResultRender = (result: SearchResult) => string
 
@@ -86,14 +91,12 @@ export type SearchResultProps = {
   onMouseEnter: React.MouseEventHandler
 }
 
-export type SearchConstructorProps = ContextConstructorProps<
-  SearchProps,
-  SearchState,
-  SearchActions
->
+// Passed to onSearch(), onLoad() and onUnload() to allow the search to be
+// controlled programmatically
+export type SearchHandle = Pick<SearchActions, 'clear' | 'reset'>
 
-export type SearchOnSearch = (input: string, search: React.Component) => SearchResult[] | Promise<SearchResult[]>
-export type SearchThisCallback = (search: React.Component) => void
+export type SearchOnSearch = (input: string, search: SearchHandle) => SearchResult[] | Promise<SearchResult[]>
+export type SearchThisCallback = (search: SearchHandle) => void
 export type SearchResultCallback = (result: SearchResult) => void
 export type SearchContentType = React.FC
 export type SearchInputType = React.FC

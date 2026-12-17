@@ -1,15 +1,14 @@
 import { hasValue } from '@abw/badger-utils'
-import { Generator } from '@abw/react-context'
+import { Model } from '@abw/react-model'
 import { PagerContextProps, PagerContextRenderProps } from './types'
 
-const PagerContext = Generator<PagerContextProps, PagerContextRenderProps>(
+export const PagerContext = Model<PagerContextProps, PagerContextRenderProps>(
   ({
     page=0,
     pages,
     buttonClass='outline',
     pageClass=buttonClass,
     currentPageClass='solid',
-    render,
     ...props
   }) => {
     const firstPage   = 0
@@ -22,7 +21,7 @@ const PagerContext = Generator<PagerContextProps, PagerContextRenderProps>(
     const nextPage    = page < lastPage ? page + 1 : null
     const nextPageNo  = hasValue(nextPage) ? nextPage + 1 : null
 
-    return render({
+    return {
       page, pageNo,
       firstPage, firstPageNo,
       lastPage, lastPageNo,
@@ -33,9 +32,12 @@ const PagerContext = Generator<PagerContextProps, PagerContextRenderProps>(
       pageClass,
       currentPageClass,
       ...props
-    })
+    }
   }
 )
 
-export const usePager = PagerContext.Use
+export const {
+  Use: usePager
+} = PagerContext
+
 export default PagerContext

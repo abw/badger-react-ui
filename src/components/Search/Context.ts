@@ -1,27 +1,15 @@
-import { Context, Generator, WithRequiredFrom } from '@abw/react-context'
+import { Model } from '@abw/react-model'
 import { ARROW_DOWN, ARROW_UP, BLANK, ENTER, ESCAPE } from '@/src/constants'
-import { debounce, DebounceFunction, doNothing, hasValue, sleep } from '@abw/badger-utils'
-import { defaultRenderer, errorMessage, scrollParentChild } from '@/src/utils/index'
-import { ChangeEvent } from 'react'
+import { debounce, doNothing, hasValue, sleep } from '@abw/badger-utils'
+import { debugFunction, defaultRenderer, errorMessage, scrollParentChild } from '@/src/utils/index'
+import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
 import {
   SearchProps, SearchState, SearchResult, SearchResults,
-  SearchThisCallback, SearchResultCallback, SearchActions, SearchConstructorProps,
-  SearchResultRender,
+  SearchRenderProps, SearchHandle, SearchResultRender,
 } from './types'
 
-const defaultSearchProps = {
-  minLength: 2,
-  debounceTime: 500,
-  onLoad: doNothing as SearchThisCallback,
-  onUnload: doNothing as SearchThisCallback,
-  onFocus: doNothing,
-  onBlur: doNothing,
-  onClear: doNothing,
-  onReset: doNothing,
-  onSelect: doNothing as SearchResultCallback,
-  displayValue: defaultRenderer('displayValue') as SearchResultRender,
-  displayResult: defaultRenderer('displayResult') as SearchResultRender,
-}
+const defaultDisplayValue  = defaultRenderer('displayValue') as SearchResultRender
+const defaultDisplayResult = defaultRenderer('displayResult') as SearchResultRender
 
 const inactiveState = {
   searching:  false,
@@ -31,300 +19,282 @@ const inactiveState = {
   cursor:     undefined,
 }
 
-type SearchConfigProps = WithRequiredFrom<
-  SearchProps,
-  typeof defaultSearchProps
->
-
-class SearchContext extends Context<
-  SearchProps,
-  SearchState,
-  SearchActions
-> {
-  static debug        = false
-  static debugPrefix  = 'Search > '
-  static debugColor   = 'MediumVioletRed'
-  static initialState = {
-    value: '',
-    searching: false,
-  }
-  static initialProps = {
-    value: 'initialValue',
-  }
-  static defaultProps = defaultSearchProps
-  //static actions = [
-  //  'onFocus', 'onBlur', 'onChange', 'onKeyDown',
-  //  'reset', 'clear', 'selectResult', 'setCursor', 'selectCursor',
-  //  'resultsRef', 'activeRef',
-  //]
-
-  config: SearchConfigProps
-  mounted?: boolean
-  startSearch: DebounceFunction
-  _resultsRef?: HTMLDivElement
-
-  constructor(props: SearchConstructorProps) {
-    super(props)
-    this.config = {
-      ...defaultSearchProps,
-      ...props
+export const SearchContext = Model<SearchProps, SearchRenderProps>(
+  props => {
+    const config = {
+      ...props,
+      minLength:     props.minLength     ?? 2,
+      debounceTime:  props.debounceTime  ?? 500,
+      displayValue:  props.displayValue  ?? defaultDisplayValue,
+      displayResult: props.displayResult ?? defaultDisplayResult,
     }
-    this.state = {
-      ...this.state,
-      ...this.valueState(),
-      searching: false,
-    }
-    this.startSearch = props.debounceTime
-      ? debounce(this.search.bind(this), props.debounceTime)
-      : this.search.bind(this)
-  }
-  initActions(): SearchActions {
-    return {
-      onFocus:      this.onFocus.bind(this),
-      onBlur:       this.onBlur.bind(this),
-      onChange:     this.onChange.bind(this),
-      onKeyDown:    this.onKeyDown.bind(this),
-      reset:        this.reset.bind(this),
-      clear:        this.clear.bind(this),
-      selectResult: this.selectResult.bind(this),
-      setCursor:    this.setCursor.bind(this),
-      selectCursor: this.selectCursor.bind(this),
-      resultsRef:   this.resultsRef.bind(this),
-      activeRef:    this.activeRef.bind(this),
-      // Hack
-      displayResult: this.props.displayResult || defaultSearchProps.displayResult
-    }
-  }
-  componentDidMount() {
-    this.mounted = true
-    this.config.onLoad(this)
-  }
-  componentWillUnmount() {
-    this.setState({ results: null })
-    this.mounted = false
-    this.config.onUnload(this)
-  }
-  componentDidUpdate(prevProps: SearchProps) {
-    if (this.props.value !== prevProps.value) {
-      this.debug(`value has changed from ${prevProps.value} to ${this.props.value}`)
-      this.setState(this.valueState())
-    }
-    this.config = {
-      ...defaultSearchProps,
-      ...this.props
-    }
-  }
-  valueState(value=this.props.value) {
-    const input = this.inputValue(value)
-    return { value, input }
-  }
+    const {
+      value: propsValue,
+      initialValue,
+      disabled,
+      minLength,
+      debounceTime,
+      displayValue,
+      onSearch,
+      onSelect = doNothing,
+      onClear  = doNothing,
+      onReset  = doNothing,
+    } = config
 
-  inputValue(value=this.props.value) {
-    return hasValue(value)
-      ? (this.config.displayValue(value) ?? BLANK)
-      : BLANK
-  }
+    const debug = debugFunction({
+      debug:       props.debug,
+      debugPrefix: props.debugPrefix ?? 'Search > ',
+      debugColor:  props.debugColor  ?? 'MediumVioletRed',
+    })
 
-  onFocus() {
-    this.debug(`onFocus()`)
-    this.setState(
-      { hasFocus: true },
-      this.props.onFocus
-    )
-  }
-  onBlur() {
-    this.debug(`onBlur()`)
-    this.setState(
-      { hasFocus: false },
-      this.props.onBlur
-    )
-    // Hack to hide result shortly after blur.  If we clear the results
-    // immediately, or only display the results when the component is focussed
-    // then the results disappear before an onClick has time to register.
-    sleep(500).then(() => this.clearResults())
-  }
+    const inputValue = (value?: SearchResult) =>
+      hasValue(value)
+        ? (displayValue(value) ?? BLANK)
+        : BLANK
 
-  onChange(event: ChangeEvent<HTMLInputElement>) {
-    const input = event.target.value
-    this.debug(`input: ${input}`)
-    if (input.length >= this.config.minLength) {
-      this.debug(`starting search: ${input}`)
-      this.setState(
-        { input },
-        this.startSearch
-      )
-    }
-    else {
-      this.setState({
-        input,
-        ...inactiveState
+    const [state, setState] = useState<SearchState>(
+      () => ({
+        value: propsValue,
+        input: inputValue(propsValue),
+        searching: false,
       })
+    )
+    const update = (changes: Partial<SearchState>) =>
+      setState( state => ({ ...state, ...changes }) )
+
+    // The debounced search runs some time after the input changes so it needs
+    // to read the latest input rather than the one captured in a closure
+    const inputRef = useRef(state.input)
+    const setInput = (input: string, changes: Partial<SearchState> = { }) => {
+      inputRef.current = input
+      update({ ...changes, input })
     }
-  }
 
-  onKeyDown(event: React.KeyboardEvent) {
-    this.debug(`onKeyDown(${event.key})`)
-    if (this.props.disabled) {
-      return
-    }
+    // detect when the value property has changed
+    const prevValue = useRef(propsValue)
+    useEffect(
+      () => {
+        if (propsValue !== prevValue.current) {
+          debug(`value has changed from ${prevValue.current} to ${propsValue}`)
+          prevValue.current = propsValue
+          setInput(inputValue(propsValue), { value: propsValue })
+        }
+      },
+      // Only the value property should trigger this
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      [propsValue]
+    )
 
-    const cursor = this.state.cursor || 0
-
-    switch (event.key) {
-      case ARROW_DOWN:
-        this.setCursor(cursor + 1)
-        break
-
-      case ARROW_UP:
-        this.setCursor(cursor - 1)
-        break
-
-      case ENTER:
-        this.selectCursor()
-        break
-
-      case ESCAPE:
-        this.reset()
-        break
-
-      default:
+    const search = async () => {
+      const input = inputRef.current ?? BLANK
+      if (input.length < minLength) {
+        debug(`search() cancelled - input is shorter than ${minLength}`)
         return
+      }
+      if (! onSearch) {
+        debug(`search() cancelled - no onSearch() handler defined`)
+        return
+      }
+      update({ search: input, searching: true, error: null })
+      try {
+        searchResults(
+          await onSearch(input, handle)
+        )
+      }
+      catch (e) {
+        update({
+          searching: false,
+          results: null,
+          error: errorMessage(e)
+        })
+      }
     }
-    event.preventDefault()
-  }
 
-  reset() {
-    this.debug('reset()')
-    const value = this.props.initialValue
-    const input = this.inputValue(value)
-    // this.debug(`reset() [input:${input}] from value: `, value)
-    this.setState(
-      {
-        value,
-        input,
-        error: null,
-        ...inactiveState,
-      },
-      this.props.onReset
-    )
-  }
-
-  clear() {
-    this.debug('clear()')
-    this.setState(
-      {
-        value: undefined,
-        error: null,
-        input: BLANK,
-        ...inactiveState,
-      },
-      this.props.onClear
-    )
-  }
-
-  search() {
-    const { input='' } = this.state
-    const { minLength, onSearch } = this.config
-    if (input.length < minLength) {
-      this.debug(`search() cancelled - input is shorter than ${minLength}`)
-      return
+    const searchResults = (results: SearchResults) => {
+      debug('searchResults()', results)
+      update({ results, searching: false, cursor: 0 })
     }
-    if (! onSearch) {
-      this.debug(`search() cancelled - no onSearch() handler defined`)
-      return
-    }
-    this.debug('onSearch: ', onSearch)
-    this.setState(
-      {
-        search:    input,
-        searching: true,
-        error:     null,
-      },
-      async () => {
-        try {
-          this.searchResults(
-            await onSearch(input, this)
-          )
-        }
-        catch (e) {
-          this.setState({
-            searching: false,
-            results: null,
-            error: errorMessage(e)
-          })
-        }
+
+    // The debounced function is only created once so it calls the latest
+    // search() function via a ref
+    const searchRef = useRef(search)
+    searchRef.current = search
+    const [startSearch] = useState(
+      () => {
+        const runSearch = () => { searchRef.current() }
+        return debounceTime
+          ? debounce(runSearch, debounceTime)
+          : runSearch
       }
     )
-  }
 
-  searchResults(results: SearchResults) {
-    this.debug('searchResults()', results)
-    this.setState({
-      results,
-      searching: false,
-      cursor: 0
-    })
-  }
+    const onFocus = () => {
+      debug(`onFocus()`)
+      update({ hasFocus: true })
+      props.onFocus?.()
+    }
 
-  selectResult(value: SearchResult) {
-    this.debug(`selectResult()`, value)
-    const input = this.inputValue(value)
-    this.setState(
-      {
-        value,
-        input,
-        ...inactiveState
+    const onBlur = () => {
+      debug(`onBlur()`)
+      update({ hasFocus: false })
+      props.onBlur?.()
+      // Hack to hide result shortly after blur.  If we clear the results
+      // immediately, or only display the results when the component is focussed
+      // then the results disappear before an onClick has time to register.
+      sleep(500).then(
+        () => update({ results: null, error: null })
+      )
+    }
+
+    const onChange = (event: ChangeEvent<HTMLInputElement>) => {
+      const input = event.target.value
+      debug(`input: ${input}`)
+      if (input.length >= minLength) {
+        debug(`starting search: ${input}`)
+        setInput(input)
+        startSearch()
+      }
+      else {
+        setInput(input, inactiveState)
+      }
+    }
+
+    const reset = () => {
+      debug('reset()')
+      // fall back to the value property if there is no initialValue
+      const value = initialValue ?? propsValue
+      setInput(
+        inputValue(value),
+        { value, error: null, ...inactiveState }
+      )
+      onReset()
+    }
+
+    const clear = () => {
+      debug('clear()')
+      setInput(BLANK, { value: undefined, error: null, ...inactiveState })
+      onClear()
+    }
+
+    const selectResult = (value: SearchResult) => {
+      debug(`selectResult()`, value)
+      setInput(inputValue(value), { value, ...inactiveState })
+      onSelect(value)
+    }
+
+    const setCursor = (cursor: number) => {
+      debug(`setCursor(${cursor})`)
+      setState(
+        state => {
+          const { results } = state
+          return {
+            ...state,
+            // handle cases where cursor is less than 0 or greater than the length
+            cursor: (results && results.length)
+              ? (cursor + results.length) % results.length
+              : undefined
+          }
+        }
+      )
+    }
+
+    const selectCursor = () => {
+      const { cursor, results } = state
+      if (results && results.length && hasValue(cursor)) {
+        selectResult(results[cursor])
+      }
+    }
+
+    const onKeyDown = (event: React.KeyboardEvent) => {
+      debug(`onKeyDown(${event.key})`)
+      if (disabled) {
+        return
+      }
+
+      const cursor = state.cursor || 0
+
+      switch (event.key) {
+        case ARROW_DOWN:
+          setCursor(cursor + 1)
+          break
+
+        case ARROW_UP:
+          setCursor(cursor - 1)
+          break
+
+        case ENTER:
+          selectCursor()
+          break
+
+        case ESCAPE:
+          reset()
+          break
+
+        default:
+          return
+      }
+      event.preventDefault()
+    }
+
+    // These refs must be stable so that the active item is only scrolled into
+    // view when it changes, not on every render
+    const resultsElement = useRef<HTMLDivElement | null>(null)
+    const resultsRef = useCallback(
+      (ref: HTMLDivElement | null) => {
+        resultsElement.current = ref
       },
-      () => this.config.onSelect(value)
+      []
     )
-  }
+    const activeRef = useCallback(
+      (ref: HTMLDivElement | null) => {
+        if (resultsElement.current && ref) {
+          scrollParentChild(resultsElement.current, ref)
+        }
+      },
+      []
+    )
 
-  setCursor(cursor: number) {
-    this.debug(`setCursor(${cursor})`)
-    const { results } = this.state
-    this.setState({
-      // handle cases where cursor is less than 0 or greater than the length
-      cursor: (results && results.length)
-        ? (cursor + results.length) % results.length
-        : undefined
-    })
-  }
-
-  selectCursor() {
-    const { cursor, results } = this.state
-    if (results && results.length && hasValue(cursor)) {
-      this.selectResult(results[cursor])
-    }
-  }
-
-  clearResults() {
-    if (this.mounted) {
-      this.setState({
-        results: null,
-        error:   null
+    // A stable handle which external code can hold on to, e.g. from onLoad(),
+    // that always calls the latest version of each function
+    const latest = useRef<SearchHandle>({ clear, reset })
+    latest.current = { clear, reset }
+    const [handle] = useState<SearchHandle>(
+      () => ({
+        clear: () => latest.current.clear(),
+        reset: () => latest.current.reset(),
       })
-    }
-  }
+    )
 
-  resultsRef(ref: HTMLDivElement){
-    this._resultsRef = ref
-  }
+    useEffect(
+      () => {
+        props.onLoad?.(handle)
+        return () => props.onUnload?.(handle)
+      },
+      // Only call these when the component is mounted and unmounted
+      // eslint-disable-next-line react-hooks/exhaustive-deps
+      []
+    )
 
-  activeRef(ref: HTMLDivElement | null) {
-    if (this._resultsRef && ref) {
-      scrollParentChild(this._resultsRef, ref)
-    }
-  }
-
-  getRenderProps() {
     return {
-      ...this.config,
-      ...this.state,
-      ...this.actions
+      ...config,
+      ...state,
+      onFocus,
+      onBlur,
+      onChange,
+      onKeyDown,
+      reset,
+      clear,
+      selectResult,
+      setCursor,
+      selectCursor,
+      resultsRef,
+      activeRef,
     }
   }
-}
+)
 
-const generated = Generator(SearchContext)
-export const useSearch = generated.Use
-export default generated
+export const {
+  Use: useSearch
+} = SearchContext
+
+export default SearchContext

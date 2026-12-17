@@ -200,9 +200,6 @@ importers:
       '@abw/badger-utils':
         specifier: ^1.2.7
         version: 1.2.7
-      '@abw/react-context':
-        specifier: ^3.0.1
-        version: 3.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/react-model':
         specifier: ^1.0.1
         version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

@@ -1,26 +1,15 @@
-import { Generator } from '@abw/react-context'
-import VisibleState  from '@/state/Visible'
+import { Model }    from '@abw/react-model'
+import VisibleState from '@/state/Visible'
 
 export type VisibleContextProps = {
   visible?: boolean
 }
 
-export const VisibleContext = Generator<
+export const VisibleContext = Model<
   VisibleContextProps,
   ReturnType<typeof VisibleState>
 >(
-  ({
-    render,
-    visible
-  }) => {
-    const { isVisible, setVisible, show, hide } = VisibleState({ visible })
-    return render({
-      isVisible,
-      setVisible,
-      show,
-      hide
-    })
-  }
+  ({ visible }) => VisibleState({ visible })
 )
 
 export const {

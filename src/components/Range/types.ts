@@ -1,8 +1,12 @@
 import { CSSProperties } from 'react'
 import { SelectProps } from '../Select/types'
-import { ContextConstructorProps, ContextProps, RenderChildren } from '@abw/react-context'
+import { RenderChildren } from '@abw/react-model'
+import { DebugOptions } from '@/src/utils/debug'
 
-export type RangeProps = ContextProps<{
+export type RangeProps = DebugOptions & {
+  children?: React.ReactNode
+  style?: CSSProperties
+
   value?: RangeValue
   min?: number | string
   max?: number | string
@@ -99,7 +103,7 @@ export type RangeProps = ContextProps<{
   ValueMax?: RangeValueMaxType
   ValueMin?: RangeValueMinType
   Values?: RangeValuesType
-}>
+}
 
 export type RangeState = {
   dragging?: RangeDragging
@@ -141,7 +145,7 @@ export type RangeActions = {
   onKeyDownMax: React.KeyboardEventHandler
   thumbsRef: (ref: HTMLElement | null) => void
   trackRef:  (ref: HTMLElement | null) => void
-  // This isn't an action but is added in by getRenderProps()
+  // These aren't actions but are also provided by the context
   normalToValue: (normal: number) => number
   rangeProps?: {
     className: string
@@ -164,10 +168,6 @@ export type RangeSubclassRenderProps = RangeRenderProps & {
 
 export type RangeRenderProps = RangeProps & RangeState & RangeActions
 export type RangeRenderPropsPrepare = (props: RangeSubclassRenderProps) => RangeRenderProps
-export type RangeConstructorProps = ContextConstructorProps<
-  RangeProps, RangeState, RangeActions
->
-
 export type RangeValue = number | [number, number] | { min: number, max: number }
 
 export type RangeOption = string | number

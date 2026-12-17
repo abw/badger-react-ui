@@ -11,15 +11,15 @@ export const rangeMinNormalClick: RangeNormalClick = (
   setMin(normal)
 
 export const rangeMinPrepareRenderProps: RangeRenderPropsPrepare = props => {
-  props.value     = props.maxValue
-  props.input     = props.maxInput
-  props.normal    = props.maxNormal
-  props.percent   = props.maxPercent
-  props.setValue  = props.setMaxValue
-  props.setInput  = props.setMaxInput
-  props.stepUp    = props.stepMaxUp
-  props.stepDown  = props.stepMaxDown
-  props.onDrag    = props.onDragMax
-  props.onKeyDown = props.onKeyDownMax
+  props.value     = props.minValue
+  props.input     = props.minInput
+  props.normal    = props.minNormal
+  props.percent   = props.minPercent
+  props.setValue  = props.setMinValue
+  props.setInput  = props.setMinInput
+  props.stepUp    = props.stepMinUp
+  props.stepDown  = props.stepMinDown
+  props.onDrag    = props.onDragMin
+  props.onKeyDown = props.onKeyDownMin
   return props
 }

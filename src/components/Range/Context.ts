@@ -1,14 +1,14 @@
-import { Generator, Context as Base, WithRequiredFrom } from '@abw/react-context'
-import { anyPropsChanged, classes, extractStyleProps } from '@/src/utils/index'
+import { Model } from '@abw/react-model'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { anyPropsChanged, classes, debugFunction, extractStyleProps } from '@/src/utils/index'
 import { doNothing, identity, splitList, sleep, hasValue } from '@abw/badger-utils'
 import { clamp, multiply, divide } from '@abw/badger-maths'
 import { ANY, ARROW_UP, ARROW_DOWN, ARROW_LEFT, ARROW_RIGHT } from '@/src/constants'
 import { displayValueFromOptions, initRange, rangeNormalClick } from './Utils'
 import { RANGE_DRAGGING_CLASS, RANGE_HAS_SCALE_CLASS } from './Constants.js'
 import {
-  RangeActions, RangeConstructorProps, RangeDragging, RangeEventListeners,
-  RangeNormalClick, RangeNormalToValue, RangeOnChange, RangeProps,
-  RangeQuantizer, RangeRenderPropsPrepare, RangeState, RangeValueToNormal
+  RangeDragging, RangeEventListeners, RangeOnChange, RangeProps, RangeQuantizer,
+  RangeRenderProps, RangeRenderPropsPrepare, RangeState
 } from './types'
 
 const WATCH_PROPS = splitList(
@@ -30,414 +30,383 @@ export const defaultRangeProps = {
   hasScaleClass: RANGE_HAS_SCALE_CLASS
 }
 
-class Context extends Base<
-  RangeProps,
-  RangeState,
-  RangeActions
-> {
-  static debug        = false
-  static debugPrefix  = 'Range > '
-  static debugColor   = 'rebeccapurple'
-  static actions = [
-    'trackRef',
-    'thumbsRef',
-    'setMinValue',
-    'setMaxValue',
-    'setValues',
-    'setMinInput',
-    'setMaxInput',
-    'stepMinUp',
-    'stepMaxUp',
-    'stepMinDown',
-    'stepMaxDown',
-    'onDragMin',
-    'onDragMax',
-    'onKeyDownMin',
-    'onKeyDownMax',
-    'onClick',
-  ]
+// Collect the properties and defaults into a single configuration object.
+// Explicitly undefined properties don't override the defaults.
+const rangeConfig = (props: RangeProps) => ({
+  ...defaultRangeProps,
+  ...Object.fromEntries(
+    Object.entries(props).filter(
+      ([, value]) => value !== undefined
+    )
+  )
+}) as RangeProps & typeof defaultRangeProps
 
-  config: WithRequiredFrom<
-    RangeProps,
-    typeof defaultRangeProps
-  >
-  normalClick: RangeNormalClick
-  quantize: RangeQuantizer
-  normalToValue: RangeNormalToValue
-  valueToNormal: RangeValueToNormal
-  lastChange?: [ number, number ]
-  windowEventListeners: RangeEventListeners
-  _trackRef?: HTMLElement
-  _thumbsRef?: HTMLElement
-  _thumbRef?: HTMLElement
-  // TODO
+// Initialise the state and the functions for converting values
+const initModel = (props: RangeProps) => {
+  const { normalToValue, valueToNormal, quantize, ...state } = initRange(props)
+  return {
+    helpers: {
+      normalToValue,
+      valueToNormal,
+      quantize: quantize as RangeQuantizer
+    },
+    state:   state as RangeState
+  }
+}
 
-  constructor(props: RangeConstructorProps) {
-    super(props)
-    this.config = {
-      ...defaultRangeProps,
-      ...props
-    }
-    const { normalToValue, valueToNormal, quantize, ...state } = initRange(this.config)
-    this.quantize = quantize
-    this.normalToValue = normalToValue
-    this.valueToNormal = valueToNormal
+export const RangeContext = Model<RangeProps, RangeRenderProps>(
+  props => {
+    const config = rangeConfig(props)
 
-    this.normalClick = this.config.normalClick
-    this.windowEventListeners = { }
-    this.state = {
-      ...this.state,
-      ...state,
-      minInput: state.minValue,
-      maxInput: state.maxValue,
-    }
-  }
+    const debug = debugFunction({
+      debug:       props.debug,
+      debugPrefix: props.debugPrefix ?? 'Range > ',
+      debugColor:  props.debugColor  ?? 'rebeccapurple',
+    })
 
-  componentDidUpdate(prevProps: RangeProps) {
-    if (anyPropsChanged(WATCH_PROPS, this.props, prevProps)) {
-      this.debug(`props have changed`)
-      const { normalToValue, valueToNormal, quantize, ...state } = initRange(this.props)
-      this.quantize = quantize
-      this.normalToValue = normalToValue
-      this.valueToNormal = valueToNormal
-      this.setState(state)
+    const [initial] = useState(() => initModel(config))
+
+    // Event handlers, e.g. when dragging a thumb, need to read and update the
+    // state immediately, so we keep it in a ref and copy it to a state
+    // variable to trigger a re-render when it changes
+    const stateRef = useRef(initial.state)
+    const [state, setState] = useState(initial.state)
+    const update = (changes: Partial<RangeState>) => {
+      stateRef.current = { ...stateRef.current, ...changes }
+      setState(stateRef.current)
     }
-  }
-  componentWillUnmount() {
-    this.debug(`unmount`)
-    this.removeAllWindowEventListeners()
-  }
-  addWindowEventListener(event: string, listener: EventListener) {
-    const eventListeners = this.windowEventListeners[event] ||= [ ]
-    window.addEventListener(event, listener)
-    eventListeners.push(listener)
-  }
-  removeWindowEventListener(event: string, listener: EventListener) {
-    const eventListeners = this.windowEventListeners[event] ||= [ ]
-    window.removeEventListener(event, listener)
-    const index = eventListeners.indexOf(listener)
-    if (index >= 0) {
-      this.debug(`removing existing ${event} window listener`)
-      this.debug(`had ${eventListeners.length} listeners`)
-      eventListeners.splice(index, 1)
-      this.debug(`now got ${eventListeners.length} listeners`)
-    }
-    else {
-      this.debug(`could not find cached ${event} listener to remove`)
-    }
-  }
-  removeAllWindowEventListeners() {
-    this.debug(`Removing all window event listeners`)
-    Object.entries(this.windowEventListeners).forEach(
-      ([event, listeners]) => {
-        this.debug(`Removing ${listeners.length} ${event} listeners`)
-        listeners.forEach(
-          listener => window.removeEventListener(event, listener)
-        )
+
+    // Likewise for the latest configuration and helper functions
+    const configRef = useRef(config)
+    configRef.current = config
+    const helpersRef = useRef(initial.helpers)
+
+    // Reinitialise when any of the properties that affect the state change
+    const prevProps = useRef(props)
+    useEffect(
+      () => {
+        const changed = anyPropsChanged(WATCH_PROPS, props, prevProps.current)
+        prevProps.current = props
+        if (changed) {
+          debug(`props have changed`)
+          const { helpers, state } = initModel(configRef.current)
+          helpersRef.current = helpers
+          update(state)
+        }
       }
     )
-    this.windowEventListeners = { }
-  }
 
-  minValueLimits(): [number, number] {
-    const { maxValue, min, max, minRange, maxRange } = this.state
-    return [
-      clamp(maxValue - maxRange, min, max),
-      clamp(maxValue - minRange, min, max)
-    ]
-  }
+    //-------------------------------------------------------------------------
+    // Setting values
+    //-------------------------------------------------------------------------
+    const lastChange = useRef<[number, number]>(undefined)
 
-  maxValueLimits(): [number, number] {
-    const { minValue, min, max, minRange, maxRange } = this.state
-    return [
-      clamp(minValue + minRange, min, max),
-      clamp(minValue + maxRange, min, max)
-    ]
-  }
+    const changed = () => {
+      const state = stateRef.current
+      const { minValue, maxValue } = state
+      const { onChange, onChangeValue } = configRef.current
+      onChange(minValue, maxValue, state)
+      const [ lastChangeMin, lastChangeMax ] = (lastChange.current || [ ])
+      if (minValue !== lastChangeMin || maxValue !== lastChangeMax) {
+        debug(`min and/or max value have changed, firing onChangeValue`)
+        onChangeValue(minValue, maxValue, state)
+        lastChange.current = [ minValue, maxValue ]
+      }
+    }
 
-  setMinInput(minInput: number) {
-    this.setState(
-      { minInput },
-      () => this.setMinValue(minInput)
-    )
-  }
+    const minValueLimits = (): [number, number] => {
+      const { maxValue, min, max, minRange, maxRange } = stateRef.current
+      return [
+        clamp(maxValue - maxRange, min, max),
+        clamp(maxValue - minRange, min, max)
+      ]
+    }
 
-  setMaxInput(maxInput: number) {
-    this.setState(
-      { maxInput },
-      () => this.setMaxValue(maxInput)
-    )
-  }
+    const maxValueLimits = (): [number, number] => {
+      const { minValue, min, max, minRange, maxRange } = stateRef.current
+      return [
+        clamp(minValue + minRange, min, max),
+        clamp(minValue + maxRange, min, max)
+      ]
+    }
 
-  setMinValue(minValue: number) {
-    minValue = this.quantize(minValue, ...this.minValueLimits())
-    const minNormal = this.valueToNormal(minValue)
-    const minPercent = multiply(minNormal, 100)
-    this.setState(
-      {
-        minNormal, minValue, minPercent
+    const updateMinValue = (value: number, limits = minValueLimits()) => {
+      const { quantize, valueToNormal } = helpersRef.current
+      const minValue = quantize(value, ...limits)
+      const minNormal = valueToNormal(minValue)
+      update({ minNormal, minValue, minPercent: multiply(minNormal, 100) })
+    }
+
+    const updateMaxValue = (value: number) => {
+      const { quantize, valueToNormal } = helpersRef.current
+      const maxValue = quantize(value, ...maxValueLimits())
+      const maxNormal = valueToNormal(maxValue)
+      update({ maxNormal, maxValue, maxPercent: multiply(maxNormal, 100) })
+    }
+
+    const setMinValue = (value: number) => {
+      updateMinValue(value)
+      changed()
+    }
+
+    const setMaxValue = (value: number) => {
+      updateMaxValue(value)
+      changed()
+    }
+
+    const setValues = (newMin: number, newMax: number) => {
+      // Both values are changing so the new minimum mustn't be limited by the
+      // old maximum.  It only has to leave room for minRange above it.
+      const { min, max, minRange } = stateRef.current
+      updateMinValue(newMin, [min, clamp(max - minRange, min, max)])
+      updateMaxValue(newMax)
+      changed()
+    }
+
+    const setMinInput = (minInput: number) => {
+      update({ minInput })
+      setMinValue(minInput)
+    }
+
+    const setMaxInput = (maxInput: number) => {
+      update({ maxInput })
+      setMaxValue(maxInput)
+    }
+
+    const setNormalisedMinValue = (normal: number) => {
+      const { normalToValue, valueToNormal } = helpersRef.current
+      const minValue = clamp(normalToValue(normal), ...minValueLimits())
+      const minNormal = valueToNormal(minValue)
+      const minPercent = parseFloat(multiply(100, minNormal).toFixed(2))        // FIXME
+      update({ minNormal, minValue, minPercent, minInput: minValue })
+      changed()
+    }
+
+    const setNormalisedMaxValue = (normal: number) => {
+      const { normalToValue, valueToNormal } = helpersRef.current
+      const maxValue = clamp(normalToValue(normal), ...maxValueLimits())
+      const maxNormal = valueToNormal(maxValue)
+      const maxPercent = parseFloat(multiply(100, maxNormal).toFixed(2))        // FIXME
+      update({ maxNormal, maxValue, maxPercent, maxInput: maxValue })
+      changed()
+    }
+
+    //-------------------------------------------------------------------------
+    // Stepping and keyboard control
+    //-------------------------------------------------------------------------
+    const stepSize = () => {
+      const { step } = stateRef.current
+      return step === ANY
+        ? 1
+        : step
+    }
+
+    const stepMinUp   = () => setMinInput(stateRef.current.minValue + stepSize())
+    const stepMaxUp   = () => setMaxInput(stateRef.current.maxValue + stepSize())
+    const stepMinDown = () => setMinInput(stateRef.current.minValue - stepSize())
+    const stepMaxDown = () => setMaxInput(stateRef.current.maxValue - stepSize())
+
+    const onKeyDown = (event: React.KeyboardEvent, down: () => void, up: () => void) => {
+      debug(`onKeyDown(${event.key})`)
+
+      switch (event.key) {
+        case ARROW_LEFT:
+        case ARROW_DOWN:
+          down()
+          break
+
+        case ARROW_RIGHT:
+        case ARROW_UP:
+          up()
+          break
+
+        default:
+          debug(`ignored key ${event.key}`)
+          return
+      }
+      event.preventDefault()
+    }
+
+    const onKeyDownMin = (event: React.KeyboardEvent) =>
+      onKeyDown(event, stepMinDown, stepMinUp)
+
+    const onKeyDownMax = (event: React.KeyboardEvent) =>
+      onKeyDown(event, stepMaxDown, stepMaxUp)
+
+    //-------------------------------------------------------------------------
+    // Dragging and clicking
+    //-------------------------------------------------------------------------
+    const thumbsElement = useRef<HTMLElement | null>(null)
+    const trackElement = useRef<HTMLElement | null>(null)
+    const thumbsRef = useCallback(
+      (ref: HTMLElement | null) => {
+        thumbsElement.current = ref
       },
-      () => this.onChange()
+      []
     )
-    return minValue
-  }
-
-  setMaxValue(maxValue: number) {
-    maxValue = this.quantize(maxValue, ...this.maxValueLimits())
-    const maxNormal = this.valueToNormal(maxValue)
-    const maxPercent = multiply(maxNormal, 100)
-    this.setState(
-      {
-        maxNormal, maxValue, maxPercent
+    const trackRef = useCallback(
+      (ref: HTMLElement | null) => {
+        trackElement.current = ref
       },
-      () => this.onChange()
+      []
     )
-    return maxValue
-  }
 
-  setValues(minValue: number, maxValue: number) {
-    this.setMinValue(minValue)
-    this.setMaxValue(maxValue)
-  }
+    const windowEventListeners = useRef<RangeEventListeners>({ })
 
-  setNormalisedMinValue(minNormal: number) {
-    const minValue = clamp(
-      this.normalToValue(minNormal),
-      ...this.minValueLimits()
-    )
-    minNormal = this.valueToNormal(minValue)
-    const minPercent = parseFloat(multiply(100, minNormal).toFixed(2))        // FIXME
-    this.setState(
-      {
-        minNormal, minValue, minPercent, minInput: minValue
+    const addWindowEventListener = (event: string, listener: EventListener) => {
+      const eventListeners = windowEventListeners.current[event] ||= [ ]
+      window.addEventListener(event, listener)
+      eventListeners.push(listener)
+    }
+
+    const removeWindowEventListener = (event: string, listener: EventListener) => {
+      const eventListeners = windowEventListeners.current[event] ||= [ ]
+      window.removeEventListener(event, listener)
+      const index = eventListeners.indexOf(listener)
+      if (index >= 0) {
+        debug(`removing existing ${event} window listener`)
+        eventListeners.splice(index, 1)
+      }
+      else {
+        debug(`could not find cached ${event} listener to remove`)
+      }
+    }
+
+    // Remove any remaining window event listeners when unmounted
+    useEffect(
+      () => () => {
+        Object.entries(windowEventListeners.current).forEach(
+          ([event, listeners]) => listeners.forEach(
+            listener => window.removeEventListener(event, listener)
+          )
+        )
+        windowEventListeners.current = { }
       },
-      () => this.onChange()
+      []
     )
-    return minValue
-  }
 
-  setNormalisedMaxValue(maxNormal: number) {
-    const maxValue = clamp(
-      this.normalToValue(maxNormal),
-      ...this.maxValueLimits()
-    )
-    maxNormal = this.valueToNormal(maxValue)
-    const maxPercent = parseFloat(multiply(100, maxNormal).toFixed(2))        // FIXME
-    this.setState(
-      {
-        maxNormal, maxValue, maxPercent, maxInput: maxValue
-      },
-      () => this.onChange()
-    )
-    return maxValue
-  }
-
-  step() {
-    const step = this.state.step
-    return step === ANY
-      ? 1
-      : step
-  }
-
-  stepMinUp() {
-    const newValue = this.state.minValue + this.step()
-    this.setMinInput(newValue)
-  }
-
-  stepMaxUp() {
-    const newValue = this.state.maxValue + this.step()
-    this.setMaxInput(newValue)
-  }
-
-  stepMinDown() {
-    const newValue = this.state.minValue - this.step()
-    this.setMinInput(newValue)
-  }
-
-  stepMaxDown() {
-    const newValue = this.state.maxValue - this.step()
-    this.setMaxInput(newValue)
-  }
-
-  thumbsRef(ref: HTMLElement){
-    this._thumbsRef = ref
-  }
-
-  trackRef(ref: HTMLElement){
-    this._trackRef = ref
-  }
-
-  onKeyDown(event: KeyboardEvent, down: () => void, up: () => void) {
-    this.debug(`onKeyDown(${event.key})`)
-
-    switch (event.key) {
-      case ARROW_LEFT:
-      case ARROW_DOWN:
-        down()
-        break
-
-      case ARROW_RIGHT:
-      case ARROW_UP:
-        up()
-        break
-
-      default:
-        this.debug(`ignored key ${event.key}`)
+    const onDrag = (e: React.PointerEvent, control: string, set: (value: number) => void) => {
+      const thumb = e.target as HTMLElement
+      if (! thumb) {
         return
-    }
-    event.preventDefault()
-  }
+      }
+      if (! thumbsElement.current) {
+        console.error('No thumbsRef.  Did you forget to set it in Thumbs?')
+        return
+      }
+      const { clientX } = e
+      const { left: thumbLeft, width: thumbWidth } = thumb.getBoundingClientRect()
+      const thumbMid = thumbLeft + (thumbWidth / 2)
+      const thumbOffset = thumbLeft - clientX
+      const { left: thumbsLeft, width: thumbsWidth } = thumbsElement.current.getBoundingClientRect()
+      const dragging: RangeDragging = {
+        initialX: clientX,
+        thumbLeft,
+        thumbMid,
+        thumbOffset,
+        control,
+        thumbsLeft,
+        thumbsWidth,
+        thumbPos: (thumbMid - thumbsLeft) * 100 / thumbsWidth
+      }
 
-  onKeyDownMin(event: KeyboardEvent) {
-    this.onKeyDown(
-      event,
-      () => this.stepMinDown(),
-      () => this.stepMinUp(),
-    )
-  }
+      debug('drag start: ', dragging)
+      update({ dragging })
 
-  onKeyDownMax(event: KeyboardEvent) {
-    this.onKeyDown(
-      event,
-      () => this.stepMaxDown(),
-      () => this.stepMaxUp(),
-    )
-  }
-
-  onDrag(e: MouseEvent, control: string, set: (value: number) => void) {
-    const thumb = e.target as HTMLElement
-    if (! thumb) {
-      return
-    }
-    if (! this._thumbsRef) {
-      console.error('No thumbsRef.  Did you forget to set it in Thumbs?')
-      return
-    }
-    const { clientX } = e
-    const { left: thumbLeft, width: thumbWidth } = thumb.getBoundingClientRect()
-    const thumbMid = thumbLeft + (thumbWidth / 2)
-    const thumbOffset = thumbLeft - clientX
-    const { left: thumbsLeft, width: thumbsWidth } = this._thumbsRef.getBoundingClientRect()
-    const dragging: RangeDragging = {
-      initialX: clientX,
-      thumbLeft,
-      thumbMid,
-      thumbOffset,
-      control,
-      thumbsLeft,
-      thumbsWidth,
-      thumbPos: (thumbMid - thumbsLeft) * 100 / thumbsWidth
-    }
-
-    this.debug('drag start: ', dragging)
-    this.setState({ dragging })
-
-    const mouseMove = (e: MouseEvent) => {
-      e.preventDefault()
-      const offset = e.clientX - dragging.initialX
-      const newX = clamp(dragging.thumbMid + offset - dragging.thumbsLeft, 0, dragging.thumbsWidth)
-      this.debug(`drag`)
-      set(
-        divide(newX, dragging.thumbsWidth)
+      const mouseMove = (e: MouseEvent) => {
+        e.preventDefault()
+        const offset = e.clientX - dragging.initialX
+        const newX = clamp(dragging.thumbMid + offset - dragging.thumbsLeft, 0, dragging.thumbsWidth)
+        debug(`drag`)
+        set(
+          divide(newX, dragging.thumbsWidth)
+        )
+      }
+      const removePointerUp = (e: MouseEvent) => {
+        e.preventDefault()
+        e.stopPropagation()
+        debug(`drag end`)
+        removeWindowEventListener('pointermove', mouseMove as EventListener)
+        removeWindowEventListener('pointerup', removePointerUp as EventListener)
+        sleep(configRef.current.dragTimeout).then(
+          () => update({ dragging: undefined })
+        )
+      }
+      addWindowEventListener(
+        'pointermove',
+        mouseMove as EventListener
+      )
+      addWindowEventListener(
+        'pointerup',
+        removePointerUp as EventListener
       )
     }
-    const removePointerUp = (e: MouseEvent) => {
-      e.preventDefault()
-      e.stopPropagation()
-      this.debug(`drag end`)
-      this.removeWindowEventListener('pointermove', mouseMove as EventListener)
-      this.removeWindowEventListener('pointerup', removePointerUp as EventListener)
-      sleep(this.config.dragTimeout).then(
-        () => this.setState({ dragging: undefined })
+
+    const onDragMin = (e: React.PointerEvent) =>
+      onDrag(e, 'min', setNormalisedMinValue)
+
+    const onDragMax = (e: React.PointerEvent) =>
+      onDrag(e, 'max', setNormalisedMaxValue)
+
+    const onClick = (e: React.MouseEvent) => {
+      const track = trackElement.current
+      if (! track) {
+        console.error('No trackRef.  Did you forget to set it in Track?')
+        return
+      }
+      if (stateRef.current.dragging) {
+        debug('Just finished dragging... ignoring click')
+        return
+      }
+      const { clientX: clickX } = e
+      const { left: trackLeft, width: trackWidth } = track.getBoundingClientRect()
+      const normal = (clickX - trackLeft) / trackWidth
+      const { minNormal, maxNormal } = stateRef.current
+      debug(`click at ${clickX} from ${trackLeft} with width ${trackWidth}: ${normal}`)
+
+      // Delegate to custom function which can be switch using the normalClick
+      // property so that RangeMin and RangeMax can change the behaviour.  It's
+      // a bit of a hack but easier than subclasses the whole context.
+      configRef.current.normalClick(
+        normal, minNormal, maxNormal,
+        setNormalisedMinValue,
+        setNormalisedMaxValue,
       )
     }
-    this.addWindowEventListener(
-      'pointermove',
-      mouseMove as EventListener
-    )
-    this.addWindowEventListener(
-      'pointerup',
-      removePointerUp as EventListener
-    )
-    /*
-    this.addWindowEventListener(
-      'pointercancel',
-      removePointerUp
-    )
-    */
-  }
 
-  onDragMin(e: MouseEvent) {
-    this.onDrag(
-      e, 'min',
-      value => this.setNormalisedMinValue(value)
-    )
-  }
+    //-------------------------------------------------------------------------
+    // Properties shared with consumers
+    //-------------------------------------------------------------------------
+    const context = {
+      ...config,
+      ...state,
+      setValues,
+      setMinValue,
+      setMaxValue,
+      setMinInput,
+      setMaxInput,
+      stepMinUp,
+      stepMaxUp,
+      stepMinDown,
+      stepMaxDown,
+      onClick,
+      onDragMin,
+      onDragMax,
+      onKeyDownMin,
+      onKeyDownMax,
+      thumbsRef,
+      trackRef,
+    } as RangeRenderProps
 
-  onDragMax(e: MouseEvent) {
-    this.onDrag(
-      e, 'max',
-      value => this.setNormalisedMaxValue(value)
-    )
-  }
-
-  onClick(e: MouseEvent) {
-    const track = this._trackRef
-    if (! track) {
-      console.error('No trackRef.  Did you forget to set it in Track?')
-      return
-    }
-    if (this.state.dragging) {
-      this.debug('Just finished dragging... ignoring click')
-      return
-    }
-    const { clientX: clickX } = e
-    const { left: trackLeft, width: trackWidth } = track.getBoundingClientRect()
-    const normal = (clickX - trackLeft) / trackWidth
-    const { minNormal, maxNormal } = this.state
-    this.debug(`click at ${clickX} from ${trackLeft} with width ${trackWidth}: ${normal}`)
-
-    // Delegate to custom function which can be switch using the normalClick
-    // property so that RangeMin and RangeMax can change the behaviour.  It's
-    // a bit of a hack but easier than subclasses the whole context.
-    this.normalClick(
-      normal, minNormal, maxNormal,
-      normal => this.setNormalisedMinValue(normal),
-      normal => this.setNormalisedMaxValue(normal),
-    )
-  }
-
-  onChange() {
-    const { minValue, maxValue } = this.state
-    this.config.onChange(minValue, maxValue, this.state)
-    const [ lastChangeMin, lastChangeMax ] = (this.lastChange || [ ])
-    if (minValue !== lastChangeMin || maxValue !== lastChangeMax) {
-      this.debug(`min and/or max value have changed, firing onChangeValue`)
-      this.config.onChangeValue(minValue, maxValue, this.state)
-      this.lastChange = [ minValue, maxValue ]
-    }
-  }
-  getRenderProps() {
-    type ConfigProps= WithRequiredFrom<
-      RangeProps,
-      typeof defaultRangeProps
-    >
-    type ContextProps = ConfigProps & RangeState & RangeActions
-
-    const context: ContextProps = {
-      ...this.config,
-      ...this.state,
-      ...this.actions
-    }
     const {
       minNormal, maxNormal, minPercent, maxPercent,
       className, rangeClass,
       showScale, dragging, color, size,
       draggingClass = RANGE_DRAGGING_CLASS,
-      hasScaleClass,
+      hasScaleClass = RANGE_HAS_SCALE_CLASS,
     } = context
-    context.quantize = this.quantize
-    context.normalToValue = this.normalToValue
+    context.quantize = helpersRef.current.quantize
+    context.normalToValue = helpersRef.current.normalToValue
     context.rangeProps = {
       className: classes(
         rangeClass,
@@ -451,7 +420,7 @@ class Context extends Base<
       ),
       style: extractStyleProps(
         { },
-        this.props,
+        props,
         {
           '--min-position': minNormal,
           '--max-position': maxNormal,
@@ -460,15 +429,15 @@ class Context extends Base<
         }
       )
     }
-    return this.config.prepareRenderProps(context)
+    return config.prepareRenderProps(context)
   }
-}
+)
 
-export const RangeContext = Generator(Context)
 export const {
   Provider: RangeProvider,
   Consumer: RangeConsumer,
   Children: RangeChildren,
   Use:      useRange
 } = RangeContext
+
 export default RangeContext

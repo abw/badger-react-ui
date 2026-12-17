@@ -8,6 +8,7 @@ is acceptable.
 
 Wherever possible, we should replace `@abw/react-context` with `@abw/react-model`.
 The latter is better suited to Typescript.
+UPDATE: this is done and `@abw/react-context` is no longer a dependency.
 
 ## General Issues
 
@@ -83,8 +84,17 @@ as well as strings?
 
     [X] Convert DropdownMenu context to functional component and useTrigger / useCursor
     [X] Convert Select context to functional component
-    [ ] Convert Range context to functional component
-    [ ] Convert Search context to functional component
+    [X] Convert Pager context to use react-model
+    [X] Convert Visible context to use react-model
+    [X] Delete the unused Dropdown and Menu contexts
+    [X] Convert Range context to functional component
+        Changes to any property are now reflected (previously only the value,
+        limits and step were).  `setValues()` calls `onChange` once.
+        Removed the `RangeConstructorProps` type.
+    [X] Convert Search context to functional component
+        Breaking: `onSearch`, `onLoad` and `onUnload` are passed a handle with
+        only `clear()` and `reset()`, not the context object.
+        Removed the `SearchConstructorProps` type.
 
 ## Select Context
 

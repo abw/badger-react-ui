@@ -1,4 +1,3 @@
-// import { DropdownContextState } from '@/src/context/Dropdown'
 import { Placement } from '@floating-ui/react'
 import { WithIconsProps } from '../Icon'
 import { useTrigger, UseTriggerProps } from '@/src/hooks'
