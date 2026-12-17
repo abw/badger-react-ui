@@ -1,5 +1,14 @@
 # Notes for Typescript Migration
 
+The `ts` branch is a port from Javascript to Typescript with a cleanup
+along the way.
+
+This will form a new major release and some differences between versions
+is acceptable.
+
+Wherever possible, we should replace `@abw/react-context` with `@abw/react-model`.
+The latter is better suited to Typescript.
+
 ## General Issues
 
 Should we export all the sub-components, e.g. BadgePrefix, BadgeSuffix?
