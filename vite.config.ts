@@ -1,17 +1,34 @@
+/// <reference types="vitest/config" />
 import { defineConfig } from 'vite'
-import jsconfigPaths    from 'vite-jsconfig-paths'
 import svgr             from 'vite-plugin-svgr'
-import react            from '@vitejs/plugin-react-swc'
-// import react            from '@vitejs/plugin-react'
+import tsconfigPaths    from 'vite-tsconfig-paths'
+import react            from '@vitejs/plugin-react'
 import define           from  './vite.defs.js'
 import copy             from 'rollup-plugin-copy'
 import dts              from 'vite-plugin-dts'
+import pkg              from './package.json' with { type: 'json' }
+
+// Dependencies are installed alongside the library, so they're not bundled
+const externals = Object.keys({ ...pkg.dependencies, ...pkg.peerDependencies })
+const external  = (id: string) =>
+  externals.some( name => id === name || id.startsWith(`${name}/`) )
+
+// Global variable names for the UMD build, e.g. @abw/badger-utils => BadgerUtils
+const globalName = (id: string) => ({
+  'react':             'React',
+  'react-dom':         'ReactDOM',
+  'react/jsx-runtime': 'ReactJSXRuntime'
+})[id] ?? id
+  .replace(/^@(abw\/)?/, '')
+  .split(/[/-]/)
+  .map( word => word.charAt(0).toUpperCase() + word.slice(1) )
+  .join('')
 
 export default defineConfig({
   plugins: [
     react(),
     svgr(),
-    jsconfigPaths(),
+    tsconfigPaths({ loose: true }),
     dts({
       tsconfigPath: './tsconfig.json',
       exclude: [
@@ -29,14 +46,7 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['html'],
-      include: ['src/**'],
-      exclude: [
-        'src/components/Confirm/Modal.jsx',
-        'src/hooks/useContainer.jsx',
-        'src/hooks/useFloating.jsx',
-        'src/hooks/useRenderCount.jsx',
-        'src/hooks/useWindow.jsx',
-      ],
+      include: ['src/**/*.{js,jsx,ts,tsx}'],
     },
   },
   define,
@@ -45,21 +55,13 @@ export default defineConfig({
     sourcemap: true,
     lib: {
       entry: 'src/index.tsx',
-      name: '@abw/badger-react-ui',
+      name: 'BadgerReactUi',
       fileName: 'badger-react-ui',
     },
-    rollupOptions: {
-      external: [
-        'react',
-        'react-dom',
-        'react/jsx-runtime'
-      ],
+    rolldownOptions: {
+      external,
       output: {
-        globals: {
-          'react': 'react',
-          'react-dom': 'ReactDOM',
-          'react/jsx-runtime': 'react/jsx-runtime'
-        },
+        globals: globalName,
       },
       plugins: [
         copy({

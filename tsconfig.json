@@ -1,8 +1,8 @@
 {
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@/lib/*":        ["./lib/*"],
+      "tmp/*":          ["./tmp/*"],
       "@/src/*":        ["./src/*"],
       "@/styles/*":     ["./styles/*"],
       "@/components/*": ["./src/components/*"],
@@ -17,7 +17,7 @@
       "@/svg/*":        ["./web/svg/*"],
       "@/ui/*":         ["./web/ui/*"],
       "@/utils/*":      ["./web/utils/*"],
-      "@/test/*":       ["./test/*"],
+      "@/test/*":       ["./test/*"]
     },
     "target": "ES2020",
     "useDefineForClassFields": true,
@@ -38,8 +38,9 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
+    "forceConsistentCasingInFileNames": true,
+    "moduleDetection": "force"
   },
-  "include": ["src", "test", "web", "test/setup.ts"],
-  "exclude": ["tmp"],
-  "references": [{ "path": "./tsconfig.node.json" }],
+  "include": ["src", "test", "web"],
+  "exclude": ["tmp"]
 }

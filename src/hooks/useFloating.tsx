@@ -3,7 +3,8 @@ import {
   offset as fuiOffset,
   size,
   ElementRects,
-  Placement
+  Placement,
+  UseFloatingReturn
 } from '@floating-ui/react'
 import { isNumber } from '@abw/badger-utils'
 
@@ -71,7 +72,7 @@ export const floatingPlacement = ({
       : `${vertical}-start`
     )
 
-export const useFloating = (props: UseFloatingProps) =>
+export const useFloating = (props: UseFloatingProps): UseFloatingReturn =>
   useFUI({
     middleware: floatingMiddleware(props),
     placement: floatingPlacement(props)
