@@ -189,8 +189,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       '@abw/badger-form':
-        specifier: 1.2.0-alpha-3
-        version: 1.2.0-alpha-3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 2.0.0-alpha-1
+        version: 2.0.0-alpha-1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/badger-icon':
         specifier: ^1.0.3
         version: 1.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -201,8 +201,8 @@ importers:
         specifier: ^1.2.7
         version: 1.2.7
       '@abw/react-model':
-        specifier: ^1.0.1
-        version: 1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.0.2
+        version: 1.0.2(react@19.3.1)
       '@abw/react-one-louder':
         specifier: ^1.0.0
         version: 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -349,8 +349,8 @@ packages:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
 
-  '@abw/badger-form@1.2.0-alpha-3':
-    resolution: {integrity: sha512-YriX4eUQ5IqrZmr7el1ar6Azd/bOueHpgo04scNxBN6jq875BEqsy6JthC8DuF+I4RcNMWVkbgdByNdCyAFMHQ==}
+  '@abw/badger-form@2.0.0-alpha-1':
+    resolution: {integrity: sha512-k/rO6yu9jZGvmwOYG5ioXfTumzWclo9AT6ErOUu4mzBDr82URWM1XY4UK+HbtuYnH+KHKsHBmZESEWB0DXTfZA==}
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
@@ -392,11 +392,10 @@ packages:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
 
-  '@abw/react-model@1.0.1':
-    resolution: {integrity: sha512-8gd7JLGmFWVsUXLMRs2SUashKg9NMeOnvZtwpBLT/C8TnWLweUeMjIJ6KzD/+gaj8qqy+ysWt11Aui/Ft+qVXw==}
+  '@abw/react-model@1.0.2':
+    resolution: {integrity: sha512-1ogU38Z+q1Gkzfl1WIAM2HaJeijtJGy4xXGZe7UQZIVZ2zI5jk2ROUIh7/ZS7FA5IlOscPJrh408Wtyj6mg/Kg==}
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
-      react-dom: ^18.2.0 || ^19.0.0
 
   '@abw/react-night-and-day@1.0.0':
     resolution: {integrity: sha512-MFLvGLcBFM4wBuNNwya2bAsmeGJMDFsJRcDgb6MLAzD6EoT0F65W1K3KhQFn/3ysUq3COQ2GxogbNYvrMtH6ug==}
@@ -2959,9 +2958,9 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@abw/badger-form@1.2.0-alpha-3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@abw/badger-form@2.0.0-alpha-1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@abw/react-context': 3.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@abw/react-model': 1.0.2(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
@@ -3030,10 +3029,9 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@abw/react-model@1.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@abw/react-model@1.0.2(react@19.3.1)':
     dependencies:
       react: 19.3.1
-      react-dom: 19.3.1(react@19.3.1)
 
   '@abw/react-night-and-day@1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
