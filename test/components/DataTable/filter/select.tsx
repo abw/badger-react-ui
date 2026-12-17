@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { it, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { DataTable } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -68,7 +68,7 @@ async function selectOption(n: number, text: string, rows: string[]) {
 
   // Click on the first 'filter' control
   const filters = controls[0]
-  await act( () => user.click(filters) )
+  await user.click(filters)
 
   // There should be 2 <theads> in the table, the second containing the
   // filter inputs
@@ -90,7 +90,7 @@ async function selectOption(n: number, text: string, rows: string[]) {
   // Click on the select inputs to open it
   const inputs = select.querySelector('div.inputs') || fail('no inputs')
   expect(inputs).toBeDefined()
-  await act( () => user.click(inputs) )
+  await user.click(inputs)
   expect(select).toHaveClass('open')
 
   // There should now be a menu
@@ -106,7 +106,7 @@ async function selectOption(n: number, text: string, rows: string[]) {
   expect(item).toHaveTextContent(text)
 
   // Click on the item, and only some rows should be displayed
-  await act( () => user.click(item) )
+  await user.click(item)
   const trowsSel = table.querySelectorAll('tbody tr')
   expect(trowsSel.length).toBe(rows.length)
 

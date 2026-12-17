@@ -131,13 +131,13 @@ test(
     const inputs = container.querySelectorAll('input')
 
     // enter some text in first field
-    await act( () => user.click(inputs[0]) )
-    await act( () => user.keyboard('hello') )
+    await user.click(inputs[0])
+    await user.keyboard('hello')
     expectDebugTable(table, 'email', 'hello')
 
     // enter some text in second field
-    await act( () => user.click(inputs[1]) )
-    await act( () => user.keyboard('secret') )
+    await user.click(inputs[1])
+    await user.keyboard('secret')
     expectDebugTable(table, 'password', 'secret')
 
     // two selects
@@ -145,36 +145,36 @@ test(
     expect(selects.length).toBe(2)
 
     // select instrument
-    await act( () => user.click(selects[0].querySelector('div.inputs')) )
+    await user.click(selects[0].querySelector('div.inputs'))
     const guitar = selects[0].querySelectorAll('div.item')[0]
     expect(guitar).toHaveTextContent('Guitar')
-    await act( () => user.click(guitar) )
+    await user.click(guitar)
     expectDebugTable(table, 'instrument', 'Guitar')
 
     // select songs
-    await act( () => user.click(selects[1].querySelector('div.inputs')) )
+    await user.click(selects[1].querySelector('div.inputs'))
     const items = selects[1].querySelectorAll('div.item')
     expect(items.length).toBe(7)
-    await act( () => user.click(items[0]) )
-    await act( () => user.click(items[2]) )
+    await user.click(items[0])
+    await user.click(items[2])
     expectDebugTable(table, 'songs', '["Stonehenge","Sex Farm"]')
 
     // search
     const search = container.querySelector('div.search')
     const input = search.querySelector('input')
-    await act( () => user.click(input) )
-    await act( () => user.keyboard('black') )
+    await user.click(input)
+    await user.keyboard('black')
 
     // search has debounce delay of 500ms
     await act( () => sleep(600) )
     const menu = search.querySelector('div.menu')
     expect(menu).toBeTruthy()
     const noneMoreBlack = menu.querySelectorAll('div.item')[1]
-    await act( () => user.click(noneMoreBlack) )
+    await user.click(noneMoreBlack)
     expectDebugTable(table, 'quote', 'The answer is none, none more black')
 
     const checkbox = container.querySelector('label.checkbox')
-    await act( () => user.click(checkbox) )
+    await user.click(checkbox)
     expectDebugTable(table, 'terms', 'true')
   }
 )

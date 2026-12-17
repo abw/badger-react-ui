@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { DataTable } from '@/src/index'
 import animals from '@/test/lib/animals'
 import { fail } from '@abw/badger-utils'
@@ -32,17 +32,17 @@ test(
     expectRows(table, 10, ['Alan', 'Gertrude'])
 
     // click on next page
-    await act( () => user.click(topButtons[1]) )
+    await user.click(topButtons[1])
     expect(pageNos).toHaveTextContent('Page 2/4 rows 11-20 of 34')
     expectRows(table, 10, ['Hector', 'Quentin'])
 
     // click again
-    await act( () => user.click(topButtons[1]) )
+    await user.click(topButtons[1])
     expect(pageNos).toHaveTextContent('Page 3/4 rows 21-30 of 34')
     expectRows(table, 10, ['Roger', 'Al'])
 
     // and again
-    await act( () => user.click(topButtons[1]) )
+    await user.click(topButtons[1])
     expect(pageNos).toHaveTextContent('Page 4/4 rows 31-34 of 34')
     expectRows(table, 4, ['Bob', 'Roland'])
   }
@@ -65,19 +65,19 @@ test(
     // click on page 2 button
     let buttons = footer.querySelectorAll('div.pages button')
     expect(buttons.length).toBe(3)
-    await act( () => user.click(buttons[1]) )
+    await user.click(buttons[1])
     expectRows(table, 10, ['Hector', 'Quentin'])
 
     // click on page 3 button
     buttons = footer.querySelectorAll('div.pages button')
     expect(buttons.length).toBe(4)
-    await act( () => user.click(buttons[2]) )
+    await user.click(buttons[2])
     expectRows(table, 10, ['Roger', 'Al'])
 
     // click on page 4 button
     buttons = footer.querySelectorAll('div.pages button')
     expect(buttons.length).toBe(4)
-    await act( () => user.click(buttons[3]) )
+    await user.click(buttons[3])
     expectRows(table, 4, ['Bob', 'Roland'])
   }
 )

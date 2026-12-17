@@ -67,13 +67,13 @@ it(
     expect(isOpen).toHaveTextContent('false')
 
     // hover on trigger to open...
-    await act( () => user.hover(trigger) )
+    await user.hover(trigger)
     expect(content).toHaveTextContent('Hello World')
     expect(hasHover).toHaveTextContent('true')
     expect(isOpen).toHaveTextContent('true')
 
     // ...and close again
-    await act( () => user.hover(content) )
+    await user.hover(content)
     // sleep for a bit to accommodate close delay
     await act( () => sleep(400) )
     expect(hasHover).toHaveTextContent('false')

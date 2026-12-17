@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { useToggle, Button } from '@/src/index'
 
 const UseToggleExample = () => {
@@ -70,22 +70,22 @@ test(
     // const selectInvalid = screen.getByTestId('select-invalid')
     const toggle = screen.getByTestId('toggle')
 
-    await act( () => user.click(select1) )
+    await user.click(select1)
     expect(selected).toHaveTextContent('You hate this!')
 
-    await act( () => user.click(select0) )
+    await user.click(select0)
     expect(selected).toHaveTextContent('You love this!')
 
-    await act( () => user.click(selectHate) )
+    await user.click(selectHate)
     expect(selected).toHaveTextContent('You hate this!')
 
-    await act( () => user.click(selectLove) )
+    await user.click(selectLove)
     expect(selected).toHaveTextContent('You love this!')
 
-    await act( () => user.click(toggle) )
+    await user.click(toggle)
     expect(selected).toHaveTextContent('You hate this!')
 
-    await act( () => user.click(toggle) )
+    await user.click(toggle)
     expect(selected).toHaveTextContent('You love this!')
 
     const buttons = container.querySelectorAll('div.buttons button')
@@ -95,11 +95,11 @@ test(
     expect(buttons[1]).toHaveTextContent('Hate')
 
     // click on second button
-    await act( () => user.click(buttons[1]) )
+    await user.click(buttons[1])
     expect(selected).toHaveTextContent('You hate this!')
 
     // click on first button
-    await act( () => user.click(buttons[0]) )
+    await user.click(buttons[0])
     expect(buttons[0]).toHaveTextContent('Love')
 
     // Hmmm... can't figure out the right way to test this

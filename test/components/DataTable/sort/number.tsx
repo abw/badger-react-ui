@@ -44,12 +44,12 @@ test(
     expectRows(table, [ Alan, Brian, Chris ])
 
     // click on heading to sort down
-    await act( () => user.click(pointsHead) )
+    await user.click(pointsHead)
     await act( () => sleep(500) )
     expectRows(table, [ Brian, Alan, Chris ])
 
     // click on heading again to sort up
-    await act( () => user.click(pointsHead) )
+    await user.click(pointsHead)
     expectRows(table, [ Chris, Alan, Brian ])
   }
 )

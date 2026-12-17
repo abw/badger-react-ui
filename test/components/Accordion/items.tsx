@@ -1,6 +1,6 @@
 import userEvent, { UserEvent } from '@testing-library/user-event'
 import { it, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { fail } from '@abw/badger-utils'
 import { Accordion } from '@/src/index'
 
@@ -49,7 +49,7 @@ const testItem = async (details: Element, item: ItemType, user: UserEvent) => {
   expect(divs1.length).toBe(1)
 
   // click on the summary
-  await act( () => user.click(summary) )
+  await user.click(summary)
 
   // expect there to be 2 child divs now
   const divs2 = details.querySelectorAll('div')

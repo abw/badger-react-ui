@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { ToggleState } from '@/src/index'
 import { ToggleOption, ToggleOptions } from '@/src/components/Toggle/types'
 
@@ -40,13 +40,13 @@ test(
     expect(selected).toHaveTextContent('You selected: Hot')
 
     // click on second button
-    await act( () => user.click(buttons[1]) )
+    await user.click(buttons[1])
     expect(selected).toHaveTextContent('You selected: Cold')
 
     // click on first button
     const buttons2 = container.querySelectorAll('div.buttons button')
     expect(buttons2.length).toBe(2)
-    await act( () => user.click(buttons2[0]) )
+    await user.click(buttons2[0])
     expect(selected).toHaveTextContent('You selected: Hot')
   }
 )

@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { DataTable } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -39,7 +39,7 @@ test(
     expect(trows[2].querySelector('td')).toHaveTextContent('Charlie')
 
     // click on heading to sort down
-    await act( () => user.click(heading) )
+    await user.click(heading)
     const trowsDown = table.querySelectorAll('tbody tr')
     expect(trowsDown.length).toBe(3)
     expect(trowsDown[0].querySelector('td')).toHaveTextContent('Alan')
@@ -47,7 +47,7 @@ test(
     expect(trowsDown[2].querySelector('td')).toHaveTextContent('Charlie')
 
     // click on heading again to sort up
-    await act( () => user.click(heading) )
+    await user.click(heading)
     const trowsUp = table.querySelectorAll('tbody tr')
     expect(trowsUp.length).toBe(3)
     expect(trowsUp[0].querySelector('td')).toHaveTextContent('Charlie')

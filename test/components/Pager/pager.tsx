@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act, screen } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Pager, PagerContext } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 import { PagerProps } from '@/src/components/Pager/types'
@@ -62,7 +62,7 @@ test(
     expect(next).toHaveAttribute('aria-label', 'Next page, page 2')
     expect(next).toHaveAttribute('aria-disabled', 'false')
 
-    await act( () => user.click(next) )
+    await user.click(next)
 
     const prev1 = container.querySelector('div.pager > button:first-child')
     const next1 = container.querySelector('div.pager > button:last-child')
@@ -99,7 +99,7 @@ test(
     const page11 = pager.querySelector('div.pages > button:last-child') || fail('no page 11')
     expect(page11).toHaveAttribute('aria-label', 'Go to page 11')
 
-    await act( () => user.click(page11) )
+    await user.click(page11)
 
     const prev = container.querySelector('div.pager > button:first-child')
     const next = container.querySelector('div.pager > button:last-child')
@@ -133,11 +133,11 @@ test(
     const page11 = pager.querySelector('div.pages > button:last-child') || fail('no page 11')
     expect(page11).toHaveAttribute('aria-label', 'Go to page 11')
 
-    await act( () => user.click(page11) )
+    await user.click(page11)
 
     const prev = container.querySelector('div.pager > button:first-child') || fail('no prev')
-    await act( () => user.click(prev) )
-    await act( () => user.click(prev) )
+    await user.click(prev)
+    await user.click(prev)
 
     const prev1 = container.querySelector('div.pager > button:first-child')
     const next1 = container.querySelector('div.pager > button:last-child')

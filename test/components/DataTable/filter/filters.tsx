@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { it, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { DataTable } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -55,7 +55,7 @@ it(
     // Clicking on the 'filters' control should cause a second <thead>
     // to be displayed
     const filters = controls[0]
-    await act( () => user.click(filters) )
+    await user.click(filters)
 
     const theadsWithFilters = table.querySelectorAll('thead')
     expect(theadsWithFilters.length).toBe(2)

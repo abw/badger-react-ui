@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Button, Overlay } from '@/src/index'
 import { useState } from 'react'
 import { fail } from '@abw/badger-utils'
@@ -38,14 +38,14 @@ test(
     expect(overlay1).toBeNull()
 
     // click to show overlay
-    await act( () => user.click(show) )
+    await user.click(show)
     expect(visible).toHaveTextContent('visible')
 
     const overlay2 = container.querySelector('div.overlay') || fail('no overlay')
     expect(overlay2).toHaveTextContent('Hello World!')
 
     // click to hide overlay
-    await act( () => user.click(hide) )
+    await user.click(hide)
     expect(visible).toHaveTextContent('hidden')
     const overlay3 = container.querySelector('div.overlay')
     expect(overlay3).toBeNull()

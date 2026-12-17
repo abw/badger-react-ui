@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { DataTable } from '@/src/index'
 import { currency, fail } from '@abw/badger-utils'
 
@@ -42,11 +42,11 @@ test(
     expectRows(table, [ Alan, Brian, Chris ])
 
     // click on heading to sort down
-    await act( () => user.click(salaryHead) )
+    await user.click(salaryHead)
     expectRows(table, [ Chris, Alan, Brian ])
 
     // click on heading again to sort up
-    await act( () => user.click(salaryHead) )
+    await user.click(salaryHead)
     expectRows(table, [ Brian, Alan, Chris ])
   }
 )

@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { it, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { DataTable } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -43,7 +43,7 @@ it(
 
     // Click on the first 'filter' control
     const filters = controls[0]
-    await act( () => user.click(filters) )
+    await user.click(filters)
 
     // There should be 2 <theads> in the table, the second containing the
     // filter inputs
@@ -54,8 +54,8 @@ it(
     const input = theads[1].querySelector('th input') || fail('no input')
     expect(input).toBeDefined()
 
-    await act( () => user.click(input) )
-    await act( () => user.keyboard('x') )
+    await user.click(input)
+    await user.keyboard('x')
 
     const trowsSel = table.querySelectorAll('tbody tr')
     expect(trowsSel.length).toBe(1)

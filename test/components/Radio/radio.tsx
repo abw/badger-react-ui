@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Radio } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -48,15 +48,15 @@ test(
     expect(labels[2]).toHaveTextContent('Derek')
 
     // click on first label
-    await act( () => user.click(labels[0]) )
+    await user.click(labels[0])
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: David')
 
     // click on second label
-    await act( () => user.click(labels[1]) )
+    await user.click(labels[1])
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: Nigel')
 
     // click on third label
-    await act( () => user.click(labels[2]) )
+    await user.click(labels[2])
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: Derek')
   }
 )

@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { Tabset } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -39,7 +39,7 @@ test(
     expect(tabset.querySelector('div')).toHaveTextContent('This is one')
 
     // click on second tab
-    await act( () => user.click(tabs[1]) )
+    await user.click(tabs[1])
     expect(tabs[1]).toHaveTextContent('Two')
     expect(tabs[0]).not.toHaveClass('active')
     expect(tabs[1]).toHaveClass('active')

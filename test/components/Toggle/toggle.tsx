@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Toggle } from '@/src/index'
 import { ToggleOption } from '@/src/components/Toggle/types'
 
@@ -61,13 +61,13 @@ test(
     expect(selected).toHaveTextContent('0')
 
     // click on second button
-    await act( () => user.click(buttons[1]) )
+    await user.click(buttons[1])
     expect(selected).toHaveTextContent('1')
     expect(buttons[0]).toHaveClass('outline')
     expect(buttons[1]).not.toHaveClass('outline')
 
     // click on first button again
-    await act( () => user.click(buttons[0]) )
+    await user.click(buttons[0])
     expect(selected).toHaveTextContent('0')
     expect(buttons[0]).not.toHaveClass('outline')
     expect(buttons[1]).toHaveClass('outline')
@@ -98,14 +98,14 @@ test(
     expect(selected).toHaveTextContent('0')
 
     // click on second button
-    await act( () => user.click(buttons[1]) )
+    await user.click(buttons[1])
     expect(selected).toHaveTextContent('1')
     expect(buttons[0]).toHaveClass('outline')
     expect(buttons[1]).not.toHaveClass('outline')
     expect(buttons[2]).toHaveClass('outline')
 
     // click on third button again
-    await act( () => user.click(buttons[2]) )
+    await user.click(buttons[2])
     expect(selected).toHaveTextContent('2')
     expect(buttons[0]).toHaveClass('outline')
     expect(buttons[1]).toHaveClass('outline')

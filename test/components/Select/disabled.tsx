@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { Select } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -43,7 +43,7 @@ test(
     )
     const select = container.querySelector('div.select') || fail('no select')
     const inputs = select.querySelector('div.inputs') || fail('no inputs')
-    await act( () => user.click(inputs) )
+    await user.click(inputs)
 
     const items = select.querySelectorAll('div.menu div.item')
     expect(items.length).toBe(0)

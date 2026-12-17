@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { it, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Buttons, UseComplexSetter, useComplexState } from '@/src/index'
 
 type Values = {
@@ -112,30 +112,30 @@ it(
     expect(stoats).toHaveValue(1)
     expect(total).toHaveTextContent('6')
 
-    await act( () => user.click(badgersPlus) )
+    await user.click(badgersPlus)
     expect(badgers).toHaveValue(4)
     expect(total).toHaveTextContent('7')
 
-    await act( () => user.click(ferretsPlus) )
+    await user.click(ferretsPlus)
     expect(ferrets).toHaveValue(3)
     expect(total).toHaveTextContent('8')
 
-    await act( () => user.click(stoatsPlus) )
+    await user.click(stoatsPlus)
     expect(stoats).toHaveValue(2)
     expect(total).toHaveTextContent('9')
 
-    await act( () => user.click(badgersMinus) )
-    await act( () => user.click(badgersMinus) )
+    await user.click(badgersMinus)
+    await user.click(badgersMinus)
     expect(badgers).toHaveValue(2)
     expect(total).toHaveTextContent('7')
 
-    await act( () => user.click(ferretsMinus) )
-    await act( () => user.click(ferretsMinus) )
+    await user.click(ferretsMinus)
+    await user.click(ferretsMinus)
     expect(ferrets).toHaveValue(1)
     expect(total).toHaveTextContent('5')
 
-    await act( () => user.click(stoatsMinus) )
-    await act( () => user.click(stoatsMinus) )
+    await user.click(stoatsMinus)
+    await user.click(stoatsMinus)
     expect(stoats).toHaveValue(0)
     expect(total).toHaveTextContent('3')
   }

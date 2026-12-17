@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, act } from '@testing-library/react'
+import { render } from '@testing-library/react'
 import { Range } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -50,7 +50,7 @@ test(
 
     // min value select...
     const minInputs = inputs[0].querySelector('div.select div.inputs') || fail('no min inputs')
-    await act( () => user.click(minInputs) )
+    await user.click(minInputs)
 
     // ...should have 7 items...
     const minItems = inputs[0].querySelectorAll('div.menu div.item')
@@ -59,12 +59,12 @@ test(
     expect(minItems[6]).toHaveTextContent('500')
 
     // ...click on the second to set minValue to 25
-    await act( () => user.click(minItems[1]) )
+    await user.click(minItems[1])
     expect(values.querySelector('div.min')).toHaveTextContent('25')
 
     // max value select...
     const maxInputs = inputs[1].querySelector('div.select div.inputs') || fail('no max inputs')
-    await act( () => user.click(maxInputs) )
+    await user.click(maxInputs)
 
     // ...should have 6 items...
     const maxItems = inputs[1].querySelectorAll('div.menu div.item')
@@ -73,7 +73,7 @@ test(
     expect(maxItems[5]).toHaveTextContent('1000')
 
     // ...click on second to last to set maxValue to 500
-    await act( () => user.click(maxItems[4]) )
+    await user.click(maxItems[4])
     expect(values.querySelector('div.max')).toHaveTextContent('500')
   }
 )

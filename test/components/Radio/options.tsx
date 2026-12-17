@@ -1,7 +1,7 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Radio } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -56,21 +56,21 @@ test(
     // screen.debug()
 
     // click on first label
-    await act( () => user.click(labels[0]) )
+    await user.click(labels[0])
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: david')
 
     // click on second label
-    await act( () => user.click(labels[1]) )
+    await user.click(labels[1])
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: nigel')
 
     // click on third label
-    await act( () => user.click(labels[2]) )
+    await user.click(labels[2])
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: derek')
 
     // click on fourth input should do nothing - note that userEvent will
     // ignore click events on a disabled input, but if we click on the label
     // it incorrectly fires the event on the associated input.
-    await act( () => user.click(option2Input) )
+    await user.click(option2Input)
     expect(screen.getByTestId('selected')).toHaveTextContent('You selected: derek')
   }
 )

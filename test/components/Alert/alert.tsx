@@ -1,6 +1,6 @@
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
+import { render, screen } from '@testing-library/react'
 import { Alert } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
@@ -155,7 +155,7 @@ test(
     expect(svg).toBeTruthy()
     expect(svg).toHaveClass('icon')
 
-    await act( () => user.click(headline) )
+    await user.click(headline)
     // console.log(prettyDOM(alert))
     expect(alert).toHaveClass('revealed')
     expect(alert).toHaveTextContent('This is an alert')
@@ -189,7 +189,7 @@ test(
     expect(svg).toBeTruthy()
     expect(svg).toHaveClass('icon')
 
-    await act( () => user.click(svg) )
+    await user.click(svg)
     const alert2 = container.querySelector('div')
     expect(alert2).toBeFalsy()
     expect(dismissed).toBe(true)
