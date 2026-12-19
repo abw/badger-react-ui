@@ -1,7 +1,7 @@
 import { Alignment, DebugOptions, SelectOption } from '@/src/utils'
 import { dataTableModelDefaults, dataTableRenderDefaults } from './defaults'
-import { MaybeWithout, PartialWith } from '@/src/types'
-import { MouseEventHandler } from 'react'
+import { PartialWith } from '@/src/types'
+import { MouseEventHandler, ReactNode } from 'react'
 import { UseComplexValuesSetters } from '@/src/hooks'
 import { PagerProps } from '../Pager/types'
 import { SortableDataItem } from '../Sortable'
@@ -9,13 +9,13 @@ import { SortableDataItem } from '../Sortable'
 export type DataTableModelDefaults = typeof dataTableModelDefaults
 export type DataTableRenderDefaults = typeof dataTableRenderDefaults
 
-export type DataTableProps =
+export type DataTableProps<R extends object = DataTableRowData> =
   DebugOptions &
   Partial<DataTableModelDefaults> &
   Partial<DataTableRenderDefaults> &
-  DataTableCommonProps & {
-  rows: DataTableRowData[]
-  columns: DataTableColumnsSource,
+  DataTableCommonProps<R> & {
+  rows: R[]
+  columns: DataTableColumnsSource<R>,
   storageKey?: string
   // columns: string | unknown    // FIXME
   sortColumn?: string
@@ -42,9 +42,9 @@ export type DataTableRenderProps =
   hasFilters: boolean
 }
 
-export type DataTableCommonProps = {
+export type DataTableCommonProps<R extends object = DataTableRowData> = {
   scrollX?:       boolean
-  onRowClick?:    (row: DataTableRowData) => void
+  onRowClick?:    (row: R) => void
   displayTypes?:  DataTableDisplayTypes
   Content?:       DataTableContentComponent
   Header?:        DataTableHeaderComponent
@@ -81,7 +81,7 @@ export type DataTableStateSetters = UseComplexValuesSetters<DataTableState>
 // export type DataTableColumnId = string | number
 // export type DataTableColumnIds = DataTableColumnId[]
 export type DataTableColumns = Record<string, DataTableColumn>
-export type DataTableColumn = {
+export type DataTableColumn<R extends object = DataTableRowData> = {
   id: string
   field: string
   type: string
@@ -100,7 +100,7 @@ export type DataTableColumn = {
   className?: string | ((props: DataTableCellClassProps) => string)
   trueText?: string
   falseText?: string
-  display?: DataTableCellDisplayFn
+  display?: DataTableCellDisplayFn<R>
   [key:string]: unknown
 }
 
@@ -113,25 +113,27 @@ export type DataTableCellClassProps = {
   cellIndex: number
 }
 
-export type DataTableColumnSource =
+export type DataTableColumnSource<R extends object = DataTableRowData> =
   string |
-  DataTableColumnSourceObject
+  DataTableColumnSourceObject<R>
 
-export type DataTableColumnSourceObject =
-  PartialWith<DataTableColumn, 'field'> &
+export type DataTableColumnSourceObject<R extends object = DataTableRowData> =
+  PartialWith<DataTableColumn<R>, 'field'> &
   {
     label?: string    // old name for heading
   }
 
-export type DataTableColumnsSource =
+export type DataTableColumnsSource<R extends object = DataTableRowData> =
   string |
-  DataTableColumnSource[] |
+  DataTableColumnSource<R>[] |
   Record<
     string,
     boolean |
     // When specifying columns as an object the value can be an object that
     // doesn't include the field, as that's assumed from the key
-    MaybeWithout<DataTableColumnSourceObject, 'field'>
+    // (not MaybeWithout/Omit: Omit discards the known keys of a type that has
+    // an index signature, which would leave display untyped)
+    Partial<DataTableColumn<R>> & { label?: string }
   >
 
 export type DataTableSortColumnPair = [string|undefined, boolean]
@@ -178,11 +180,16 @@ export type DataTableRowProps = {
 }
 
 export type DataTableDisplayTypes = Record<string, DataTableCellDisplayFn>
-export type DataTableCellDisplayFn = (props: DataTableCellDisplayFnProps) => string
+// The row type R is inferred from the rows passed to <DataTable>, so a column's
+// display function receives a typed row.  It can return anything React renders.
+export type DataTableCellDisplayFn<R extends object = DataTableRowData> =
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  (props: DataTableCellDisplayFnProps<any, R>) => ReactNode
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-export type DataTableCellDisplayFnProps<V=any> = {
+export type DataTableCellDisplayFnProps<V=any, R extends object = DataTableRowData> = {
   value: V,
-  column: DataTableColumn
+  row: R,
+  column: DataTableColumn<R>
   [key:string]: unknown
 }
 

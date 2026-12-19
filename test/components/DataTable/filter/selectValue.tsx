@@ -1,7 +1,7 @@
 import userEvent from '@testing-library/user-event'
 import { it, expect } from 'vitest'
 import { render } from '@testing-library/react'
-import { DataTable, SelectOptionObject } from '@/src/index'
+import { DataTable, SelectOption, SelectOptionObject } from '@/src/index'
 import { fail } from '@abw/badger-utils'
 
 const rows = [
@@ -17,7 +17,7 @@ const columns = {
   name: true,
   role: {
     type: 'select',
-    selectValue: (option: SelectOptionObject) => option.text,
+    selectValue: (option: SelectOption) => (option as SelectOptionObject).text,
     selectOptions: [
       { text: 'admin' },
       { text: 'user'  },

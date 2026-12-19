@@ -1,15 +1,20 @@
 import Context          from './Context'
 import DataTableContent from './Content'
 import { Themed }       from '@/src/Theme'
-import { DataTableProps } from './types'
+import { DataTableProps, DataTableRowData } from './types'
 
-const DataTable = ({
+function DataTable<R extends object = DataTableRowData>({
   Content=DataTableContent,
   ...props
-}: DataTableProps) =>
-  <Context.Provider {...props}>
-    <Content/>
-  </Context.Provider>
+}: DataTableProps<R>) {
+  return (
+    <Context.Provider {...props as DataTableProps}>
+      <Content/>
+    </Context.Provider>
+  )
+}
 
-export default Themed(DataTable, 'DataTable')
+// Themed() loses the type parameter, so restore it: the row type R is
+// inferred from the rows prop and is passed to column display functions
+export default Themed(DataTable, 'DataTable') as typeof DataTable
 
