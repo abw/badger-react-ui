@@ -11,7 +11,15 @@ It will be a new major release, so some breaking differences are acceptable.
 - Contexts use `@abw/react-model`. The move from `@abw/react-context` is
   complete and that dependency has been removed.
 - TYPESCRIPT.md holds the component checklist and open questions. Update it as
-  work is completed.
+  work is completed. Its types audit (2026-12-20) is complete: generics,
+  `Themed()`, slot types, `Size`, and the `*Type` to `*Component` rename.
+- 1.9.9-alpha-19 (badger-form 2.0.0-alpha-2, badger-icon ^1.0.4, the types audit
+  and the website TypeScript sections) was published as `alpha` on 2026-12-20.
+  `pnpm lint` passes. Still to do before v2: look at the docs pages in a
+  browser (Search, Range, Pager, and the new TypeScript sections), and write
+  release notes covering the breaking type renames, `ref` only being accepted
+  on `Button`, `Badge` and `Table`, and UMD users loading dependencies
+  themselves.
 
 ## badger-form dependency
 
@@ -38,8 +46,9 @@ types as `BadgerFormTypes` and uses `FieldValue` and `FormButtonsProps`.
   the themed `Form`/`Field` here don't check field names. `Themed(typed.Form)`
   and `Themed(typed.Field)` on the result of `createForm<Values>()` do keep the
   `Values` checking (the `Response` generic is lost). `typecheck` and tests pass.
-  `createForm`, `defineFields`, the error adapters and the main types are re-exported from `Form/index.tsx`; `@abw/badger-form/zod` is not (it would add a zod dependency). `FieldValue` is still the
-  loose union.
+  `createForm`, `defineFields`, the error adapters and the main types are
+  re-exported from `Form/index.tsx`; `@abw/badger-form/zod` is not (it would
+  add a zod dependency). `FieldValue` is still the loose union.
 - The `badger-form` exports used here: `UseField`, `UseForm`, `useField`,
   `useForm`, `inputClasses`, `statusClasses`, `fieldClass`, `addInputType`,
   `flexGapSpaceClasses`, `Status`, and every component wrapped in
