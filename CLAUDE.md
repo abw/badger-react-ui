@@ -18,8 +18,13 @@ It will be a new major release, so some breaking differences are acceptable.
   `pnpm lint` passes. Still to do before v2: look at the docs pages in a
   browser (Search, Range, Pager, and the new TypeScript sections), and write
   release notes covering the breaking type renames, `ref` only being accepted
-  on `Button`, `Badge` and `Table`, and UMD users loading dependencies
-  themselves.
+  on `Button`, `Badge` and `Table`, `onRowClick` of `DataTable` now being called
+  with `(row, rowIndex)` instead of `({ row, rowIndex })` (1.9.9-alpha-20), and
+  UMD users loading dependencies themselves.
+- 1.9.9-alpha-21 makes `Search` generic over the type of its results, which is
+  inferred from `onSearch` and used by `onSelect`, `displayValue` and
+  `displayResult`. `displayResult` can now return a React element (it was typed
+  as returning a string). It was built on 2026-12-20 for the user to publish.
 
 ## badger-form dependency
 
