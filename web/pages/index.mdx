@@ -1,4 +1,5 @@
 import Badger from '@/svg/badger-react-ui.svg?react'
+import TSNotes from '@/ui/TSNotes'
 import { Link, Hero, PeopleWhoShare } from '@abw/badger-website'
 import { BadgerCSSLink, BadgerFormLink } from '@/site/Links.jsx'
 
@@ -39,5 +40,21 @@ use, and it assumes a fairly high level of proficiency in these areas.
 Or to put it another way, if you're expecting someone to hold your hand
 explaining how to get this up and running, then you've probably come to the
 wrong place.
+
+<TSNotes title="Now With Added TypeScript Goodness!">
+Version 2.0.0 is written in TypeScript and ships with complete types.  It
+still works perfectly well in JavaScript, so you can carry on exactly as you
+were.  If you do use TypeScript then the types do the work for you: unknown
+properties are reported as errors, and components such as <Link to="/components/table" text="Table"/>,
+<Link to="/components/datatable" text="DataTable"/>, <Link to="/components/select" text="Select"/>,
+<Link to="/components/multiselect" text="MultiSelect"/>,
+<Link to="/components/dropdown-menu" text="DropdownMenu"/> and
+<Link to="/components/radio" text="Radio"/> infer the type of your rows,
+options or values and pass it to your callbacks and display functions.
+The replaceable parts of each component are typed with the properties they
+are given, and the form components from <BadgerFormLink/> can check field
+names and values against your own types.  See the
+<Link to="/components/form" text="Form"/> page for details.
+</TSNotes>
 
 <PeopleWhoShare/>

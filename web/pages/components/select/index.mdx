@@ -158,3 +158,34 @@ Renders an individual option.
 
 Renders a message indicating that there are no options to select from.
 
+## TypeScript
+
+The option type is inferred from `options` and is the type given to `value`,
+`onSelect` and `onUpdate`.  The `value` can also be just the value of an
+option.
+
+```tsx
+type Country = { value: string, text: string, population: number }
+const countries: Country[] = [{ value: 'uk', text: 'UK', population: 67 }]
+
+<Select
+  options={countries}
+  value="uk"
+  onSelect={country => console.log(country?.population)}
+/>
+```
+
+The components that replace `Item`, `Option`, `Heading` and `Separator` are
+given props that are exported as types (`SelectItemSlotProps`,
+`SelectOptionProps`, `SelectHeadingProps` and `SelectSeparatorProps`).  Those
+that are given no props (`Content`, `Input`, `Search`, `Menu` and `NoOptions`)
+can read the state of the select with the `useSelect()` hook.
+
+```tsx
+const MyOption = ({ option, active, onClick, onMouseEnter }: SelectItemSlotProps) =>
+  <div className={active ? 'active' : ''} onClick={onClick} onMouseEnter={onMouseEnter}>
+    {String(option)}
+  </div>
+
+<Select options={['a', 'b']} Option={MyOption}/>
+```

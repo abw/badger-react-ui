@@ -37,3 +37,18 @@ If this is defined it will be called instead of any
 <CodeHashLink id="onChange"/> handler when the selection changes due to
 the <CodeHashLink id="options"/> or <CodeHashLink id="value"/> properties
 changing.
+
+## TypeScript
+
+The option type is inferred from `options` and is the type of the items in
+the array passed to `onChange` and `onUpdate`.
+
+```tsx
+<MultiSelect
+  options={countries}
+  onChange={selected => selected.map(country => country.population)}
+/>
+```
+
+The `Option` and `Selection` components are given `MultiSelectOptionProps`
+and `MultiSelectSelectionProps`.

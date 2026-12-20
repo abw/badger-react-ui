@@ -79,3 +79,26 @@ import { Warning } from '@/src/index'
 <HeadRow/>
 <BodyRow/>
 <FootRow/>
+
+## TypeScript
+
+The row type is inferred from the `rows` property and is passed to the
+functions that generate the text for a column's cells.
+
+```tsx
+type Person = { name: string, age: number }
+const people: Person[] = [{ name: 'Alice', age: 42 }]
+
+<Table
+  rows={people}
+  columns={{
+    name:    { head: 'Name' },
+    summary: { body: ({ row }) => `${row.name} (${row.age})` },
+    // row.nope is a type error
+  }}
+/>
+```
+
+Without a typed `rows` array the row is a `Record<string, unknown>`.
+A `ref` is passed to the `<table>` element and is typed as
+`Ref<HTMLTableElement>`.

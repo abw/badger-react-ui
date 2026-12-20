@@ -112,3 +112,29 @@ can use the `useDataTable` hook to access them.
 
 <UseDataTable/>
 <Consumer/>
+
+## TypeScript
+
+The row type is inferred from the `rows` property.  It is used for the `row`
+passed to a column's `display` function and to `onRowClick`.
+
+```tsx
+type Person = { name: string, age: number | null }
+const people: Person[] = [{ name: 'Alice', age: 42 }]
+
+<DataTable
+  rows={people}
+  columns={{
+    name: true,
+    summary: {
+      heading: 'Summary',
+      display: ({ row }) => <b>{row.name}: {row.age ?? '?'}</b>,
+    },
+  }}
+  onRowClick={row => console.log(row.name)}
+/>
+```
+
+Column objects can contain properties other than those listed above.  They
+are kept on the column and are available to `display` functions and filters,
+but a misspelt option name is not reported as an error.

@@ -134,3 +134,17 @@ The default value is <code>{SEARCH_ERROR_CLASS}</code>.
 
 <Clear/>
 <Reset/>
+
+## TypeScript
+
+The `Result` component is given `SearchResultProps`.  The components that are
+given no props can read the state of the search with the `useSearch()` hook.
+
+```tsx
+const MyResult = ({ result, active, onClick, onMouseEnter }: SearchResultProps) =>
+  <div className={active ? 'active' : ''} onClick={onClick} onMouseEnter={onMouseEnter}>
+    {String(result)}
+  </div>
+
+<Search onSearch={search} Result={MyResult}/>
+```

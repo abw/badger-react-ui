@@ -28,3 +28,21 @@ import Disabled    from './_examples/disabled/index.mdx'
 ## Event Handlers
 
 <OnChange/>
+
+## TypeScript
+
+The type of the value is inferred from `options`.  An option can be a plain
+value or an object with a `value`.
+
+```tsx
+<Radio
+  options={['red', 'green']}
+  value="red"
+  onChange={colour => colour.toUpperCase()}
+/>
+
+<Radio
+  options={[{ value: 1, text: 'One' }, { value: 2, text: 'Two' }]}
+  onChange={n => n.toFixed(0)}
+/>
+```
