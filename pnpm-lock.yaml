@@ -192,8 +192,8 @@ importers:
         specifier: 2.0.0-alpha-2
         version: 2.0.0-alpha-2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/badger-icon':
-        specifier: ^1.0.3
-        version: 1.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^1.0.4
+        version: 1.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/badger-maths':
         specifier: ^0.0.1
         version: 0.0.1
@@ -352,8 +352,8 @@ packages:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
 
-  '@abw/badger-icon@1.0.3':
-    resolution: {integrity: sha512-xp2jhl3EGHF0OkJfaQOTLds47eLdLPsvhlK706M0mIoBl3vpv3ru6rSyCgshAj7bpDLMMY26g12iAfs57OoLXw==}
+  '@abw/badger-icon@1.0.4':
+    resolution: {integrity: sha512-YnJcdg8JvxNiVfg5Xeb09kZw1tU6NQDtUnMZWJvxWA1Y6h0LDGrO+GPYnu0+EnZlVD8iU9ITti/pletxIQjYWA==}
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
@@ -2942,7 +2942,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@abw/badger-icon@1.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@abw/badger-icon@1.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@abw/badger-utils': 1.2.7
       '@abw/react-one-louder': 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -2957,7 +2957,7 @@ snapshots:
     dependencies:
       '@abw/badger-css': 1.2.8
       '@abw/badger-form': 1.1.5(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      '@abw/badger-icon': 1.0.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@abw/badger-icon': 1.0.4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/badger-utils': 1.2.7
       '@abw/react-context': 3.0.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/react-one-louder': 1.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
