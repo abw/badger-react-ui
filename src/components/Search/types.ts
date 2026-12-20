@@ -42,12 +42,12 @@ export type SearchProps = DebugOptions & {
   onSelect?: SearchResultCallback
   displayValue?: SearchResultRender
   displayResult?: SearchResultRender
-  Content?: SearchContentType
-  Input?: SearchInputType
-  Results?: SearchResultsType
-  Result?: SearchResultType
-  NoResults?: SearchNoResultsType
-  Error?: SearchErrorType
+  Content?: SearchContentComponent
+  Input?: SearchInputComponent
+  Results?: SearchResultsComponent
+  Result?: SearchResultComponent
+  NoResults?: SearchNoResultsComponent
+  Error?: SearchErrorComponent
 }
 
 export type SearchState = {
@@ -100,9 +100,9 @@ export type SearchHandle = Pick<SearchActions, 'clear' | 'reset'>
 export type SearchOnSearch = (input: string, search: SearchHandle) => SearchResult[] | Promise<SearchResult[]>
 export type SearchThisCallback = (search: SearchHandle) => void
 export type SearchResultCallback = (result: SearchResult) => void
-export type SearchContentType = React.FC
-export type SearchInputType = React.FC
-export type SearchResultsType = React.FC
-export type SearchResultType = React.FC<SearchResultProps>
-export type SearchNoResultsType = React.FC
-export type SearchErrorType = React.FC
+export type SearchContentComponent = React.FC
+export type SearchInputComponent = React.FC
+export type SearchResultsComponent = React.FC
+export type SearchResultComponent = React.FC<SearchResultProps>
+export type SearchNoResultsComponent = React.FC
+export type SearchErrorComponent = React.FC

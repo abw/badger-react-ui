@@ -1,7 +1,7 @@
 import { doNothing } from '@abw/badger-utils'
-import { RadioInputType } from './types'
+import { RadioInputComponent } from './types'
 
-const RadioInput: RadioInputType = ({
+const RadioInput: RadioInputComponent = ({
   name,
   option,
   tabIndex=0,

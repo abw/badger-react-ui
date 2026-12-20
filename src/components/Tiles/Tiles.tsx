@@ -1,8 +1,8 @@
 import { classes, gapClass } from '@/src/utils/classes'
 import { Themed } from '@/src/Theme'
-import { TilesType } from './types'
+import { TilesComponent } from './types'
 
-const Tiles: TilesType = ({
+const Tiles: TilesComponent = ({
   minWidth,
   gap,
   children,

@@ -24,9 +24,9 @@ export type DropdownProps =
   triggerSize?: string
   noContent?: string
   placement?: Placement
-  Trigger?: DropdownTriggerType
-  Content?: DropdownContentType
-  Body?: DropdownBodyType
+  Trigger?: DropdownTriggerComponent
+  Content?: DropdownContentComponent
+  Body?: DropdownBodyComponent
 }
 
 export type DropdownTriggerRef = (trigger: Element | null) => void
@@ -60,6 +60,6 @@ export type DropdownRenderProps =
     iconProps: DropdownIconProps
   }
 
-export type DropdownContentType = React.FC
-export type DropdownTriggerType = React.FC
-export type DropdownBodyType = React.FC
+export type DropdownContentComponent = React.FC
+export type DropdownTriggerComponent = React.FC
+export type DropdownBodyComponent = React.FC

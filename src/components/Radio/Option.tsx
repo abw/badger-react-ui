@@ -1,9 +1,9 @@
 import RadioLabel  from './Label'
 import RadioInput  from './Input'
 import { classes } from '@/src/utils/classes'
-import { RadioOptionType } from './types'
+import { RadioOptionComponent } from './types'
 
-const RadioOption: RadioOptionType = ({
+const RadioOption: RadioOptionComponent = ({
   name,
   option,
   checked,

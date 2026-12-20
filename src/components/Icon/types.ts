@@ -30,4 +30,4 @@ export type WithIconsProps = {
   children?: React.ReactNode | undefined
 }
 
-export type WithIconsType = React.FC<WithIconsProps>
+export type WithIconsComponent = React.FC<WithIconsProps>

@@ -1,7 +1,7 @@
 import { classes } from '@/src/utils/classes'
-import { RadioLabelType } from './types'
+import { RadioLabelComponent } from './types'
 
-const RadioLabel: RadioLabelType = ({
+const RadioLabel: RadioLabelComponent = ({
   className,
   disabled,
   children,

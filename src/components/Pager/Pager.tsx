@@ -1,9 +1,9 @@
 import Context      from './Context'
 import PagerContent from './Content'
 import { Themed }   from '@/src/Theme'
-import { PagerType } from './types'
+import { PagerComponent } from './types'
 
-const Pager: PagerType = ({
+const Pager: PagerComponent = ({
   Content=PagerContent,
   ...props
 }) =>

@@ -3,9 +3,9 @@ import {
   extractGridProp, useContainer, gapClass, stylePropsClasses, classes,
   StyleProps
 } from '@/src/index'
-import { GridType } from './types'
+import { GridComponent } from './types'
 
-export const Grid: GridType = ({
+export const Grid: GridComponent = ({
   gap,
   children,
   ...props

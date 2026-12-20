@@ -22,6 +22,6 @@ export type GridProps = StyleProps & ClassFlagProps & {
 }
 
 
-export type DivType = React.FC<DivProps>
-export type FlexType = React.FC<FlexProps>
-export type GridType = React.FC<GridProps>
+export type DivComponent = React.FC<DivProps>
+export type FlexComponent = React.FC<FlexProps>
+export type GridComponent = React.FC<GridProps>

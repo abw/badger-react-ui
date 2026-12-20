@@ -39,8 +39,8 @@ export type RadioOptionProps = {
   border?: boolean
   labelClass?: string
   inputClass?: string
-  Label?: RadioLabelType
-  Input?: RadioInputType,
+  Label?: RadioLabelComponent
+  Input?: RadioInputComponent,
   onChange: RadioOnChange
 }
 
@@ -54,10 +54,10 @@ export type RadioProps<V = unknown> =
   options: RadioOptionItem<V>[]
   className?: string
   disabled?: boolean
-  Option?: RadioOptionType
+  Option?: RadioOptionComponent
 }
 
-export type RadioLabelType = React.FC<RadioLabelProps>
-export type RadioInputType = React.FC<RadioInputProps>
-export type RadioOptionType = React.FC<RadioOptionProps>
-export type RadioType = <V = unknown>(props: RadioProps<V>) => React.ReactNode
+export type RadioLabelComponent = React.FC<RadioLabelProps>
+export type RadioInputComponent = React.FC<RadioInputProps>
+export type RadioOptionComponent = React.FC<RadioOptionProps>
+export type RadioComponent = <V = unknown>(props: RadioProps<V>) => React.ReactNode

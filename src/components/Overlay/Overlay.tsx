@@ -1,8 +1,8 @@
 import { Themed } from '@/src/Theme'
 import { classes } from '@/src/utils/classes'
-import { OverlayType } from './types'
+import { OverlayComponent } from './types'
 
-export const Overlay: OverlayType = ({
+export const Overlay: OverlayComponent = ({
   color,
   className,
   style,

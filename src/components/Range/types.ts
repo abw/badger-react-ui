@@ -86,24 +86,24 @@ export type RangeProps = DebugOptions & {
   onChange?: RangeOnChange
   onChangeValue?: RangeOnChange
 
-  Debug?: RangeDebugType
-  Input?: RangeInputType
-  InputMin?: RangeInputMinType
-  InputMax?: RangeInputMaxType
-  Inputs?: RangeInputsType
-  Layout?: RangeLayoutType
-  Limits?: RangeLimitsType
-  Output?: RangeOutputType
-  Selection?: RangeSelectionType
-  Slider?: RangeSliderType
-  ThumbMax?: RangeThumbMaxType
-  ThumbMin?: RangeThumbMinType
-  Thumbs?: RangeThumbsType
-  Ticks?: RangeTicksType
-  Track?: RangeTrackType
-  ValueMax?: RangeValueMaxType
-  ValueMin?: RangeValueMinType
-  Values?: RangeValuesType
+  Debug?: RangeDebugComponent
+  Input?: RangeInputComponent
+  InputMin?: RangeInputMinComponent
+  InputMax?: RangeInputMaxComponent
+  Inputs?: RangeInputsComponent
+  Layout?: RangeLayoutComponent
+  Limits?: RangeLimitsComponent
+  Output?: RangeOutputComponent
+  Selection?: RangeSelectionComponent
+  Slider?: RangeSliderComponent
+  ThumbMax?: RangeThumbMaxComponent
+  ThumbMin?: RangeThumbMinComponent
+  Thumbs?: RangeThumbsComponent
+  Ticks?: RangeTicksComponent
+  Track?: RangeTrackComponent
+  ValueMax?: RangeValueMaxComponent
+  ValueMin?: RangeValueMinComponent
+  Values?: RangeValuesComponent
 }
 
 export type RangeState = {
@@ -265,22 +265,22 @@ export type RangeMinOnChange = (
 
 export type RangeEventListeners = Record<string, EventListener[]>
 
-export type RangeDebugType = React.FC
-export type RangeInputType = React.FC
-export type RangeInputMinType = React.FC
-export type RangeInputMaxType = React.FC
-export type RangeInputsType = React.FC
-export type RangeLayoutType = React.FC
-export type RangeLimitsType = React.FC
-export type RangeSelectType = React.FC
-export type RangeSelectionType = React.FC
-export type RangeSliderType = React.FC
-export type RangeThumbMaxType = React.FC
-export type RangeThumbMinType = React.FC
-export type RangeThumbsType = React.FC
-export type RangeTicksType = React.FC
-export type RangeTrackType = React.FC
-export type RangeOutputType = React.FC
-export type RangeValueMaxType = React.FC
-export type RangeValueMinType = React.FC
-export type RangeValuesType = React.FC
+export type RangeDebugComponent = React.FC
+export type RangeInputComponent = React.FC
+export type RangeInputMinComponent = React.FC
+export type RangeInputMaxComponent = React.FC
+export type RangeInputsComponent = React.FC
+export type RangeLayoutComponent = React.FC
+export type RangeLimitsComponent = React.FC
+export type RangeSelectComponent = React.FC
+export type RangeSelectionComponent = React.FC
+export type RangeSliderComponent = React.FC
+export type RangeThumbMaxComponent = React.FC
+export type RangeThumbMinComponent = React.FC
+export type RangeThumbsComponent = React.FC
+export type RangeTicksComponent = React.FC
+export type RangeTrackComponent = React.FC
+export type RangeOutputComponent = React.FC
+export type RangeValueMaxComponent = React.FC
+export type RangeValueMinComponent = React.FC
+export type RangeValuesComponent = React.FC

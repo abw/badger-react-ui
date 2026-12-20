@@ -13,4 +13,4 @@ export type TilesProps = {
   children?: React.ReactNode
 }
 
-export type TilesType = React.FC<TilesProps>
+export type TilesComponent = React.FC<TilesProps>

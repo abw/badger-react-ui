@@ -61,7 +61,7 @@ must be unaffected: all changes are to types only, never to runtime behaviour.
     [X] 6. Replaceable components that are given props are typed with them
            (`SelectItemSlotProps`, `PagerPageProps`, `SearchResultProps`,
            `MultiSelectOptionProps`, ...).  Those that are given none (e.g.
-           `SelectMenuType`) stay `React.FC`: they read their data with
+           `SelectMenuComponent`) stay `React.FC`: they read their data with
            the component's hook (`useSelect()`, `usePager()`, ...)
     [X] 7. `Confirm` `confirm`/`cancel` declared once.  `headicon` and
            `autocomplete` are kept as documented aliases, marked

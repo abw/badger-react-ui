@@ -5,9 +5,9 @@ import Storage from '@/src/utils/storage'
 import { classes } from '@/src/utils/classes'
 import { doNothing } from '@abw/badger-utils'
 import { Themed }    from '@/src/Theme'
-import { TabsetType } from './types'
+import { TabsetComponent } from './types'
 
-const Tabset: TabsetType = ({
+const Tabset: TabsetComponent = ({
   tabs,
   storageKey,
   storageItem='active-tab',

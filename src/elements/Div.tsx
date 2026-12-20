@@ -1,8 +1,8 @@
 import { stylePropsClasses } from '@/src/utils/classes'
 import { Themed } from '@/src/Theme'
-import { DivType } from './types'
+import { DivComponent } from './types'
 
-export const Div: DivType = ({
+export const Div: DivComponent = ({
   style,
   content,
   children,

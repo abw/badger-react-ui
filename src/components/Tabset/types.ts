@@ -36,8 +36,8 @@ export type TabsetProps = {
   center?: boolean
   right?: boolean
   activeTab?: number
-  Body?: TabsetBodyType
+  Body?: TabsetBodyComponent
 }
 
-export type TabsetBodyType = React.FC<TabsetBodyProps>
-export type TabsetType = React.FC<TabsetProps>
+export type TabsetBodyComponent = React.FC<TabsetBodyProps>
+export type TabsetComponent = React.FC<TabsetProps>

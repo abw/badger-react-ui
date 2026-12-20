@@ -31,13 +31,13 @@ export type DropdownMenuProps<O extends SelectOption = SelectOption> =
   triggerColor?: string
   triggerSize?: string
   placement?: Placement
-  Trigger?: DropdownMenuTriggerType
-  Content?: DropdownMenuContentType
-  Body?: DropdownMenuBodyType
-  Options?: DropdownMenuOptionsType
-  Option?: DropdownMenuOptionType
-  Heading?: DropdownMenuHeadingType
-  Separator?: DropdownMenuSeparatorType,
+  Trigger?: DropdownMenuTriggerComponent
+  Content?: DropdownMenuContentComponent
+  Body?: DropdownMenuBodyComponent
+  Options?: DropdownMenuOptionsComponent
+  Option?: DropdownMenuOptionComponent
+  Heading?: DropdownMenuHeadingComponent
+  Separator?: DropdownMenuSeparatorComponent,
   validOption?: IsValidOption
   displayOption?: WithIconsRenderer
   onSelect?: (value: O) => void
@@ -91,10 +91,10 @@ export type DropdownMenuSeparatorProps = {
   option: SelectOptionObject,
 }
 
-export type DropdownMenuContentType = React.FC
-export type DropdownMenuTriggerType = React.FC
-export type DropdownMenuBodyType = React.FC
-export type DropdownMenuOptionsType = React.FC
-export type DropdownMenuOptionType = React.ComponentType<DropdownMenuOptionProps & { onMouseEnter: () => void }>
-export type DropdownMenuHeadingType = React.ComponentType<DropdownMenuHeadingProps>
-export type DropdownMenuSeparatorType = React.ComponentType<DropdownMenuSeparatorProps>
+export type DropdownMenuContentComponent = React.FC
+export type DropdownMenuTriggerComponent = React.FC
+export type DropdownMenuBodyComponent = React.FC
+export type DropdownMenuOptionsComponent = React.FC
+export type DropdownMenuOptionComponent = React.ComponentType<DropdownMenuOptionProps & { onMouseEnter: () => void }>
+export type DropdownMenuHeadingComponent = React.ComponentType<DropdownMenuHeadingProps>
+export type DropdownMenuSeparatorComponent = React.ComponentType<DropdownMenuSeparatorProps>

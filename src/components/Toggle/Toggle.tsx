@@ -2,10 +2,10 @@ import { Themed } from '@/src/Theme'
 import { Buttons, classes } from '@/src/index'
 import { doNothing } from '@abw/badger-utils'
 import { defaultToggleOptions, selectedToggleIndex } from './Utils'
-import { ToggleType } from './types'
+import { ToggleComponent } from './types'
 import { ButtonsProps } from '@/components/Buttons/types'
 
-const Toggle: ToggleType = ({
+const Toggle: ToggleComponent = ({
   selected=0,
   findSelectedIndex=selectedToggleIndex,
   onSelect=doNothing,

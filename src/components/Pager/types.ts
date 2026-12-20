@@ -24,11 +24,11 @@ export type PagerContextProps = {
   currentPageClass?: string
   pageSeparatorClass?: string
   pageSeparator?: React.ReactNode
-  Page?: PagerPageType
-  Pages?: PagerPagesType
-  Separator?: PagerSeparatorType
-  Previous?: PagerPreviousType
-  Next?: PagerNextType
+  Page?: PagerPageComponent
+  Pages?: PagerPagesComponent
+  Separator?: PagerSeparatorComponent
+  Previous?: PagerPreviousComponent
+  Next?: PagerNextComponent
 }
 
 export type PagerPageProps = {
@@ -55,12 +55,12 @@ export type PagerContextRenderProps = PagerContextProps & {
 }
 
 export type PagerProps = PagerContextProps & {
-  Content?: PagerContentType
+  Content?: PagerContentComponent
 }
-export type PagerPageType = React.ComponentType<PagerPageProps>
-export type PagerSeparatorType = React.FC
-export type PagerPagesType = React.FC
-export type PagerPreviousType = React.FC
-export type PagerNextType = React.FC
-export type PagerContentType = React.FC
-export type PagerType = React.FC<PagerProps>
+export type PagerPageComponent = React.ComponentType<PagerPageProps>
+export type PagerSeparatorComponent = React.FC
+export type PagerPagesComponent = React.FC
+export type PagerPreviousComponent = React.FC
+export type PagerNextComponent = React.FC
+export type PagerContentComponent = React.FC
+export type PagerComponent = React.FC<PagerProps>

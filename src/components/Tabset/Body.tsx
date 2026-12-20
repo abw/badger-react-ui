@@ -1,6 +1,6 @@
-import { TabsetBodyType } from './types'
+import { TabsetBodyComponent } from './types'
 
-const Body: TabsetBodyType = ({
+const Body: TabsetBodyComponent = ({
   tab
 }) => {
   if (! tab) {

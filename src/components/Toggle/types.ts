@@ -39,10 +39,10 @@ export type ToggleSelect = (
   n: number
 ) => void
 
-export type ToggleType = React.FC<ToggleProps>
+export type ToggleComponent = React.FC<ToggleProps>
 export type UseToggleType = (props: UseToggleProps) => [
   ToggleOption,
-  ToggleType,
+  ToggleComponent,
   (option: ToggleOption | ToggleValue) => void,
   () => void
 ]

@@ -11,4 +11,4 @@ export type OverlayProps = {
   children?: React.ReactNode
 }
 
-export type OverlayType = React.FC<OverlayProps>
+export type OverlayComponent = React.FC<OverlayProps>

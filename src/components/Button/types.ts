@@ -1,4 +1,4 @@
-import { WithIconsProps, WithIconsType } from '@/components/Icon'
+import { WithIconsProps, WithIconsComponent } from '@/components/Icon'
 import { MaybeTrueOrNumberString, Size } from '@/src/types'
 
 // includes `ref`, which is passed through to the <button>
@@ -19,7 +19,7 @@ export type ButtonProps = {
   label?: string,
   tabIndex?: number,
   tooltip?: string,
-  Content?: WithIconsType,
+  Content?: WithIconsComponent,
 } & WithIconsProps
   & Omit<ButtonHTMLAttrs, 'className'>
 

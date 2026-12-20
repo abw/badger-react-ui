@@ -25,15 +25,15 @@ export type SelectProps<O extends SelectOption = SelectOption> =
   onSelect?: (value?: O) => void,
   findOption?: FindOption
   searchOptions?: SearchOptions
-  Content?: SelectContentType
-  Input?: SelectInputType,
-  Search?: SelectSearchType,
-  Menu?: SelectMenuType,
-  Item?: SelectItemType
-  NoOptions?: SelectNoOptionsType
-  Heading?: SelectHeadingType
-  Separator?: SelectSeparatorType
-  Option?: SelectOptionType
+  Content?: SelectContentComponent
+  Input?: SelectInputComponent,
+  Search?: SelectSearchComponent,
+  Menu?: SelectMenuComponent,
+  Item?: SelectItemComponent
+  NoOptions?: SelectNoOptionsComponent
+  Heading?: SelectHeadingComponent
+  Separator?: SelectSeparatorComponent
+  Option?: SelectOptionComponent
 }
 
 export type SelectRenderProps =
@@ -83,12 +83,12 @@ export type SelectSeparatorProps = {
   option: SelectOptionObject
 }
 
-export type SelectContentType = React.FC
-export type SelectInputType = React.FC
-export type SelectSearchType = React.FC
-export type SelectMenuType = React.FC
-export type SelectItemType = React.ComponentType<SelectItemSlotProps>
-export type SelectNoOptionsType = React.FC
-export type SelectHeadingType = React.ComponentType<SelectHeadingProps>
-export type SelectSeparatorType = React.ComponentType<SelectSeparatorProps>
-export type SelectOptionType = React.ComponentType<SelectOptionProps & SelectItemSlotProps>
+export type SelectContentComponent = React.FC
+export type SelectInputComponent = React.FC
+export type SelectSearchComponent = React.FC
+export type SelectMenuComponent = React.FC
+export type SelectItemComponent = React.ComponentType<SelectItemSlotProps>
+export type SelectNoOptionsComponent = React.FC
+export type SelectHeadingComponent = React.ComponentType<SelectHeadingProps>
+export type SelectSeparatorComponent = React.ComponentType<SelectSeparatorProps>
+export type SelectOptionComponent = React.ComponentType<SelectOptionProps & SelectItemSlotProps>

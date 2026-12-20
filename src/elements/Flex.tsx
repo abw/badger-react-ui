@@ -1,8 +1,8 @@
 import { stylePropsClasses } from '@/src/utils/classes'
 import { Themed } from '@/src/Theme'
-import { FlexType } from './types'
+import { FlexComponent } from './types'
 
-export const Flex: FlexType = ({
+export const Flex: FlexComponent = ({
   children,
   ...props
 }) =>
