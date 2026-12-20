@@ -7,10 +7,13 @@ export type SearchResult = RenderableValue & {
 }
 export type SearchResults = Array<SearchResult> | null
 
-export type SearchProps = DebugOptions & {
+// The type of a result, R, is inferred from what onSearch() returns, and is
+// the type of the result that is passed to onSelect(), displayValue() and
+// displayResult().  It defaults to SearchResult.
+export type SearchProps<R extends SearchResult = SearchResult> = DebugOptions & {
   children?: React.ReactNode
-  onSearch: SearchOnSearch
-  value?: SearchResult
+  onSearch: SearchOnSearch<R>
+  value?: R
   initialValue?: string
   minLength?: number
   debounceTime?: number
@@ -39,9 +42,9 @@ export type SearchProps = DebugOptions & {
   onBlur?: () => void
   onClear?: () => void
   onReset?: () => void
-  onSelect?: SearchResultCallback
-  displayValue?: SearchResultRender
-  displayResult?: SearchResultRender
+  onSelect?: SearchResultCallback<R>
+  displayValue?: SearchValueRender<R>
+  displayResult?: SearchResultRender<R>
   Content?: SearchContentComponent
   Input?: SearchInputComponent
   Results?: SearchResultsComponent
@@ -84,7 +87,13 @@ export type SearchRenderProps =
     displayResult: SearchResultRender
   }
 
-export type SearchResultRender = (result: SearchResult) => string
+// displayValue() returns the text for the input when a result is selected
+export type SearchValueRender<R extends SearchResult = SearchResult> =
+  (result: R) => string
+// displayResult() returns what is shown for a result in the list, which can
+// be text or a React element
+export type SearchResultRender<R extends SearchResult = SearchResult> =
+  (result: R) => React.ReactNode
 
 export type SearchResultProps = {
   result: SearchResult
@@ -97,9 +106,11 @@ export type SearchResultProps = {
 // controlled programmatically
 export type SearchHandle = Pick<SearchActions, 'clear' | 'reset'>
 
-export type SearchOnSearch = (input: string, search: SearchHandle) => SearchResult[] | Promise<SearchResult[]>
+export type SearchOnSearch<R extends SearchResult = SearchResult> =
+  (input: string, search: SearchHandle) => R[] | Promise<R[]>
 export type SearchThisCallback = (search: SearchHandle) => void
-export type SearchResultCallback = (result: SearchResult) => void
+export type SearchResultCallback<R extends SearchResult = SearchResult> =
+  (result: R) => void
 export type SearchContentComponent = React.FC
 export type SearchInputComponent = React.FC
 export type SearchResultsComponent = React.FC

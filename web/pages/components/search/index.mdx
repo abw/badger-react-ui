@@ -137,6 +137,22 @@ The default value is <code>{SEARCH_ERROR_CLASS}</code>.
 
 ## TypeScript
 
+The type of the results is inferred from what `onSearch` returns.  It is the
+type of the result passed to `onSelect`, `displayValue` and `displayResult`.
+`displayValue` returns the text to put in the input and `displayResult` returns
+what to show in the list, which can be a React element.
+
+```tsx
+type Person = { id: number, name: string, company: string }
+
+<Search
+  onSearch={input => people.filter(person => person.name.includes(input))}
+  displayResult={person => <div>{person.name} ({person.company})</div>}
+  displayValue={person => person.name}
+  onSelect={person => console.log(person.id)}
+/>
+```
+
 The `Result` component is given `SearchResultProps`.  The components that are
 given no props can read the state of the search with the `useSearch()` hook.
 

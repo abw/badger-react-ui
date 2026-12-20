@@ -5,10 +5,10 @@ import { debugFunction, defaultRenderer, errorMessage, scrollParentChild } from 
 import { ChangeEvent, useCallback, useEffect, useRef, useState } from 'react'
 import {
   SearchProps, SearchState, SearchResult, SearchResults,
-  SearchRenderProps, SearchHandle, SearchResultRender,
+  SearchRenderProps, SearchHandle, SearchResultRender, SearchValueRender,
 } from './types'
 
-const defaultDisplayValue  = defaultRenderer('displayValue') as SearchResultRender
+const defaultDisplayValue  = defaultRenderer('displayValue') as SearchValueRender
 const defaultDisplayResult = defaultRenderer('displayResult') as SearchResultRender
 
 const inactiveState = {
