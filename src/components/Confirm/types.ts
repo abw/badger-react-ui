@@ -13,18 +13,6 @@ export type ConfirmProps = {
   cancelText?: string
   cancelColor?: string
   cancelClass?: string
-  confirm?: {
-    iconRight?:  string
-    text?:       string
-    color?:      string
-    className?:  string
-  }
-  cancel?: {
-    iconLeft?:   string
-    text?:       string
-    color?:      string
-    className?:  string
-  },
   text?: string,
   color?: string
   icon?: string

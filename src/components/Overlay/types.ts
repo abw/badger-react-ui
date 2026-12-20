@@ -1,6 +1,6 @@
 import { OnClick } from '@/src/types'
 
-export interface OverlayProps {
+export type OverlayProps = {
   color?: string
   className?: string
   light?: boolean

@@ -2,7 +2,7 @@ import Context from './Context'
 import SelectOption from './Option'
 import SelectHeading from './Heading'
 import SelectSeparator from './Separator'
-import { SelectItemProps } from './types'
+import { SelectItemProps, SelectItemSlotProps } from './types'
 import { selectOptionAsObject } from '@/src/utils'
 
 export const SelectItem = Context.Consumer<
@@ -26,7 +26,7 @@ export const SelectItem = Context.Consumer<
           : <Option
               option={option}
               optionObject={optionObject}
-              {...props}
+              {...props as Omit<SelectItemSlotProps, 'option'>}
             />
     )
   }

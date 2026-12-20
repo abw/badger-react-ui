@@ -18,12 +18,9 @@ Should we export all the sub-components, e.g. BadgePrefix, BadgeSuffix?
 Should we theme all sub-components, e.g. CheckboxInput, CheckboxLabel
 (I think not)
 
-Component like Button seem to be able to accept any properties.
-
-    <Button notAllowed="NOPE"/>
-
-This just ends up being passed to the `<button>` element and raising a
-warning.
+UPDATE: unknown properties (e.g. `<Button notAllowed="NOPE"/>`) are now
+rejected by themed components.  The exceptions were `Icon`, `Icons` and the
+`Div`/`Flex`/`Grid` elements (see the audit below).
 
 There seems to be a fundamental problem when trying to pass a component
 with non-optional children to `Themed()`:
@@ -35,8 +32,52 @@ revisit react-one-louder.
 UPDATE: so it's seems it's an inherent issue when using an interface.
 Sub-optimal fix is to use a type instead.
 
-Actually, there seems to be a larger problem with Themed(), e.g. Table
-which loses all type checking when a themed component.
+UPDATE: `Themed()` now preserves the type of the component (see the audit).
+
+## Types audit (2026-12-20)
+
+Checked every component's `types.ts` with probe components.  JavaScript users
+must be unaffected: all changes are to types only, never to runtime behaviour.
+
+    [X] 1. Deleted `src/OLD-index.d.ts` (lint now passes), `MaybeNumber` and
+           commented-out blocks in types files
+    [X] 2. `StyleProps` and `SizeColorProps` no longer have an index signature,
+           so `Icon` and `Icons` reject unknown props.  `Div`, `Flex` and
+           `Grid` keep arbitrary props on purpose (`ClassFlagProps`): any extra
+           prop is a CSS class flag, e.g. `<Div flex center>`.
+           `IconsProps` no longer requires `name`
+    [X] 3. `Table` is generic over its row type (inferred from `rows`)
+    [X] 4. `Select`, `MultiSelect` and `DropdownMenu` are generic over the
+           option type, `Radio` over the value type.  `Select`'s `value` also
+           accepts the value of an option, as it always did at runtime.
+           `Toggle` was left alone: its values are already restricted to
+           `string | number | boolean`
+    [X] 5. `Themed()` (in `src/Theme.tsx`) now returns the same type as the
+           component it is given, so generics and props survive and the
+           `as typeof X` casts are gone.  `Themed<Props>(...)` still works.
+           Because `ref` used to be accepted (as `unknown`) on everything, it
+           is now declared on `Button`, `Badge` and `Table`, the components
+           that pass it on to a DOM element
+    [X] 6. Replaceable components that are given props are typed with them
+           (`SelectItemSlotProps`, `PagerPageProps`, `SearchResultProps`,
+           `MultiSelectOptionProps`, ...).  Those that are given none (e.g.
+           `SelectMenuType`) stay `React.FC`: they read their data with
+           the component's hook (`useSelect()`, `usePager()`, ...)
+    [X] 7. `Confirm` `confirm`/`cancel` declared once.  `headicon` and
+           `autocomplete` are kept as documented aliases, marked
+           `@deprecated`.  `size` is `Size`, which suggests the standard sizes
+           but accepts any string.  `color` is still `string`
+    [X] 8. `DataTableColumn` keeps its index signature (extra column
+           properties are available to display functions and filters, and a
+           test relies on it) but now declares `visible`, `sort` and
+           `selectOptions`, which were used but untyped.  `Sortable` also
+           keeps its index signature: extra props are passed on to the items
+    [X] 9. No `interface` declarations left.  `*Type` component types renamed
+           to `*Component` (breaking for TypeScript users).  `@ts-expect-error`
+           down from 18 to 1 (the deliberate `switch` fall-through in
+           `Select/Context.ts`).  `TableV1` has a `.d.ts`
+    [X] 10. Type tests in `test/types/`.  They use `@ts-expect-error`, so
+           `pnpm typecheck` checks them (an unused one is an error)
 
 ## Components
 

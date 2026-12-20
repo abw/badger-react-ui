@@ -1,3 +1,4 @@
+import { Size } from '@/src/types'
 import { Placement } from '@floating-ui/react'
 import { WithIconsProps } from '../Icon'
 import { useTrigger, UseTriggerProps } from '@/src/hooks'
@@ -10,7 +11,7 @@ export type DropdownProps =
   content?: React.ReactNode
   children?: React.ReactNode
   className?: string
-  size?: string
+  size?: Size
   offset?: number
   right?: boolean
   wide?: boolean

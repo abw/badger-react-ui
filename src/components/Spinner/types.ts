@@ -1,5 +1,6 @@
+import { Size } from '@/src/types'
 export type SpinnerProps = {
-  size?: string
+  size?: Size
   className?: string
   icon?: string
   color?: string

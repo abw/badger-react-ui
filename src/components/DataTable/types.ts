@@ -5,6 +5,7 @@ import { MouseEventHandler, ReactNode } from 'react'
 import { UseComplexValuesSetters } from '@/src/hooks'
 import { PagerProps } from '../Pager/types'
 import { SortableDataItem } from '../Sortable'
+import type { ObjectSortFunction } from '@abw/badger-utils'
 
 export type DataTableModelDefaults = typeof dataTableModelDefaults
 export type DataTableRenderDefaults = typeof dataTableRenderDefaults
@@ -78,8 +79,6 @@ export type DataTableState = {
 }
 export type DataTableStateSetters = UseComplexValuesSetters<DataTableState>
 
-// export type DataTableColumnId = string | number
-// export type DataTableColumnIds = DataTableColumnId[]
 export type DataTableColumns = Record<string, DataTableColumn>
 export type DataTableColumn<R extends object = DataTableRowData> = {
   id: string
@@ -92,6 +91,8 @@ export type DataTableColumn<R extends object = DataTableRowData> = {
   align?: Alignment
   right?: boolean
   center?: boolean
+  /** the options for a `select` filter */
+  selectOptions?: SelectOption[]
   selectValue?: (option: SelectOption) => DataTableFilterValue
   filterComponent?: DataTableFilterInputComponent
   filterPlaceholder?: string
@@ -101,6 +102,13 @@ export type DataTableColumn<R extends object = DataTableRowData> = {
   trueText?: string
   falseText?: string
   display?: DataTableCellDisplayFn<R>
+  /** the opposite of `hidden` */
+  visible?: boolean
+  /** a custom function used to sort the rows by this column */
+  sort?: ObjectSortFunction
+  // Any other properties are kept on the column and are available to display
+  // functions, filters, etc.  The downside is that a misspelt option is not
+  // reported.  The named properties above are all type checked.
   [key:string]: unknown
 }
 
@@ -145,7 +153,6 @@ export type DataTableFilterInputProps = {
   placeholder?: string
   column: DataTableColumn
   setFilter: (value: DataTableFilterValue) => void
-  // setFilter,
 }
 export type DataTableFilterProps = {
   name: string

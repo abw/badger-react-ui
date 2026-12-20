@@ -1,3 +1,4 @@
+import { Size } from '@/src/types'
 import { ComponentType, ReactNode } from 'react'
 import { WithIconsProps } from '../Icon'
 
@@ -22,7 +23,7 @@ export type TabsetProps = {
   tabs: TabsetTabType[]
   className?: string
   color?: string
-  size?: string
+  size?: Size
   activeClass?: string
   bodyClass?: string
   disabledClass?: string

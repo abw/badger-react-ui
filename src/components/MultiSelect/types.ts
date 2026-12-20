@@ -4,28 +4,24 @@ import { multiSelectModelDefaults, multiSelectRenderDefaults } from './defaults'
 import { PropsObject } from '@/src/types'
 import { SortableDataItem } from '../Sortable'
 import { SelectProps } from '../Select/types'
-// import { UseComplexValuesSetters } from '@/src/hooks'
 
 export type MultiSelectModelDefaults  = typeof multiSelectModelDefaults
 export type MultiSelectRenderDefaults = typeof multiSelectRenderDefaults
 
-export type MultiSelectProps =
+export type MultiSelectProps<O extends SelectOption = SelectOption> =
   DebugOptions &
   Partial<MultiSelectModelDefaults> &
   Partial<MultiSelectRenderDefaults> &
-  MultiSelectCommonProps & {
-  value?: SelectOption | SelectOption[]
-  values?: SelectOption[]
-  onChange?: (values: SelectOption[]) => void
-  onUpdate?: (values: SelectOption[]) => void
+  MultiSelectCommonProps<O> & {
+  value?: O | O[]
+  values?: O[]
+  onChange?: (values: O[]) => void
+  onUpdate?: (values: O[]) => void
 }
 
 export type MultiSelectRenderProps =
-  // Omit<MultiSelectRenderDefaults, 'selectedIcon'> &
   MultiSelectRenderDefaults &
   MultiSelectCommonProps & {
-  // MultiSelectState &
-  // MultiSelectStateSetters & {
   values: SelectOption[]
   contentClass: string
   optionIsSelected: (option: SelectOption) => boolean,
@@ -35,30 +31,22 @@ export type MultiSelectRenderProps =
   setValuesOrder: (values: SelectOption[]) => void
 }
 
-export type MultiSelectCommonProps = {
-  options: SelectOption[],
+export type MultiSelectCommonProps<O extends SelectOption = SelectOption> = {
+  options: O[],
   search?: boolean
   className?: string,
   sortable?: boolean
   selectedIcon?: string | PropsObject
   unselectedIcon?: string | PropsObject
   Content?: React.FC
-  Option?: React.FC
-  Select?: React.FC
-  Selection?: React.FC
+  Option?: React.ComponentType<MultiSelectOptionProps>
+  Select?: React.ComponentType<SelectProps>
+  Selection?: React.ComponentType<MultiSelectSelectionProps>
   Selections?: React.FC
   SortSelections?: React.FC
   select?: Omit<SelectProps, 'options' | 'value' | 'onUpdate' | 'onSelect'>
-    // findOption?: FindOption
-    // searchOptions?: SearchOptions
 }
 
-/*
-export type MultiSelectState = {
-  test: number
-}
-export type MultiSelectStateSetters = UseComplexValuesSetters<MultiSelectState>
-*/
 
 export type MultiSelectOptionProps = {
   option: SelectOption
@@ -66,8 +54,6 @@ export type MultiSelectOptionProps = {
 
 export type MultiSelectSelectionProps = {
   selection: SelectOption,
-  //displaySelection,
-  //unselectMultiOption,
   dragHandle?: React.JSX.Element
 }
 

@@ -14,7 +14,5 @@ function DataTable<R extends object = DataTableRowData>({
   )
 }
 
-// Themed() loses the type parameter, so restore it: the row type R is
-// inferred from the rows prop and is passed to column display functions
-export default Themed(DataTable, 'DataTable') as typeof DataTable
+export default Themed(DataTable, 'DataTable')
 

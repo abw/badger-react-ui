@@ -3,10 +3,10 @@ import { ButtonComponent, ButtonProps } from '../Button/types'
 import { SpinnerComponent, SpinnerProps } from '../Spinner/types'
 import { SelectOption } from '@/src/utils'
 import { RangeOption, RangeState, RangeValue } from '../Range/types'
-import { SearchOnSearch } from '../Search/types'
+import { SearchOnSearch, SearchResult } from '../Search/types'
 export type * as BadgerFormTypes from '@abw/badger-form'
 
-export interface SubmittingProps extends SpinnerProps {
+export type SubmittingProps = SpinnerProps & {
   text?: string
   size?: string
   className?: string
@@ -17,24 +17,24 @@ export interface SubmittingProps extends SpinnerProps {
   Spinner?: SpinnerComponent
 }
 
-export interface CancelProps extends ButtonProps {
+export type CancelProps = ButtonProps & {
   Button?: ButtonComponent
 }
 
-export interface ResetProps extends ButtonProps {
+export type ResetProps = ButtonProps & {
   Button?: ButtonComponent
 }
 
-export interface SubmitProps extends ButtonProps {
+export type SubmitProps = ButtonProps & {
   Button?: ButtonComponent
 }
 
-export interface CancelSubmitProps extends FormButtonsProps {
+export type CancelSubmitProps = FormButtonsProps & {
   cancel?: CancelProps
   submit?: SubmitProps
 }
 
-export interface ResetSubmitProps extends FormButtonsProps {
+export type ResetSubmitProps = FormButtonsProps & {
   reset?: ResetProps
   submit?: SubmitProps
 }
@@ -75,8 +75,14 @@ export type InputRangeMaxFieldExtras = {
 
 export type InputSearchFieldExtras = {
   onSearch: SearchOnSearch
+  selectValue: (option?: SearchResult) => FieldValue
+  onUpdate?: (option?: SearchResult) => void
+}
+
+export type InputMultiSelectFieldExtras = {
+  options: SelectOption[]
   selectValue: (option?: SelectOption) => FieldValue
-  onUpdate?: (option?: SelectOption) => void
+  onUpdate?: (values: SelectOption[]) => void
 }
 
 export type InputSelectFieldExtras = {

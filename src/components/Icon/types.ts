@@ -1,8 +1,7 @@
-// import { PropsObject } from '@/src/types'
 import { SizeColorProps } from '@/src/utils'
 import { ReactNode } from 'react'
 
-export interface IconProps extends SizeColorProps {
+export type IconProps = SizeColorProps & {
   name: string,
   path?: string,
   type?: string,
@@ -12,13 +11,9 @@ export interface IconProps extends SizeColorProps {
   onClick?: (e: MouseEvent) => void
 }
 
-// export interface IconsProps extends Omit<IconProps, 'name'> {
-export interface IconsProps extends IconProps {
+export type IconsProps = Omit<IconProps, 'name'> & {
   names: string,
 }
-//export type IconsProps = IconProps & {
-//  names: string,
-//}
 
 export type WithIconsProps = {
   icon?: string

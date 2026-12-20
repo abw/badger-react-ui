@@ -2,14 +2,18 @@ import Context       from './Context'
 import SelectContent from './Content'
 import { Themed }    from '@/src/Theme'
 import { SelectProps } from './types.js'
+import { SelectOption } from '@/src/utils'
 
-const Select = ({
+function Select<O extends SelectOption = SelectOption>({
   Content=SelectContent,
   ...props
-}: SelectProps) =>
-  <Context.Provider {...props}>
-    <Content/>
-  </Context.Provider>
+}: SelectProps<O>) {
+  return (
+    <Context.Provider {...props as SelectProps}>
+      <Content/>
+    </Context.Provider>
+  )
+}
 
 const ThemedSelect = Themed(Select, 'Select')
 export default ThemedSelect

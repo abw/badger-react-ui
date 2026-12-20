@@ -47,9 +47,8 @@ export const RangeSelect = Context.Consumer<
               })
             ) as RangeSelectOption[]
           }
-          // @ts-expect-error.  Not playing
           onSelect={
-            (option: RangeSelectOption) => setInput(option?.value || 0)
+            (option) => setInput(option?.value || 0)
           }
           onUpdate={doNothing}
         />

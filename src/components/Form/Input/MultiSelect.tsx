@@ -2,7 +2,8 @@ import UIMultiSelect from '@/components/MultiSelect/MultiSelect'
 import { useField } from '@abw/badger-form'
 import { identity, hasValue, isArray } from '@abw/badger-utils'
 import { doNothing } from '@abw/badger-utils'
-import { InputSelectFieldExtras } from '../types'
+import { SelectOption } from '@/src/utils'
+import { InputMultiSelectFieldExtras } from '../types'
 
 const MultiSelect = () => {
   const {
@@ -11,22 +12,22 @@ const MultiSelect = () => {
     value,
     onChange,
     ...props
-  } = useField<InputSelectFieldExtras>()
+  } = useField<InputMultiSelectFieldExtras>()
 
   return (
     <UIMultiSelect
       {...props}
-      // @ts-expect-error.  I'm giving up
       values={
-        hasValue(value)
-          ? isArray(value)
-            ? value
-            : String(value).length
-              ? [value]
-              : [ ]
-          : [ ]
+        (
+          hasValue(value)
+            ? isArray(value)
+              ? value
+              : String(value).length
+                ? [value]
+                : [ ]
+            : [ ]
+        ) as SelectOption[]
       }
-      // @ts-expect-error.  Really had enough of this shit
       onUpdate={onUpdate}
       onChange={
         values => onChange(

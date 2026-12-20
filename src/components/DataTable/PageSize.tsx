@@ -19,8 +19,7 @@ export const DataTablePageSize = Context.Consumer(
             n => ({ value: n, text: pageSizeText(n) })
           )
         }
-        // @ts-expect-error - it's an object, I know what it is.
-        onSelect={ item  => setPageSize(item.value) }
+        onSelect={ item => setPageSize(item.value) }
       />
     </div>
 )

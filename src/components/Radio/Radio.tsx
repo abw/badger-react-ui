@@ -3,22 +3,23 @@ import { useId } from 'react'
 import { Themed }  from '@/src/Theme'
 import { classes } from '@/src/utils/classes'
 import { isObject } from '@abw/badger-utils'
-import { RadioOptionItem, RadioOptionObject, RadioType } from './types.js'
+import { RadioOnChange, RadioOptionObject, RadioProps } from './types.js'
 
-const Radio: RadioType = ({
+function Radio<V = unknown>({
   name,
   value,
   options,
   className='radioset',
   disabled,
   Option=RadioOption,
+  onChange,
   ...props
-}) => {
+}: RadioProps<V>) {
   const id = useId()
   return (
     <div className={classes(className, { disabled })}>
       { options.map(
-        (opt: RadioOptionItem) => {
+        (opt) => {
           const option = isObject(opt)
             ? opt as RadioOptionObject
             : { value: opt, label: opt } as RadioOptionObject
@@ -29,6 +30,7 @@ const Radio: RadioType = ({
               option={option}
               checked={option.value === value}
               value={value}
+              onChange={onChange as RadioOnChange}
               {...props}
             />
           )

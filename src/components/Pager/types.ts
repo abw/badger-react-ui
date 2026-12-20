@@ -1,4 +1,4 @@
-import { OnClick } from '@/src/types'
+import { OnClick, Size } from '@/src/types'
 
 export type PagerLabeller = (n?: number) => string
 
@@ -7,7 +7,7 @@ export type PagerContextProps = {
   setPage: (n: number) => void,
   page?: number
   className?: string
-  size?: string
+  size?: Size
   color?: string
   label?: string
   buttonClass?: string
@@ -32,24 +32,15 @@ export type PagerContextProps = {
 }
 
 export type PagerPageProps = {
-  text?: string
+  page?: number
+  pageNo?: number | null
+  text?: string | number | null
   className?: string
   current?: boolean
   disabled?: boolean
   onClick?: OnClick
 }
 
-/*
-export type PagerSeparatorProps = {
-  pageSeparatorClass?: string
-  pageSeparator?: string
-}
-
-export type PagerLabelProps = {
-  pageSeparatorClass?: string
-  pageSeparator?: string
-}
-*/
 
 export type PagerContextRenderProps = PagerContextProps & {
   firstPage: number
@@ -66,9 +57,7 @@ export type PagerContextRenderProps = PagerContextProps & {
 export type PagerProps = PagerContextProps & {
   Content?: PagerContentType
 }
-// export type PagerPageType = React.FC<PagerPageProps>
-// export type PagerSeparatorType = React.FC<PagerSeparatorProps>
-export type PagerPageType = React.FC
+export type PagerPageType = React.ComponentType<PagerPageProps>
 export type PagerSeparatorType = React.FC
 export type PagerPagesType = React.FC
 export type PagerPreviousType = React.FC

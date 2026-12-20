@@ -1,13 +1,13 @@
 import TableContent from './Content'
 import { Themed } from '@/src/Theme'
-import { TableProps } from './types.js'
+import { TableColumnsRow, TableProps } from './types.js'
 import { hasValue } from '@abw/badger-utils'
 import { expandTableColumns } from './Utils.js'
 import {
   borderClass, classes, colorClass, radiusClass, shadowClass
 } from '@/src/utils/classes'
 
-const Table = ({
+const Table = <R extends object = TableColumnsRow>({
   className,
   border,
   color,
@@ -30,7 +30,7 @@ const Table = ({
   rows,
   Content=TableContent,
   ...props
-}: TableProps) => {
+}: TableProps<R>) => {
   const cls = classes(
     className, size,
     colorClass(color),
@@ -66,10 +66,5 @@ const Table = ({
   )
 }
 
-// export default Table
-// import { Themer } from '@/src/Themer'
-
 export const ThemedTable = Themed(Table)
-// export const ThemedTable = Themer(Table)
-// export default Themed(Table, 'Table')
 export default ThemedTable

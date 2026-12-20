@@ -1,3 +1,4 @@
+import { Size } from '@/src/types'
 import { CSSProperties } from 'react'
 import { SelectProps } from '../Select/types'
 import { RenderChildren } from '@abw/react-model'
@@ -23,7 +24,7 @@ export type RangeProps = DebugOptions & {
 
   disabled?: boolean
   color?: string
-  size?: string | number
+  size?: Size | number
 
   showTicks?: boolean
   showInput?: boolean

@@ -11,13 +11,11 @@ const DataTableFilterSelect = ({
   <Select
     value={value as SelectOption}
     onUpdate={doNothing}
-    // @ts-expect-error.  <sigh>
     options={column.selectOptions||[]}
-    // @ts-expect-error.  <sign again>
     onSelect={
-      (option: SelectOption) => setFilter(
+      (option) => setFilter(
         column.selectValue
-          ? column.selectValue(option)
+          ? column.selectValue(option as SelectOption)
           : isObject(option)
             ? option.value
             : option

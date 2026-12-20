@@ -30,6 +30,7 @@ export type SearchProps = DebugOptions & {
   noResults?: string
   noResultsClass?: string
   errorClass?: string
+  /** @deprecated alias for `autoComplete` */
   autocomplete?: React.HTMLInputAutoCompleteAttribute
   autoComplete?: React.HTMLInputAutoCompleteAttribute
   onLoad?: SearchThisCallback
@@ -86,6 +87,7 @@ export type SearchRenderProps =
 export type SearchResultRender = (result: SearchResult) => string
 
 export type SearchResultProps = {
+  result: SearchResult
   active: boolean
   onClick: React.MouseEventHandler
   onMouseEnter: React.MouseEventHandler

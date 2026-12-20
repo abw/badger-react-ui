@@ -1,20 +1,18 @@
+import { Size } from '@/src/types'
 import { WithIconsProps } from '../Icon'
-// import { Placement, ReferenceType } from '@floating-ui/react'
 import { Placement } from '@floating-ui/react'
 import { IsValidOption, SelectOption, SelectOptionObject, WithIconsRenderer } from '@/src/utils'
 import { useTrigger, UseTriggerProps } from '@/src/hooks'
 import { DropdownBodyProps, DropdownBodyRef, DropdownBodyStyle, DropdownIconProps, DropdownTriggerProps, DropdownTriggerRef } from '../Dropdown/types'
 
-export type DropdownMenuProps =
+export type DropdownMenuProps<O extends SelectOption = SelectOption> =
   UseTriggerProps &
   WithIconsProps & {
-  options: SelectOption[]
+  options: O[]
   closeOnSelect?: boolean
   bodyClass?: string
-  //content?: React.ReactNode
-  //children?: React.ReactNode
   className?: string
-  size?: string
+  size?: Size
   offset?: number
   right?: boolean
   wide?: boolean
@@ -42,8 +40,7 @@ export type DropdownMenuProps =
   Separator?: DropdownMenuSeparatorType,
   validOption?: IsValidOption
   displayOption?: WithIconsRenderer
-  // selectOption?: (option: SelectOption) => void
-  onSelect?: (value: SelectOption) => void
+  onSelect?: (value: O) => void
 }
 
 export type DropdownMenuRenderProps =
@@ -70,29 +67,9 @@ export type DropdownMenuRenderProps =
     selectOption: (option: SelectOption) => void
     selected?: SelectOption
     activeRef: (ref: HTMLElement | null) => void
-    // menuRef: React.RefObject<HTMLElement>
-    // floatingRef: (node: HTMLElement | null) => void
   }
 
 export type DropdownMenuBodyProps = DropdownBodyProps
-// export type DropdownMenuBodyProps = Omit<DropdownBodyProps, 'ref'>
-/*
-export type DropdownMenuState = MenuContextState
-
-export type DropdownMenuActions = MenuContextActions & {
-  onMouseEnter: () => void
-  onMouseLeave: () => void
-  onKeyDown: (event: React.KeyboardEvent) => void
-  setCursor: (cursor: number | null) => void
-  triggerRef: (ref: HTMLElement) => void
-  activeRef: (ref: HTMLElement | null) => void
-  menuRef: (ref: HTMLElement) => void
-}
-
-export type DropdownMenuTriggerProps = {
-  floatingRef: (node: ReferenceType | null) => void
-}
-*/
 
 export type DropdownMenuOptionProps = {
   option: SelectOption
@@ -118,6 +95,6 @@ export type DropdownMenuContentType = React.FC
 export type DropdownMenuTriggerType = React.FC
 export type DropdownMenuBodyType = React.FC
 export type DropdownMenuOptionsType = React.FC
-export type DropdownMenuOptionType = React.FC
-export type DropdownMenuHeadingType = React.FC
-export type DropdownMenuSeparatorType = React.FC
+export type DropdownMenuOptionType = React.ComponentType<DropdownMenuOptionProps & { onMouseEnter: () => void }>
+export type DropdownMenuHeadingType = React.ComponentType<DropdownMenuHeadingProps>
+export type DropdownMenuSeparatorType = React.ComponentType<DropdownMenuSeparatorProps>

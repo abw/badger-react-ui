@@ -1,3 +1,4 @@
+import { Size } from '@/src/types'
 import { ButtonProps } from '@/components/Button/types'
 import { ButtonsProps } from '../Buttons'
 
@@ -13,7 +14,7 @@ export type ToggleOptions = ToggleOption[]
 export type ToggleProps = Omit<ButtonsProps, 'onSelect'> & {
   selected?: ToggleValue
   className?: string
-  size?: string
+  size?: Size
   buttonsClass?: string
   activeProps?: ButtonProps
   inactiveProps?: ButtonProps

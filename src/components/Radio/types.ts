@@ -17,8 +17,8 @@ export type RadioInputProps = {
   className?: string
 }
 
-export type RadioOptionObject = {
-  value: unknown
+export type RadioOptionObject<V = unknown> = {
+  value: V
   text?: ReactNode
   label?: string
   name?: string
@@ -27,7 +27,8 @@ export type RadioOptionObject = {
   inputClass?: string
 }
 
-export type RadioOptionItem = RadioOptionObject | unknown
+// an option is either an object with a value or just the value itself
+export type RadioOptionItem<V = unknown> = RadioOptionObject<V> | V
 
 export type RadioOptionProps = {
   name: string
@@ -43,10 +44,14 @@ export type RadioOptionProps = {
   onChange: RadioOnChange
 }
 
-export type RadioProps = Omit<RadioOptionProps, 'name' | 'option'> & {
+// The value type V is inferred from `options` and is the type passed to
+// `value` and `onChange`
+export type RadioProps<V = unknown> =
+  Omit<RadioOptionProps, 'name' | 'option' | 'value' | 'onChange'> & {
   name?: string
-  value?: unknown
-  options: RadioOptionItem[]
+  value?: V
+  onChange: (value: V) => void
+  options: RadioOptionItem<V>[]
   className?: string
   disabled?: boolean
   Option?: RadioOptionType
@@ -55,4 +60,4 @@ export type RadioProps = Omit<RadioOptionProps, 'name' | 'option'> & {
 export type RadioLabelType = React.FC<RadioLabelProps>
 export type RadioInputType = React.FC<RadioInputProps>
 export type RadioOptionType = React.FC<RadioOptionProps>
-export type RadioType = React.FC<RadioProps>
+export type RadioType = <V = unknown>(props: RadioProps<V>) => React.ReactNode

@@ -75,9 +75,9 @@ export const useStateObject = <
     .keys(values)
     .reduce(
       (setters, key) => {
-        const setterName = `set${capitalFirstLetter(key)}` as keyof Setters
-        // @ts-expect-error - FIXME!
-        setters[setterName] = (newValue: unknown) => changeState(
+        const setterName = `set${capitalFirstLetter(key)}`
+        const record: Record<string, unknown> = setters
+        record[setterName] = (newValue: unknown) => changeState(
           oldState => ({
             ...oldState,
             [key]: maybeFunction(newValue, oldState[key])

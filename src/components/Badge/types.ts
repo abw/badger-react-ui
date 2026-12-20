@@ -1,8 +1,8 @@
-import { DivHTMLAttrs, MaybeTrueOrNumberString } from '@/src/types'
+import { DivHTMLAttrs, MaybeTrueOrNumberString, Size } from '@/src/types'
 import { WithIconsProps, WithIconsType } from '../Icon'
 
 export type BadgeProps = {
-  size?: string,
+  size?: Size,
   color?: string,
   compact?: boolean,
   className?: string,
@@ -22,7 +22,7 @@ export type BadgeProps = {
 } & WithIconsProps
   & Omit<
       DivHTMLAttrs,
-      'className' | 'name' | 'onClick' | 'ref'
+      'className' | 'name' | 'onClick'
     >
 
 export type BadgePrefixProps = {

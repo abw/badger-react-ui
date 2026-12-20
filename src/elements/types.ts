@@ -1,18 +1,22 @@
 import { StyleProps } from '@/src/utils/classes'
 import { CSSProperties, ReactNode } from 'react'
-import { MaybeTrueOrNumberString } from '../types'
+import { MaybeTrueOrNumberString, PropsObject } from '../types'
 
-export type DivProps = StyleProps & {
+// Div, Flex and Grid treat any other property as a CSS class flag, e.g.
+// <Div flex center>, so unlike most components they accept arbitrary props
+export type ClassFlagProps = PropsObject
+
+export type DivProps = StyleProps & ClassFlagProps & {
   style?: CSSProperties
   content?: ReactNode
   children?: ReactNode
 }
 
-export type FlexProps = StyleProps & {
+export type FlexProps = StyleProps & ClassFlagProps & {
   children?: ReactNode
 }
 
-export type GridProps = StyleProps & {
+export type GridProps = StyleProps & ClassFlagProps & {
   gap?: MaybeTrueOrNumberString
   children?: ReactNode
 }

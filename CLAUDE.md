@@ -91,7 +91,11 @@ See `src/components/Button/` for a simple example.
   `Headline`, `Icon`, ...). The current leaning is not to export or theme them.
 - Declare props with `type`, not `interface`: interfaces cause errors when
   passed to `Themed()`.
-- `Themed()` can lose type checking on the wrapped component (e.g. `Table`).
+- `Themed()` returns the same type as the component it wraps, including type
+  parameters. `ref` is only accepted on components whose props declare it
+  (`Button`, `Badge`, `Table`).
+- Slot component types are `*Component` (not `*Type`). Type checks live in
+  `test/types/` and use `@ts-expect-error`, so `pnpm typecheck` runs them.
 
 ## Code style
 

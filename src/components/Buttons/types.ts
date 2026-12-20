@@ -1,6 +1,6 @@
 import { ButtonProps, ButtonComponent } from '@/components/Button/types'
 
-export interface ButtonsProps extends ButtonProps {
+export type ButtonsProps = ButtonProps & {
   buttons?: Array<ButtonProps>,
   children?: React.ReactNode,
   className?: string,

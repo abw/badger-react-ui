@@ -1,9 +1,9 @@
 import React from 'react'
-import { MaybeTrueOrNumberString } from '@/src/types'
+import { MaybeTrueOrNumberString, Size } from '@/src/types'
 
-export type TableProps = {
+export type TableProps<R extends object = TableColumnsRow> = {
   className?: string,
-  size?: string
+  size?: Size
   color?: string
   border?: MaybeTrueOrNumberString
   radius?: MaybeTrueOrNumberString
@@ -28,8 +28,8 @@ export type TableProps = {
   BodyRow?: TableRowComponent
   FootRow?: TableRowComponent
   Content?: TableContentComponent
-  rows?: TableColumnsRows
-  columns?: TableColumns
+  rows?: TableColumnsRows<R>
+  columns?: TableColumns<R>
 } & HTMLTableAttrs
 
 
@@ -112,7 +112,7 @@ export type TableTextFn<Props=HTMLCellAttrs> = (props: Props) => React.ReactNode
 
 // Aliases for HTML attributes for table section (thead, tbody, tfoot),
 // row (tr) header (th) and data (td) cells.
-export type HTMLTableAttrs = React.ComponentPropsWithoutRef<'table'>
+export type HTMLTableAttrs = React.ComponentPropsWithRef<'table'>
 export type HTMLTableSectionAttrs =
   React.ClassAttributes<HTMLTableSectionElement> &
   React.HTMLAttributes<HTMLTableSectionElement>
@@ -135,20 +135,25 @@ export type TableContentComponent = React.FC<TableContentProps>
 //--------------------------------------------------------------------------
 // Columns mode
 //--------------------------------------------------------------------------
-export type TableColumns = string | string[] | TableColumnsTable
-export type TableColumnsTable = Record<string, TableColumn>
-export type TableColumn = {
-  head?: TableColumnSection
-  body?: TableColumnSection
+// The row type R is inferred from `rows` and passed to the functions that
+// generate the text for a column's cells
+export type TableColumns<R extends object = TableColumnsRow> =
+  string | string[] | TableColumnsTable<R>
+export type TableColumnsTable<R extends object = TableColumnsRow> =
+  Record<string, TableColumn<R>>
+export type TableColumn<R extends object = TableColumnsRow> = {
+  head?: TableColumnSection<R>
+  body?: TableColumnSection<R>
 }
-export type TableColumnSection = TableColumnSectionText | TableColumnSectionProps
-export type TableColumnSectionText = TableText<TableColumnsRowProp>
-export type TableColumnSectionProps = TableCellProps<TableColumnsRowProp>
+export type TableColumnSection<R extends object = TableColumnsRow> =
+  TableColumnSectionText<R> | TableColumnSectionProps<R>
+export type TableColumnSectionText<R extends object = TableColumnsRow> =
+  TableText<TableColumnsRowProp<R>>
+export type TableColumnSectionProps<R extends object = TableColumnsRow> =
+  TableCellProps<TableColumnsRowProp<R>>
 
-export type TableColumnsRowProp = {
-  row: TableColumnsRow
+export type TableColumnsRowProp<R extends object = TableColumnsRow> = {
+  row: R
 }
 export type TableColumnsRow = Record<string, unknown>
-export type TableColumnsRows = TableColumnsRow[]
-export type TableColumnsRowFn = (row: TableColumnsRow) => React.JSX.Element
-
+export type TableColumnsRows<R extends object = TableColumnsRow> = R[]

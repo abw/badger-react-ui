@@ -458,23 +458,23 @@ export const marginClass = (margin: boolean | unknown) =>
  *  }) // => { className: 'foo large red fgc-50', volume: 11 }
  */
 
-export const sizeColorProps = (
-  {
-    className,
-    size,
-    color,
-    ...props
-  }: SizeColorProps
-) => ({
-  ...props,
-  className: classes(
-    className,
-    size,
-    colorClass(color)
-  )
-})
+export function sizeColorProps<P extends SizeColorProps>({
+  className,
+  size,
+  color,
+  ...props
+}: P) {
+  return {
+    ...props,
+    className: classes(
+      className,
+      size,
+      colorClass(color)
+    )
+  }
+}
 
-export interface SizeColorProps extends PropsObject {
+export type SizeColorProps = {
   className?: MaybeString,
   size?: MaybeString,
   color?: MaybeString,
@@ -498,7 +498,7 @@ export interface SizeColorProps extends PropsObject {
  *  // }
  */
 
-export const styleProps = (
+export function styleProps<P extends StyleProps>(
   {
     className,
     size,
@@ -514,26 +514,28 @@ export const styleProps = (
     padding=pad,
     margin=mar,
     ...props
-  }: StyleProps,
+  }: P,
   ...more : ClassesItems
-) => ({
-  ...props,
-  className: classes(
-    ...more,
-    className, size,
-    colorClass(color),
-    borderClass(border),
-    radiusClass(radius),
-    shadowClass(shadow),
-    gridClass(grid),
-    gapClass(gap),
-    stackClass(stack),
-    paddingClass(padding),
-    marginClass(margin),
-  )
-})
+) {
+  return {
+    ...props,
+    className: classes(
+      ...more,
+      className, size,
+      colorClass(color),
+      borderClass(border),
+      radiusClass(radius),
+      shadowClass(shadow),
+      gridClass(grid),
+      gapClass(gap),
+      stackClass(stack),
+      paddingClass(padding),
+      marginClass(margin),
+    )
+  }
+}
 
-export interface StyleProps extends PropsObject {
+export type StyleProps = {
   className?: MaybeString,
   size?: MaybeString,
   color?: MaybeString,
@@ -550,7 +552,7 @@ export interface StyleProps extends PropsObject {
 }
 
 export const stylePropsClasses = (
-  props: StyleProps,
+  props: StyleProps & PropsObject,
   ...more: ClassesItems
 ) => {
   const { className, ...rest } = styleProps(props, ...more)

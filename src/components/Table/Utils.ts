@@ -3,6 +3,7 @@ import {
   TableCellProps, TableRowSpec, TableRowProps, TableCellSpec,
   TableSectionSpec, TableSectionProps, TableRowsSpec,
   TableColumns, TableColumnsRows, TableCellsSpec, TableColumnsRowProp,
+  TableColumnsRow,
 } from './types'
 import { capitalFirstLetter } from '@/src/utils'
 
@@ -42,9 +43,9 @@ export const tableCellProps = (
     ? cell as TableCellProps
     : { text: cell }
 
-export const expandTableColumns = (
-  columns: TableColumns,
-  rows: TableColumnsRows
+export const expandTableColumns = <R extends object = TableColumnsRow>(
+  columns: TableColumns<R>,
+  rows: TableColumnsRows<R>
 ) => {
   // console.log(`pre-columns: `, columns)
   columns = isString(columns)
@@ -83,7 +84,7 @@ export const expandTableColumns = (
     .reduce(
       (bodyCols: TableCellProps[], [name, spec]) => {
         const body = spec.body ?? ({ })
-        const text = ({ row }: TableColumnsRowProp) => row[name]
+        const text = ({ row }: TableColumnsRowProp<R>) => (row as TableColumnsRow)[name]
         const row = isObject(body)
           ? { text, ...body }
           : { text: body }

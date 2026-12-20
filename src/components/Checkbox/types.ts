@@ -1,8 +1,8 @@
-import { InputHTMLAttrs, MaybeTrueOrNumberString } from '@/src/types'
+import { InputHTMLAttrs, MaybeTrueOrNumberString, Size } from '@/src/types'
 import { ReactNode } from 'react'
 
 export type CheckboxProps  = {
-  size?: string
+  size?: Size
   color?: string
   className?: string
   border?: MaybeTrueOrNumberString

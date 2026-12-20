@@ -1,10 +1,10 @@
 import { MaybeTrueOrNumberString } from '@/src/types'
 
-export interface TilesCSSProperties extends React.CSSProperties {
+export type TilesCSSProperties = React.CSSProperties & {
   '--tile-min-width'?: string | number
 }
 
-export interface TilesProps {
+export type TilesProps = {
   minWidth?: string | number,
   className?: string
   tilesClass?: string

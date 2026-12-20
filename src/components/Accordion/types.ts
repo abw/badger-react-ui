@@ -15,20 +15,3 @@ export type AccordionItem = {
   id?: string | number
 } & DetailsProps
 
-
-/*
-export interface AccordionItem extends
-  DetailsProps
-{
-  key?: string | number
-  id?: string | number
-}
-
-export interface AccordionProps extends
-  DetailsProps
-{
-  items: AccordionItem[]
-  accordionClass?: string
-}
-*/
-

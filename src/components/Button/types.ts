@@ -1,9 +1,10 @@
 import { WithIconsProps, WithIconsType } from '@/components/Icon'
-import { MaybeTrueOrNumberString } from '@/src/types'
+import { MaybeTrueOrNumberString, Size } from '@/src/types'
 
-export type ButtonHTMLAttrs = React.ComponentPropsWithoutRef<'button'>
+// includes `ref`, which is passed through to the <button>
+export type ButtonHTMLAttrs = React.ComponentPropsWithRef<'button'>
 export type ButtonProps = {
-  size?: string,
+  size?: Size,
   color?: string,
   className?: string,
   disabled?: boolean,

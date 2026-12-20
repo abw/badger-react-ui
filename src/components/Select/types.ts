@@ -1,25 +1,28 @@
 import { WithIconsProps } from '../Icon'
 import { useTrigger, UseTriggerProps } from '@/src/hooks'
 import { selectModelDefaults, selectRenderDefaults } from './defaults'
-import { FindOption, SearchOptions, SelectOption, SelectOptionObject, } from '@/src/utils'
+import { FindOption, SearchOptions, SelectOption, SelectOptionObject, SelectValue } from '@/src/utils'
 
 export type SelectModelDefaults = typeof selectModelDefaults
 export type SelectRenderDefaults = typeof selectRenderDefaults
 
-export type SelectProps =
+// The option type O is inferred from `options` and is the type passed to
+// `value`, `onUpdate` and `onSelect`
+export type SelectProps<O extends SelectOption = SelectOption> =
   UseTriggerProps &
   WithIconsProps &
   Partial<SelectModelDefaults> &
   Partial<SelectRenderDefaults> & {
-  options: SelectOption[]
-  value?: SelectOption
+  options: O[]
+  // the value can be an option or just the value of an option
+  value?: O | SelectValue
   disabled?: boolean
   wide?: boolean
 
   // className?: string      // FIXME: vs className (as an add-in?)
   // selectClass?: string    // FIXME: vs className (as an add-in?)
-  onUpdate?: (value?: SelectOption) => void
-  onSelect?: (value?: SelectOption) => void,
+  onUpdate?: (value?: O) => void
+  onSelect?: (value?: O) => void,
   findOption?: FindOption
   searchOptions?: SearchOptions
   Content?: SelectContentType
@@ -31,25 +34,21 @@ export type SelectProps =
   Heading?: SelectHeadingType
   Separator?: SelectSeparatorType
   Option?: SelectOptionType
-  //content?: React.ReactNode
-  //children?: React.ReactNode
 }
 
 export type SelectRenderProps =
-  // Omit<ReturnType<typeof useTrigger>, 'triggerRef' | 'triggerProps'> &
   Omit<ReturnType<typeof useTrigger>, 'triggerProps'> &
   SelectProps &
   SelectRenderDefaults & {
     cursor?:        number | null
     setCursor:      (index: number) => void
-    // select?:        SelectOption      // FIXME => remove '?'
-    selected?:      SelectOption
+      selected?:      SelectOption
     value?:         SelectOption
     selectOption:   (value: SelectOption) => void,
-    menuRef:        React.RefObject<HTMLDivElement>
+    menuRef:        React.RefObject<HTMLDivElement | null>
     activeRef:      (ref: HTMLElement | null) => void
     onKeyDown:      (event: React.KeyboardEvent) => void
-    searchRef:      React.RefObject<HTMLInputElement>
+    searchRef:      React.RefObject<HTMLInputElement | null>
     searchInput?:   string
     focusSearch:    React.FocusEventHandler<HTMLInputElement>
     blurSearch:     React.FocusEventHandler<HTMLInputElement>
@@ -60,6 +59,14 @@ export type SelectRenderProps =
 export type SelectItemProps = {
   option: SelectOption
   active: boolean
+}
+
+// What an Item (and Option) component is given for each option in the menu.
+// Anything else, e.g. the current state, is available from useSelect()
+export type SelectItemSlotProps = SelectItemProps & {
+  selected: boolean
+  onClick: () => void
+  onMouseEnter: () => void
 }
 
 export type SelectOptionProps = {
@@ -80,8 +87,8 @@ export type SelectContentType = React.FC
 export type SelectInputType = React.FC
 export type SelectSearchType = React.FC
 export type SelectMenuType = React.FC
-export type SelectItemType = React.FC
+export type SelectItemType = React.ComponentType<SelectItemSlotProps>
 export type SelectNoOptionsType = React.FC
-export type SelectHeadingType = React.FC
-export type SelectSeparatorType = React.FC
-export type SelectOptionType = React.FC
+export type SelectHeadingType = React.ComponentType<SelectHeadingProps>
+export type SelectSeparatorType = React.ComponentType<SelectSeparatorProps>
+export type SelectOptionType = React.ComponentType<SelectOptionProps & SelectItemSlotProps>

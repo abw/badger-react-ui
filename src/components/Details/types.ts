@@ -1,4 +1,4 @@
-import { MaybeTrueOrNumberString, OnClick } from '@/src/types'
+import { MaybeTrueOrNumberString, OnClick, Size } from '@/src/types'
 import { WithIconsProps } from '@/components/Icon'
 import { ReactNode } from 'react'
 
@@ -12,7 +12,7 @@ export type DetailsContainerProps = {
   detailsClass?: string
   noIconClass?: string
   color?: string
-  size?: string
+  size?: Size
   border?: MaybeTrueOrNumberString
   radius?: MaybeTrueOrNumberString
   shadow?: MaybeTrueOrNumberString

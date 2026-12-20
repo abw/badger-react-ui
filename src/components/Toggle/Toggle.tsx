@@ -3,6 +3,7 @@ import { Buttons, classes } from '@/src/index'
 import { doNothing } from '@abw/badger-utils'
 import { defaultToggleOptions, selectedToggleIndex } from './Utils'
 import { ToggleType } from './types'
+import { ButtonsProps } from '@/components/Buttons/types'
 
 const Toggle: ToggleType = ({
   selected=0,
@@ -33,8 +34,8 @@ const Toggle: ToggleType = ({
   )
   return (
     <Buttons
-      // @ts-expect-error.  TS carps because a button value property can't be boolean
-      buttons={buttons}
+      // a toggle value can be a boolean, which a button value can't be
+      buttons={buttons as ButtonsProps['buttons']}
       className={classes(size, className, buttonsClass)}
       {...props}
     />

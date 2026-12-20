@@ -45,9 +45,9 @@ export const useComplexState = <
 
   const setters = Object.keys(values).reduce(
     (setters, key: keyof Values) => {
-      const setter = setterNamer(String(key)) as keyof Setters
-      // @ts-expect-error - FIXME!
-      setters[setter] = (value: unknown) => setState(
+      const setter = setterNamer(String(key))
+      const record: Record<string, unknown> = setters as Record<string, unknown>
+      record[setter] = (value: unknown) => setState(
         oldState => {
           const newState = {
             ...oldState,

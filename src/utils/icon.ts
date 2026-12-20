@@ -2,8 +2,9 @@ import { hasValue, isObject, isString } from '@abw/badger-utils'
 import { classes, ClassesItem } from './classes'
 import { rotateStyle } from './styles'
 import { PropsObject } from '../types'
+import type { IconProps } from '../components/Icon/types'
 
-export const iconProps = (props: PropsObject, { side='' } = { }) => {
+export const iconProps = (props: PropsObject, { side='' } = { }): IconProps => {
   const key  = `icon${side}`
   // e.g. icon, iconLeft, iconRight
   const name = props[key]
@@ -28,10 +29,10 @@ export const iconProps = (props: PropsObject, { side='' } = { }) => {
       pout.style as PropsObject | undefined
     )
   }
-  return pout
+  return pout as IconProps
 }
 
-export const iconNameOrProps = (name: string | PropsObject): PropsObject =>
+export const iconNameOrProps = (name: string | PropsObject): IconProps =>
   isString(name)
     ? { name }
-    : name as PropsObject
+    : name as IconProps

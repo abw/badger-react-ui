@@ -1,7 +1,8 @@
+import { Size } from '@/src/types'
 export type AlertType = 'info' | 'warning' | 'success' | 'error'
 export type AlertProps = {
   type?: AlertType
-  size?: string
+  size?: Size
   color?: string
   compact?: boolean
   stripe?: boolean
@@ -38,6 +39,7 @@ export type AlertControlsProps = {
 export type AlertHeadlineProps = {
   headline: React.ReactNode,
   headIcon?: string,
+  /** @deprecated alias for `headIcon` */
   headicon?: string,
   revealable?: boolean,
   toggle?: () => void,
@@ -50,7 +52,6 @@ export type AlertIconProps = {
   Content?: AlertContentComponent
 } & AlertContentProps
 
-// export type AlertType = React.FC<AlertProps>
 export type AlertContentComponent = React.FC<AlertContentProps>
 export type AlertControlsComponent = React.FC<AlertControlsProps>
 export type AlertHeadlineComponent = React.FC<AlertHeadlineProps>

@@ -69,13 +69,6 @@ export type SortableProps<
   [key:string]: unknown
 }
 
-/*
-export type SortableComponent<
-  T extends SortableDataItem = SortableDataItem
-> = React.FC<
-  SortableProps<T>
->
-*/
 
 export type SortableListComponent = React.FC<SortableListProps>
 export type SortableItemWrapperComponent = React.FC<SortableItemWrapperProps>
