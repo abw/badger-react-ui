@@ -42,7 +42,7 @@ types as `BadgerFormTypes` and uses `FieldValue` and `FormButtonsProps`.
   an `onSubmit` response type that flows to `onSuccess`, and the
   `@abw/badger-form/zod` entry (`zodValidate`, `formatZodError`). Plain
   `Form`/`Field` still work untyped, so JavaScript use is unchanged.
-- Version 2.0.0-alpha-3 lets a typed field spec or `Field` take the props of a
+- Versions 2.0.0-alpha-3 and 4 let a typed field spec or `Field` take the props of a
   custom input (e.g. a search input's `onSearch`), as `unknown`.
 - Behaviour changes in alpha-2 that can affect this package: `resetOnSuccess`
   now really defaults to true (a form resets after a successful submit unless
