@@ -60,6 +60,8 @@ disambiguate and avoid conflicts.
     ['inputClasses',  'Utility function to generate input CSS class'],
     ['statusClasses', 'Utility function to generate status CSS class'],
     ['addInputType',  'Utility function to add new input types'],
+    ['createForm',    'Creates a typed `Form`, `Field`, `Fields` and `useForm`'],
+    ['defineFields',  'Checks field specifications against an entity type'],
   ]}
 />
 
@@ -83,3 +85,30 @@ advanced components for field inputs.  These are described below.
 <Submitting/>
 <CancelSubmit/>
 <ResetSubmit/>
+
+
+## TypeScript
+
+<BadgerFormLink/> 2.0 can check field names and values against a type.
+`createForm<Values>()` returns a typed `Form`, `Field`, `Fields` and `useForm`,
+and `defineFields<Entity>()` checks a set of field specifications.  Both are
+re-exported from this library, as are the related types (`TypedForm`,
+`FormSubmitHandler`, ...), the error adapters (`errorAdapters`, `adaptErrors`,
+`zodErrors`, ...) and `classifyResponse`.  The `Form` and `Field` exported by this
+library are untyped, but you can wrap the typed components with `Themed()` to
+keep the checking and get the theme as well.
+
+```tsx
+import { createForm, Themed } from '@abw/badger-react-ui'
+
+type Login = { email: string, password: string }
+
+const typed = createForm<Login>()
+const Form  = Themed(typed.Form, 'Form')
+const Field = Themed(typed.Field, 'Field')
+
+// <Field name="nope"/> is a type error: expected 'email' | 'password'
+```
+
+A form now resets after a successful submit unless you pass
+`resetOnSuccess={false}`.

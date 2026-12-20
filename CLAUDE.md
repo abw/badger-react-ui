@@ -13,6 +13,40 @@ It will be a new major release, so some breaking differences are acceptable.
 - TYPESCRIPT.md holds the component checklist and open questions. Update it as
   work is completed.
 
+## badger-form dependency
+
+The form components come from `@abw/badger-form` (`~/badger/badger-form`, see
+its CLAUDE.md). `src/components/Form/index.tsx` wraps them with `Themed()` and
+re-exports them, and `src/components/Form/types.ts` re-exports the package's
+types as `BadgerFormTypes` and uses `FieldValue` and `FormButtonsProps`.
+
+- The pin is in two places: `dependencies` in `package.json` and
+  `minimumReleaseAgeExclude` in `pnpm-workspace.yaml`. Change both together,
+  or pnpm refuses a release that is newer than the minimum age.
+- Version 2.0.0-alpha-2 adds: `createForm<Values>()` (typed `Form`, `Field`,
+  `Fields`, `useForm`), `defineFields<Entity>()`, response/error handling for
+  2xx and 400/409/422 statuses with pluggable error adapters (`errorAdapter`),
+  an `onSubmit` response type that flows to `onSuccess`, and the
+  `@abw/badger-form/zod` entry (`zodValidate`, `formatZodError`). Plain
+  `Form`/`Field` still work untyped, so JavaScript use is unchanged.
+- Behaviour changes in alpha-2 that can affect this package: `resetOnSuccess`
+  now really defaults to true (a form resets after a successful submit unless
+  `resetOnSuccess={false}`); a 500 or other non-4xx status is an error for the
+  whole form rather than field errors; `onSubmit` returning nothing is still an
+  error.
+- Checked on alpha-2: `Themed(BadgerForm.Form)` and the others are untyped, so
+  the themed `Form`/`Field` here don't check field names. `Themed(typed.Form)`
+  and `Themed(typed.Field)` on the result of `createForm<Values>()` do keep the
+  `Values` checking (the `Response` generic is lost). `typecheck` and tests pass.
+  `createForm`, `defineFields`, the error adapters and the main types are re-exported from `Form/index.tsx`; `@abw/badger-form/zod` is not (it would add a zod dependency). `FieldValue` is still the
+  loose union.
+- The `badger-form` exports used here: `UseField`, `UseForm`, `useField`,
+  `useForm`, `inputClasses`, `statusClasses`, `fieldClass`, `addInputType`,
+  `flexGapSpaceClasses`, `Status`, and every component wrapped in
+  `Form/index.tsx`.
+- Docs under `web/pages/components/form/` describe the form components; a
+  TypeScript section was added.
+
 ## Commands
 
     pnpm install

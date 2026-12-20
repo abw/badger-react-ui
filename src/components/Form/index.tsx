@@ -11,7 +11,21 @@ export * from './types'
 export {
   UseField, UseForm, useField, useForm,
   inputClasses, statusClasses, fieldClass,
-  addInputType
+  addInputType, addInputTypes, getInputType,
+  createForm, defineFields,
+  FormContext, FieldContext,
+  classifyResponse, INVALID_STATUSES,
+  adaptErrors, errorAdapters,
+  fieldMapErrors, nativeErrors, problemErrors, zodErrors,
+  normaliseError, normaliseErrors
+} from '@abw/badger-form'
+export type {
+  TypedForm, TypedFormComponent, TypedFieldComponent, TypedFieldsComponent,
+  TypedFieldProps, TypedFieldsProps,
+  FormProps, FormObject, UseFormWith,
+  FormSubmitHandler, FormSuccessHandler, FormErrorHandler,
+  FormSubmitResponse, FormSubmitError, FormErrorAdapter,
+  FormValidateFunction
 } from '@abw/badger-form'
 
 addInputType('multiselect', MultiSelect)
