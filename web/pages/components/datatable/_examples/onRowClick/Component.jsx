@@ -9,7 +9,7 @@ const DataTableExample = () => {
       rows={animals}
       columns="id name animal role"
       onRowClick={
-        ({ row }) => window.alert(`Animal #${row.id}: ${row.name}`)
+        (row) => window.alert(`Animal #${row.id}: ${row.name}`)
       }
     />
     /* END */

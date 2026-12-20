@@ -45,7 +45,7 @@ export type DataTableRenderProps =
 
 export type DataTableCommonProps<R extends object = DataTableRowData> = {
   scrollX?:       boolean
-  onRowClick?:    (row: R) => void
+  onRowClick?:    (row: R, rowIndex: number) => void
   displayTypes?:  DataTableDisplayTypes
   Content?:       DataTableContentComponent
   Header?:        DataTableHeaderComponent

@@ -15,7 +15,7 @@ export const DataTableRow = Context.Consumer<DataTableRowProps>(
   }) =>
     <tr
       className={maybeFunction(rowClass, { row, rowIndex }) as string}
-      onClick={() => onRowClick({ row, rowIndex })}
+      onClick={() => onRowClick(row, rowIndex)}
     >
       { visibleColumns
         .filter( name => columns[name] )
