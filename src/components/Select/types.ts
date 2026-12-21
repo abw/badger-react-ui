@@ -12,7 +12,7 @@ export type SelectProps<O extends SelectOption = SelectOption> =
   UseTriggerProps &
   WithIconsProps &
   Partial<SelectModelDefaults> &
-  Partial<SelectRenderDefaults> & {
+  Partial<Omit<SelectRenderDefaults, 'displayValue' | 'displayOption'>> & {
   options: O[]
   // the value can be an option or just the value of an option
   value?: O | SelectValue
@@ -23,6 +23,8 @@ export type SelectProps<O extends SelectOption = SelectOption> =
   // selectClass?: string    // FIXME: vs className (as an add-in?)
   onUpdate?: (value?: O) => void
   onSelect?: (value?: O) => void,
+  displayValue?: (option: O) => string | React.JSX.Element
+  displayOption?: (option: O) => string | React.JSX.Element
   findOption?: FindOption
   searchOptions?: SearchOptions
   Content?: SelectContentComponent
@@ -38,8 +40,10 @@ export type SelectProps<O extends SelectOption = SelectOption> =
 
 export type SelectRenderProps =
   Omit<ReturnType<typeof useTrigger>, 'triggerProps'> &
-  SelectProps &
-  SelectRenderDefaults & {
+  Omit<SelectProps, 'displayValue' | 'displayOption'> &
+  Omit<SelectRenderDefaults, 'displayValue' | 'displayOption'> & {
+    displayValue:   (option: SelectOption) => string | React.JSX.Element
+    displayOption:  (option: SelectOption) => string | React.JSX.Element
     cursor?:        number | null
     setCursor:      (index: number) => void
       selected?:      SelectOption

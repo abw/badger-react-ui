@@ -4,7 +4,9 @@ import { hasValue, sleep } from '@abw/badger-utils'
 import { useCursor, useTrigger } from '@/src/hooks'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { SelectProps, SelectRenderProps } from './types'
-import { debugFunction, SelectOption, scrollParentChild } from '@/src/utils'
+import {
+  debugFunction, sameOption, SelectOption, scrollParentChild
+} from '@/src/utils'
 import {
   ARROW_DOWN, ARROW_UP, BACKSPACE, BLANK, ENTER, ESCAPE, SPACE, TAB
 } from '@/src/constants'
@@ -383,6 +385,15 @@ export const SelectContext = Model<SelectProps, SelectRenderProps>(
       [menuRef, debug]
     )
 
+    // Tell the parent component that the value has changed because the options
+    // or value properties have, rather than because the user selected it
+    const updateValue = (newValue: SelectOption | undefined) => {
+      const onChange = onUpdate || onSelect
+      if (onChange && hasValue(newValue)) {
+        onChange(newValue)
+      }
+    }
+
     // Detect when allOptions has changed and update value
     useEffect(
       () => {
@@ -391,10 +402,11 @@ export const SelectContext = Model<SelectProps, SelectRenderProps>(
         )
         debug(`allOptions changed => `, newValue)
         setValue(newValue)
-        const onChange = onUpdate || onSelect
-        if (onChange && hasValue(newValue)) {
-          // console.log(`calling onSelect #2: `, newValue)
-          onChange(newValue)
+        // Don't report it if the same option is still selected, otherwise a
+        // parent which creates the options inline and updates its state in
+        // the callback would loop forever
+        if (! sameOption(newValue, value)) {
+          updateValue(newValue)
         }
       },
       // This is correct.  We only want this to fire if the list of options
@@ -404,18 +416,29 @@ export const SelectContext = Model<SelectProps, SelectRenderProps>(
       [allOptions]
     )
 
+    // The initialValue that we saw last.  It's undefined until the first
+    // render has been processed
+    const seenValue = useRef<{ option?: SelectOption }>(undefined)
+
     // Detect when initialValue changes
     useEffect(
       () => {
+        const seen = seenValue.current
+        // inline options give us a new object on every render, in which case
+        // we mustn't replace the value that the user has since selected
+        if (seen && sameOption(seen.option, initialValue)) {
+          return
+        }
+        seenValue.current = { option: initialValue }
         const [newValue] = findOption(
           allOptions, initialValue
         )
         debug(`initialValue changed (${initialValue}) => `, newValue)
         setValue(newValue)
-        const onChange = onUpdate || onSelect
-        if (onChange && hasValue(newValue)) {
-          // console.log(`calling onSelect #3: `, newValue)
-          onChange(newValue)
+        // always report the initial value, but after that only if it differs
+        // from the one that's already selected
+        if (! seen || ! sameOption(newValue, value)) {
+          updateValue(newValue)
         }
       },
       // This is correct.  We only want this to fire if the initialValue has

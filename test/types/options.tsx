@@ -25,6 +25,28 @@ test('Select passes the option type to its callbacks', () => {
   expect(ok.length + bad.length).toBe(4)
 })
 
+test('Select passes the option type to displayValue and displayOption', () => {
+  const ok = [
+    <Select
+      options={countries}
+      displayValue={country => country.text}
+      displayOption={country => <b>{country.population.toFixed(0)}</b>}
+    />,
+    // a renderer which takes any value is still accepted
+    <Select
+      options={countries}
+      displayOption={(option: RenderableValue) => String(option)}
+    />,
+  ]
+  const bad = [
+    // @ts-expect-error: no such property on a Country
+    <Select options={countries} displayValue={country => country.nope}/>,
+    // @ts-expect-error: no such property on a Country
+    <Select options={countries} displayOption={country => country.nope}/>,
+  ]
+  expect(ok.length + bad.length).toBe(4)
+})
+
 test('MultiSelect passes the option type to its callbacks', () => {
   const ok = (
     <MultiSelect

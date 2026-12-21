@@ -46,9 +46,7 @@ const displayAddress = (address: Address) =>
 const SelectExample = () =>
   <Select
     options={addresses}
-    // @ts-expect-error: Need to sort out SelectOption
     displayOption={displayAddress}
-    // @ts-expect-error: Need to sort out SelectOption
     displayValue={displayAddress}
   />
 

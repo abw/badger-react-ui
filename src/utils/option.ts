@@ -61,6 +61,22 @@ export const findOption: FindOption = (
     : [ ]
 }
 
+// Options are compared by their contents, because a component which creates
+// its options inline passes new objects each time it renders
+export const sameOption = (a?: SelectOption, b?: SelectOption) => {
+  if (Object.is(a, b)) {
+    return true
+  }
+  if (! isObject(a) || ! isObject(b)) {
+    return false
+  }
+  const x = a as Record<string, unknown>
+  const y = b as Record<string, unknown>
+  const keys = Object.keys(x)
+  return keys.length === Object.keys(y).length
+    && keys.every( key => key in y && Object.is(x[key], y[key]) )
+}
+
 export const searchOptionText = (option: SelectOption) => {
   if (isObject(option)) {
     const object: SelectOptionObject = option as SelectOptionObject
