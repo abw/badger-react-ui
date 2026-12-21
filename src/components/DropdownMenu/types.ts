@@ -1,7 +1,7 @@
 import { Size } from '@/src/types'
 import { WithIconsProps } from '../Icon'
 import { Placement } from '@floating-ui/react'
-import { IsValidOption, SelectOption, SelectOptionObject, WithIconsRenderer } from '@/src/utils'
+import { IsValidOption, SelectOption, SelectOptionObject } from '@/src/utils'
 import { useTrigger, UseTriggerProps } from '@/src/hooks'
 import { DropdownBodyProps, DropdownBodyRef, DropdownBodyStyle, DropdownIconProps, DropdownTriggerProps, DropdownTriggerRef } from '../Dropdown/types'
 
@@ -39,13 +39,13 @@ export type DropdownMenuProps<O extends SelectOption = SelectOption> =
   Heading?: DropdownMenuHeadingComponent
   Separator?: DropdownMenuSeparatorComponent,
   validOption?: IsValidOption
-  displayOption?: WithIconsRenderer
+  displayOption?: (option: O) => string | React.JSX.Element
   onSelect?: (value: O) => void
 }
 
 export type DropdownMenuRenderProps =
   Omit<ReturnType<typeof useTrigger>, 'triggerRef' | 'triggerProps'> &
-  DropdownMenuProps & {
+  Omit<DropdownMenuProps, 'displayOption'> & {
     dropdownMenuClass: string
     triggerRef: DropdownTriggerRef
     triggerProps: DropdownTriggerProps
@@ -62,7 +62,7 @@ export type DropdownMenuRenderProps =
     separatorClass: string
     cursor?: number | null
     setCursor: (index: number) => void
-    displayOption: WithIconsRenderer
+    displayOption: (option: SelectOption) => string | React.JSX.Element
     validOption: IsValidOption
     selectOption: (option: SelectOption) => void
     selected?: SelectOption

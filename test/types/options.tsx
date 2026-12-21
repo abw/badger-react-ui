@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest'
 import { DropdownMenu, MultiSelect, Radio, Select } from '@/src/index'
+import type { RenderableValue } from '@/src/utils'
 
 type Country = { value: string, text: string, population: number }
 const countries: Country[] = [{ value: 'uk', text: 'UK', population: 67 }]
@@ -56,6 +57,28 @@ test('DropdownMenu passes the option type to onSelect', () => {
     />
   )
   expect([ok, bad].length).toBe(2)
+})
+
+test('DropdownMenu passes the option type to displayOption', () => {
+  const ok = [
+    <DropdownMenu
+      options={countries}
+      displayOption={country => <b>{country.population.toFixed(0)}</b>}
+    />,
+    // a renderer which takes any value is still accepted
+    <DropdownMenu
+      options={countries}
+      displayOption={(option: RenderableValue) => String(option)}
+    />,
+  ]
+  const bad = (
+    <DropdownMenu
+      options={countries}
+      // @ts-expect-error: no such property on a Country
+      displayOption={country => country.nope}
+    />
+  )
+  expect([...ok, bad].length).toBe(3)
 })
 
 test('Radio infers the value type from the options', () => {

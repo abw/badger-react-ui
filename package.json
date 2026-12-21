@@ -1,6 +1,6 @@
 {
   "name": "@abw/badger-react-ui",
-  "version": "1.9.9-alpha-23",
+  "version": "1.9.9-alpha-24",
   "description": "React UI Components",
   "type": "module",
   "main": "dist/badger-react-ui.umd.cjs",

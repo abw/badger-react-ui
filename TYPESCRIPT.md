@@ -52,6 +52,7 @@ must be unaffected: all changes are to types only, never to runtime behaviour.
            accepts the value of an option, as it always did at runtime.
            `Toggle` was left alone: its values are already restricted to
            `string | number | boolean`
+           `DropdownMenu`'s `displayOption` also takes the option type
     [X] 5. `Themed()` (in `src/Theme.tsx`) now returns the same type as the
            component it is given, so generics and props survive and the
            `as typeof X` casts are gone.  `Themed<Props>(...)` still works.
