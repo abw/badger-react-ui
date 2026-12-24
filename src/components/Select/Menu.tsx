@@ -22,15 +22,21 @@ export const SelectMenu = Context.Consumer(
     >
       { (isArray(options) && options.length)
         ? options.map(
-          (option, n) =>
-            <Item
-              key={String(optionValue(option) ?? n)}
-              option={option}
-              active={hasValue(cursor) && options[cursor] === option}
-              selected={selected === option}
-              onClick={() => selectOption(option)}
-              onMouseEnter={() => setCursor(n)}
-            />
+          (option, n) => {
+            const value = optionValue(option)
+            return (
+              <Item
+                // headings and separators have no value, so they're keyed by
+                // position, with a prefix so as not to clash with the values
+                key={hasValue(value) ? `value-${value}` : `index-${n}`}
+                option={option}
+                active={hasValue(cursor) && options[cursor] === option}
+                selected={selected === option}
+                onClick={() => selectOption(option)}
+                onMouseEnter={() => setCursor(n)}
+              />
+            )
+          }
         )
         : <NoOptions/>
       }
