@@ -25,6 +25,12 @@ It will be a new major release, so some breaking differences are acceptable.
   inferred from `onSearch` and used by `onSelect`, `displayValue` and
   `displayResult`. `displayResult` can now return a React element (it was typed
   as returning a string). It was built on 2026-12-20 for the user to publish.
+- 1.9.9-alpha-27 needs badger-icon 1.1.0. `Icon` accepts `title`, `aria-label`,
+  `aria-labelledby` and `fallback`, and its `onClick` is typed as a React event
+  handler. An icon that can't be rendered now shows the `missing` icon and logs
+  an error instead of throwing (`fallback={false}` throws).
+  The compiled `.css` files now include the badger-icon styles, which were
+  previously only in the `.scss` files.
 
 ## badger-form dependency
 

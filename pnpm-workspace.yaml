@@ -4,4 +4,4 @@ minimumReleaseAgeExclude:
   - '@abw/badger-css@1.2.8 || 2.0.0'
   - '@abw/badger-form@2.0.0-alpha-4'
   - '@abw/react-model@1.0.2'
-  - '@abw/badger-icon@1.0.4'
+  - '@abw/badger-icon@1.1.0'
