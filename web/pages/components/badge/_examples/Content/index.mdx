@@ -1,7 +1,7 @@
 import React      from 'react'
 import Example    from '@/page/ExampleSection.jsx'
-import Component  from './Component.jsx'
-import Source     from './Component.jsx?raw'
+import Component  from './Component'
+import Source     from './Component.tsx?raw'
 import { WithIconsLink } from '@/site/Links.jsx'
 
 <Example
@@ -15,9 +15,5 @@ import { WithIconsLink } from '@/site/Links.jsx'
   The `Content` property (note the capital C) can be used to provide an
   alternate component to render the badge content. By default it uses
   <WithIconsLink/> to render the badge text with optional icons.
-
-  If you want to change the way that badge content is generated on a global
-  level then you can use the theming engine to define a different `Content`
-  component for all badges.
 </Example>
 

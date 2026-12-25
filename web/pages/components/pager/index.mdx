@@ -116,3 +116,17 @@ Renders an individual page button.  Defaults to `PagerPage`.
 
 Renders the separator between the first and/or last pages and the rest of
 the numbered page buttons. Defaults to `PagerSeparator`.
+
+## TypeScript
+
+The `Page` component is given `PagerPageProps`.  The components that are
+given no props can read the state of the pager with the `usePager()` hook.
+
+```tsx
+const MyPage = ({ pageNo, onClick }: PagerPageProps) => {
+  const { pages } = usePager()
+  return <button onClick={onClick}>{pageNo} of {pages}</button>
+}
+
+<Pager pages={10} page={1} setPage={setPage} Page={MyPage}/>
+```

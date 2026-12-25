@@ -58,3 +58,19 @@ Renders a separator between menu items.  Defaults to `DropdownMenuSeparator`.
 <SubHeading code="Heading" id="Heading-component"/>
 
 Renders a heading item.  Defaults to `DropdownMenuHeading`.
+
+## TypeScript
+
+The option type is inferred from `options` and is the type given to
+`onSelect`.
+
+```tsx
+<DropdownMenu
+  options={countries}
+  onSelect={country => console.log(country.population)}
+/>
+```
+
+The `Option`, `Heading` and `Separator` components are given
+`DropdownMenuOptionProps`, `DropdownMenuHeadingProps` and
+`DropdownMenuSeparatorProps`.

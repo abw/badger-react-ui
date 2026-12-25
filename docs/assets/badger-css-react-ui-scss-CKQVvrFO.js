@@ -1,0 +1,1 @@
+var e=`@import '@abw/badger-react-ui/styles/badger-css-react-ui.scss';`;export{e as default};

@@ -1,4 +1,4 @@
-import { MultiSelect } from '@/src/index.jsx'
+import { MultiSelect } from '@/src/index'
 
 /* START */
 import React from 'react'
@@ -20,7 +20,6 @@ const animals = [
 const OptionsExample = () =>
   <MultiSelect
     options={animals}
-    debug
   />
 
 export default OptionsExample

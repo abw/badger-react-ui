@@ -1,5 +1,5 @@
 import React from 'react'
-import { DataTable } from '@/src/index.jsx'
+import { DataTable } from '@/src/index'
 import animals from '../animals.js'
 
 const DataTableExample = () => {
@@ -9,7 +9,7 @@ const DataTableExample = () => {
       rows={animals}
       columns="id name animal role"
       onRowClick={
-        ({ row }) => window.alert(`Animal #${row.id}: ${row.name}`)
+        (row) => window.alert(`Animal #${row.id}: ${row.name}`)
       }
     />
     /* END */

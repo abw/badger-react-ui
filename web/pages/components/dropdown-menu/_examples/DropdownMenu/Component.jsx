@@ -1,4 +1,4 @@
-import { DropdownMenu } from '@/src/index.jsx'
+import { DropdownMenu } from '@/src/index'
 
 /* START */
 import React from 'react'
@@ -30,6 +30,19 @@ const DropdownExample = () => {
           'Kevin Kangaroo',
           'Linda Llama',
           'Mike Monkey',
+          'Nerys Narwhal',
+          'Oliver Octopus',
+          'Penny Panda',
+          'Quentin Quail',
+          'Roger Raccoon',
+          'Simon Stoat',
+          'Terry Tiger',
+          'Ursula Unicorn',
+          'Violet Vole',
+          'Willy Wombat',
+          'Xerces Xenus',
+          'Yvonne Yaz',
+          'Zebedee Zebra',
         ]}
       />
       <DropdownMenu

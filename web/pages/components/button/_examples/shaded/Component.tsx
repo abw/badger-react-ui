@@ -1,0 +1,24 @@
+import { Button } from '@/src/index'
+
+const Component = () =>
+/* START */
+  <div className="flex wrap gap-4">
+    <Button
+      text="Red Shaded"
+      color="red"
+      shaded
+    />
+    <Button
+      text="Green Shaded"
+      color="green"
+      shaded
+    />
+    <Button
+      text="Blue Shaded"
+      color="blue"
+      shaded
+    />
+  </div>
+/* END */
+
+export default Component

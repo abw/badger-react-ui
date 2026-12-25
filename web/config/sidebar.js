@@ -169,6 +169,10 @@ const Utilities = {
       text: 'CSS Classes',
     },
     {
+      to: '/utilities/debugFunction',
+      text: 'debugFunction',
+    },
+    {
       to: '/utilities/storage',
       text: 'Storage',
     },
@@ -193,12 +197,24 @@ const Hooks = {
       text: 'useContainer',
     },
     {
+      to: '/hooks/useCursor',
+      text: 'useCursor',
+    },
+    {
       to: '/hooks/useFloating',
       text: 'useFloating',
     },
     {
       to: '/hooks/useRenderCount',
       text: 'useRenderCount',
+    },
+    {
+      to: '/hooks/useSignal',
+      text: 'useSignal',
+    },
+    {
+      to: '/hooks/useTrigger',
+      text: 'useTrigger',
     },
     {
       to: '/hooks/useWindow',
@@ -233,6 +249,14 @@ const DevTests = {
   revealable: true,
   menu: [
     {
+      to: '/testing/accordion-select',
+      text: 'Accordion Select',
+    },
+    {
+      to: '/testing/button-icons',
+      text: 'Button Icons',
+    },
+    {
       to: '/testing/datatable-columns',
       text: 'DataTable Columns',
     },
@@ -245,16 +269,20 @@ const DevTests = {
       text: 'DataTable Rows',
     },
     {
-      to: '/testing/accordion-select',
-      text: 'Accordion Select',
+      to: '/testing/datatable-last-page',
+      text: 'DataTable Last Page',
+    },
+    {
+      to: '/testing/dropdown',
+      text: 'Dropdown',
     },
     {
       to: '/testing/dynamic-select',
       text: 'Dynamic Select',
     },
     {
-      to: '/testing/select-opacity',
-      text: 'Select Opacity',
+      to: '/testing/multiselect',
+      text: 'MultiSelect',
     },
     {
       to: '/testing/range',
@@ -269,6 +297,18 @@ const DevTests = {
       to: '/testing/range-options',
       text: 'Range Options',
       tocName: 'range-options',
+    },
+    {
+      to: '/testing/select',
+      text: 'Select',
+    },
+    {
+      to: '/testing/select-opacity',
+      text: 'Select Opacity',
+    },
+    {
+      to: '/testing/useComplexState',
+      text: 'useComplexState',
     },
   ]
 }

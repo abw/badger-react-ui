@@ -1,8 +1,8 @@
 import React from 'react'
 import userEvent from '@testing-library/user-event'
 import { test, expect } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
-import { Form, CancelSubmit } from '@/src/index.jsx'
+import { render, screen } from '@testing-library/react'
+import { Form, CancelSubmit } from '@/src/index'
 
 const FormExample = () => {
   const [cancel, setCancel] = React.useState('Not clicked')
@@ -38,7 +38,7 @@ test(
     expect(clicked).toHaveTextContent('Not clicked')
 
     // click on the cancel button
-    await act( () => user.click(button) )
+    await user.click(button)
     expect(clicked).toHaveTextContent('Cancel was clicked')
   }
 )

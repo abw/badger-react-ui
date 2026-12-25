@@ -1,14 +1,14 @@
 import React from 'react'
-import { Table } from '@/src/index.jsx'
-import { headings, rows } from '../spinal-tap.jsx'
+import { Table } from '@/src/index'
+import { head, body } from '../spinal-tap'
 
 const TableExample = () =>
   /* START */
   <Table
     color="brand"
     celled striped
-    headings={headings}
-    rows={rows}
+    head={head}
+    body={body}
   />
   /* END */
 

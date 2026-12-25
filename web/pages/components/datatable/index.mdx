@@ -18,6 +18,7 @@ import Filter       from './_examples/columns/filter/index.mdx'
 import FilterType   from './_examples/columns/filterType/index.mdx'
 import FilterComp   from './_examples/columns/filterComponent/index.mdx'
 import Filterable   from './_examples/columns/filterable/index.mdx'
+import Hidden       from './_examples/columns/hidden/index.mdx'
 import Text         from './_examples/column-type/text/index.mdx'
 import Number       from './_examples/column-type/number/index.mdx'
 import Id           from './_examples/column-type/id/index.mdx'
@@ -55,6 +56,7 @@ import DescTable   from '@/web/site/DescTable.jsx'
 <Filterable/>
 <Sort/>
 <Sortable/>
+<Hidden/>
 
 ## Column Types
 
@@ -110,3 +112,29 @@ can use the `useDataTable` hook to access them.
 
 <UseDataTable/>
 <Consumer/>
+
+## TypeScript
+
+The row type is inferred from the `rows` property.  It is used for the `row`
+passed to a column's `display` function and to `onRowClick`.
+
+```tsx
+type Person = { name: string, age: number | null }
+const people: Person[] = [{ name: 'Alice', age: 42 }]
+
+<DataTable
+  rows={people}
+  columns={{
+    name: true,
+    summary: {
+      heading: 'Summary',
+      display: ({ row }) => <b>{row.name}: {row.age ?? '?'}</b>,
+    },
+  }}
+  onRowClick={row => console.log(row.name)}
+/>
+```
+
+Column objects can contain properties other than those listed above.  They
+are kept on the column and are available to `display` functions and filters,
+but a misspelt option name is not reported as an error.

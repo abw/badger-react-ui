@@ -1,0 +1,22 @@
+import React      from 'react'
+import Example    from '@/page/ExampleSection.jsx'
+import Component  from './Component.jsx'
+import Source     from './Component.jsx?raw'
+import { Link }   from '@abw/badger-website'
+
+<Example
+  code="fallback"
+  Component={Component}
+  Source={Source}
+  undent={2}
+  expand
+>
+  If an icon can't be rendered, because the name or a modifier is invalid, then
+  an error is logged to the console and the `missing` icon is displayed in its
+  place.  You can define your own `missing` icon in the icon library, or use the
+  `fallback` property to specify the name of a different icon.
+
+  Set it to `false` to have an error thrown instead.  To change it for all
+  icons, add it to the `Icon` properties in the
+  <Link to="/theming/theme-provider" text="Theme Provider"/>.
+</Example>

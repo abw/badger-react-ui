@@ -1,5 +1,5 @@
 import React from 'react'
-import { Button, Select } from '@/src/index.jsx'
+import { Button, Select } from '@/src/index'
 
 const animals = [
   { id: 'alan',  name: 'Alan Aardvark' },
@@ -26,7 +26,7 @@ const DynamicSelect = () => {
     setOptions(options)
   }
   return (
-    <>
+    <div className="border bdr-2 surface-0 pad-2">
       <div className="field">
         <label>{using}</label>
         <Select
@@ -52,7 +52,7 @@ const DynamicSelect = () => {
           onClick={() => changeOptions('Spinal Tap', tap)}
         />
       </div>
-    </>
+    </div>
   )
 }
 
