@@ -14028,6 +14028,8 @@ against the fields.`}),`
 `,D.jsx(t.li,{children:`Any other status, e.g. 403 or 500, is an error for the form as a whole.
 Previously any status from 400 to 500 could set errors for the fields.`}),`
 `]}),`
+`,D.jsxs(t.p,{children:[`See the `,D.jsx(wT,{path:`getting-started/upgrading`,text:`Badger Form upgrade guide`}),`
+for the other changes.`]}),`
 `,D.jsx(t.h3,{children:`Stylesheets`}),`
 `,D.jsx(t.p,{children:`The compiled CSS files now include the styles for icons, which were previously
 only in the SCSS files. You can remove any separate import of the Badger Icon
