@@ -1,0 +1,19 @@
+import React      from 'react'
+import Example    from '@/page/ExampleSection.jsx'
+import Component  from './Component.jsx'
+import Source     from './Component.jsx?raw'
+
+<Example
+  code="title"
+  Component={Component}
+  Source={Source}
+  undent={2}
+  expand
+>
+  Icons are hidden from screen readers by default, on the basis that they're
+  usually decorative or next to some text that says the same thing.
+
+  If an icon is used by itself then add a `title` to describe it.  It will be
+  announced by screen readers and displayed as a tooltip.  Use `aria-label` or
+  `aria-labelledby` instead if you don't want the tooltip.
+</Example>
