@@ -189,8 +189,8 @@ importers:
         specifier: ^2.0.0
         version: 2.0.0
       '@abw/badger-form':
-        specifier: 2.0.0-alpha-4
-        version: 2.0.0-alpha-4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^2.0.0
+        version: 2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@abw/badger-icon':
         specifier: ^1.1.0
         version: 1.1.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -346,8 +346,8 @@ packages:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
 
-  '@abw/badger-form@2.0.0-alpha-4':
-    resolution: {integrity: sha512-//BWjoe96O8jKbHsItBAFxltlziHtb2PQ3L09oLT7R3cYJEnKnqhOmLOXtgtMwb2jdmmU+TwthVDrmTldNinvg==}
+  '@abw/badger-form@2.0.0':
+    resolution: {integrity: sha512-dv8Y7F9dLWpwhPVcti7H8H/d4NzBpvEpsgTAChBTOb0OTDzmiP0FL6pY9LcegQxrohNld0WHWcAo30KEi6XNKQ==}
     peerDependencies:
       react: ^18.2.0 || ^19.0.0
       react-dom: ^18.2.0 || ^19.0.0
@@ -2936,7 +2936,7 @@ snapshots:
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
 
-  '@abw/badger-form@2.0.0-alpha-4(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@abw/badger-form@2.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@abw/react-model': 1.0.2(react@19.3.1)
       react: 19.3.1

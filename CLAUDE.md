@@ -12,8 +12,6 @@ merged into `master` for 2.0.0, so work now happens on `master`.
   `web/pages/getting-started/upgrading.mdx`.
 - TYPESCRIPT.md holds the notes from the port, including the types audit and
   the remaining open questions.
-- 2.0.0 depends on `@abw/badger-form` 2.0.0-alpha-4. Move to 2.0.0 when it's
-  released.
 
 ## badger-form dependency
 
