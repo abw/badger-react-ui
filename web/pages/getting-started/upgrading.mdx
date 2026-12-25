@@ -1,0 +1,108 @@
+import {
+  BadgerFormLink, FormLink, IconLink, SortableLink, TableLink
+} from '@/site/Links.jsx'
+
+# Upgrading to Version 2
+
+Version 2 is written in TypeScript and ships with complete types. It still
+works in JavaScript, and most code written for version 1 will run without any
+changes. These are the things to look out for.
+
+## Everyone
+
+### `Table`
+
+Some of the <TableLink/> properties have been renamed. If you don't want to
+change your code then import `TableV1`, which has the same properties as the
+version 1 component.
+
+```js
+import { TableV1 as Table } from '@abw/badger-react-ui'
+```
+
+Otherwise you should change these properties.
+
+* `bodyRows` is now `body`
+* `rows` is now `body`, unless you're using `columns`
+* `headRows` is now `head`
+* `footRows` is now `foot`
+* `headings` and `footings` are no longer supported
+
+### `DataTable`
+
+The `onRowClick` handler is now called with the row and its index as two
+arguments, instead of an object containing them.
+
+```jsx
+// version 1
+<DataTable onRowClick={({ row, rowIndex }) => showRow(row)} .../>
+
+// version 2
+<DataTable onRowClick={(row, rowIndex) => showRow(row)} .../>
+```
+
+### `Search`
+
+The `onSearch`, `onLoad` and `onUnload` handlers are passed an object
+containing only the `clear()` and `reset()` functions. In version 1 they were
+passed the whole context object.
+
+### `Range`
+
+Changes to any of the properties are now reflected in the component, instead of
+only the value, limits and step. Calling `setValues()` now calls `onChange`
+once.
+
+### `Sortable`
+
+`MakeSortable` has been replaced by the `useSortable` hook. See
+<SortableLink/> for an example.
+
+### `Icon`
+
+An <IconLink/> that can't be rendered, because the name is wrong for example,
+now shows the `missing` icon and logs an error to the console. It used to throw
+an error. Set `fallback={false}` if you want it to do that.
+
+Icons are now hidden from screen readers unless you give them a `title`,
+`aria-label` or `aria-labelledby`.
+
+### `Form`
+
+The <FormLink/> components now use version 2 of <BadgerFormLink/>.
+The main difference is in what your `onSubmit` handler can return.
+
+* Any status from 200 to 299 is a success. It used to be only 200.
+* 400, 409 and 422 mean that the data was invalid, and the errors are shown
+  against the fields.
+* Any other status, e.g. 403 or 500, is an error for the form as a whole.
+  Previously any status from 400 to 500 could set errors for the fields.
+
+### Stylesheets
+
+The compiled CSS files now include the styles for icons, which were previously
+only in the SCSS files. You can remove any separate import of the Badger Icon
+stylesheet.
+
+## Internal Components
+
+These were exported by version 1 but not documented as something to import, and
+are no longer exported: `DetailsContext`, `DetailsSummary`,
+`DropdownMenuTrigger`, `ModalClose`, `ModalContent`, `ModalFooter`,
+`ModalHeader`, `SelectOption`, `TableColumns`, `dataTableColumnString`,
+`elementBreakpoint`, `elementWidth` and `variants`.
+
+You can still replace the parts of a component by passing it your own, e.g.
+the `Header` or `Footer` of a `Modal`.
+
+## TypeScript Users
+
+* Unknown properties are reported as errors. The `Div`, `Flex` and `Grid`
+  elements are the exception, because they treat them as CSS classes.
+* `ref` is only accepted by `Button`, `Badge` and `Table`.
+
+## Loading the UMD File Directly
+
+The library no longer contains a copy of the modules that it depends on.
+Package managers and bundlers take care of this for you, but if you load the
+UMD file in a web page then you must also load those modules yourself.

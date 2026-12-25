@@ -46,6 +46,12 @@ into your stylesheet.
 @import '@abw/badger-react-ui/styles/badger-react-ui.scss';
 ```
 
+## Upgrading to Version 2
+
+Most code written for version 1 will run without any changes. See the
+[upgrade guide](https://badgerpower.com/badger-react-ui/getting-started/upgrading)
+for the things that have changed.
+
 ## Notes for Maintainers
 
 Check out the repository.

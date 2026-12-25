@@ -4,6 +4,7 @@ const GettingStarted = {
   revealable: true,
   menu: [
     { to: '/getting-started/installation',     text: 'Installation' },
+    { to: '/getting-started/upgrading',        text: 'Upgrading to Version 2' },
   ]
 }
 

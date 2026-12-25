@@ -5,32 +5,15 @@ See README.md for usage, TYPESCRIPT.md for the port, TODO.md for open ideas.
 
 ## Current work
 
-The `ts` branch ports the library from JavaScript to TypeScript, with cleanup.
-It will be a new major release, so some breaking differences are acceptable.
+Version 2 ported the library from JavaScript to TypeScript. The `ts` branch was
+merged into `master` for 2.0.0, so work now happens on `master`.
 
-- Contexts use `@abw/react-model`. The move from `@abw/react-context` is
-  complete and that dependency has been removed.
-- TYPESCRIPT.md holds the component checklist and open questions. Update it as
-  work is completed. Its types audit (2026-12-20) is complete: generics,
-  `Themed()`, slot types, `Size`, and the `*Type` to `*Component` rename.
-- 1.9.9-alpha-19 (badger-form 2.0.0-alpha-2, badger-icon ^1.0.4, the types audit
-  and the website TypeScript sections) was published as `alpha` on 2026-12-20.
-  `pnpm lint` passes. Still to do before v2: look at the docs pages in a
-  browser (Search, Range, Pager, and the new TypeScript sections), and write
-  release notes covering the breaking type renames, `ref` only being accepted
-  on `Button`, `Badge` and `Table`, `onRowClick` of `DataTable` now being called
-  with `(row, rowIndex)` instead of `({ row, rowIndex })` (1.9.9-alpha-20), and
-  UMD users loading dependencies themselves.
-- 1.9.9-alpha-21 makes `Search` generic over the type of its results, which is
-  inferred from `onSearch` and used by `onSelect`, `displayValue` and
-  `displayResult`. `displayResult` can now return a React element (it was typed
-  as returning a string). It was built on 2026-12-20 for the user to publish.
-- 1.9.9-alpha-27 needs badger-icon 1.1.0. `Icon` accepts `title`, `aria-label`,
-  `aria-labelledby` and `fallback`, and its `onClick` is typed as a React event
-  handler. An icon that can't be rendered now shows the `missing` icon and logs
-  an error instead of throwing (`fallback={false}` throws).
-  The compiled `.css` files now include the badger-icon styles, which were
-  previously only in the `.scss` files.
+- The breaking changes from version 1 are listed in the upgrade guide,
+  `web/pages/getting-started/upgrading.mdx`.
+- TYPESCRIPT.md holds the notes from the port, including the types audit and
+  the remaining open questions.
+- 2.0.0 depends on `@abw/badger-form` 2.0.0-alpha-4. Move to 2.0.0 when it's
+  released.
 
 ## badger-form dependency
 
@@ -77,7 +60,7 @@ types as `BadgerFormTypes` and uses `FieldValue` and `FormButtonsProps`.
     pnpm test:watch    # watch mode
     pnpm test:ui       # vitest UI with coverage
     pnpm typecheck     # src, test, web and the Vite configs
-    pnpm lint          # currently fails on `no-explicit-any` errors
+    pnpm lint
     pnpm build         # build:lib, build:docs, build:css
 
 - `vite.config.ts` builds the library and configures tests; `vite.docs.js` is

@@ -1,6 +1,6 @@
 # Notes for Typescript Migration
 
-The `ts` branch is a port from Javascript to Typescript with a cleanup
+The `ts` branch, merged into `master` for version 2.0.0, is a port from Javascript to Typescript with a cleanup
 along the way.
 
 This will form a new major release and some differences between versions
