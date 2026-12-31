@@ -11,3 +11,23 @@ by providing a new component as a property.
     ['Content',   'DetailsContent',   'Renders the content'],
   ]}
 />
+
+A `Summary` component is passed the `summary`, the `toggleOpen` function to open
+and close the details, and `isOpen` to indicate if they're currently open.  Use
+a `<button>`, or an element that works like one, and set `aria-expanded` so that
+it can be used from the keyboard and with a screen reader.
+
+```jsx
+const Summary = ({ summary, isOpen, toggleOpen }) =>
+  <button aria-expanded={isOpen} onClick={toggleOpen}>
+    {summary}
+  </button>
+
+<Details summary="Click to reveal" Summary={Summary}>
+  This is the content that is revealed.
+</Details>
+```
+
+If you set the `native` property then the browser takes care of this.  In that
+case `isOpen` and `toggleOpen` aren't set and the component should render a
+`<summary>` element.

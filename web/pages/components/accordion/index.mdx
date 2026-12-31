@@ -2,6 +2,7 @@ import Accordion  from './_examples/Accordion/index.mdx'
 import Items      from './_examples/items/index.mdx'
 import Radius     from './_examples/radius/index.mdx'
 import Shadow     from './_examples/shadow/index.mdx'
+import { DetailsLink } from '@/site/Links.jsx'
 
 # Accordion
 
@@ -12,3 +13,8 @@ import Shadow     from './_examples/shadow/index.mdx'
 <Items/>
 <Radius/>
 <Shadow/>
+
+## Accessibility
+
+Each item is a <DetailsLink/> component.  Use the `Tab` key to move between the
+summaries, and the `Enter` or `Space` key to open and close one.

@@ -40,6 +40,7 @@ export const DetailsContainer = Context.Consumer<DetailsContainerProps>(
     >
       <Summary
         {...props as DetailsSummaryProps}
+        isOpen={isOpen}
       />
       { Boolean(isOpen) &&
         <Content {...props}/>

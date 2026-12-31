@@ -23,7 +23,7 @@ export type DetailsContainerProps = {
   Summary?: DetailsSummaryComponent,
   Content?: DetailsContentComponent,
 } & DetailsContentProps
-  & Omit<DetailsSummaryProps, 'toggleOpen'>
+  & Omit<DetailsSummaryProps, 'isOpen' | 'toggleOpen'>
 
 export type DetailsContentProps = {
   content?: ReactNode
@@ -45,6 +45,7 @@ export type DetailsContextRenderProps = {
 export type DetailsSummaryProps = {
   summary: ReactNode
   summaryClass?: string
+  isOpen?: boolean      // for aria-expanded, not set for native details
   toggleOpen: OnClick
   detailsSummaryClass?: string
   summarySpanClass?: string

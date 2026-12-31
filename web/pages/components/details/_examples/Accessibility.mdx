@@ -1,0 +1,9 @@
+## Accessibility
+
+The summary has the `button` role.  It can be focussed with the `Tab` key, and
+the `Enter` or `Space` key will open and close the details.  The `aria-expanded`
+attribute tells screen readers if they're open.
+
+It's a `div` instead of a `button` element so that the `summary` can contain any
+other elements.  If it has something in it that can be focussed (e.g. an `input`)
+then any keys pressed there won't open or close the details.
