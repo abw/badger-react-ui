@@ -23,13 +23,17 @@ export type IconsProps = Omit<IconProps, 'name' | 'fallback' | keyof IconLabelPr
   names: string,
 }
 
+// The name of an icon, or an object containing the name and any other properties
+// for the Icon component, e.g. { name: 'phone', color: 'green-50' }
+export type IconNameOrProps = string | IconProps
+
 export type WithIconsProps = {
-  icon?: string
+  icon?: IconNameOrProps
   iconClass?: string
-  iconLeft?: string | false
+  iconLeft?: IconNameOrProps | false
   iconLeftClass?: string
   iconLeftRotate?: number
-  iconRight?: string | false
+  iconRight?: IconNameOrProps | false
   iconRightClass?: string
   iconRightRotate?: number
   spanText?: boolean

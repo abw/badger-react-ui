@@ -2,13 +2,15 @@ import { hasValue, isInteger } from '@abw/badger-utils'
 import { PropsObject } from '../types'
 
 export function rotateStyle(prop: string, value: string | null | undefined, style: PropsObject={}) {
+  // this is a copy so that we don't modify the style we were given
+  const result = { ...style }
   if (hasValue(value)) {
-    style[prop] = isInteger(value)
+    result[prop] = isInteger(value)
       ? `${value}deg`
       : value
   }
-  return Object.keys(style).length
-    ? style
+  return Object.keys(result).length
+    ? result
     : null
 }
 

@@ -8,8 +8,9 @@ export const iconProps = (props: PropsObject, { side='' } = { }): IconProps => {
   const key  = `icon${side}`
   // e.g. icon, iconLeft, iconRight
   const name = props[key]
-  // this may already be an object, otherwise we assume it's the name
-  const pout: PropsObject = isObject(name) ? (name as PropsObject) : { name }
+  // this may already be an object, otherwise we assume it's the name - it's
+  // copied because it belongs to the caller, who may use it again
+  const pout: PropsObject = isObject(name) ? { ...(name as PropsObject) } : { name }
   // look for an additional class in props and add on on-left or on-right
   const className = classes(
     (pout.className as ClassesItem),

@@ -2,6 +2,7 @@ import React      from 'react'
 import Example    from '@/page/ExampleSection.jsx'
 import Component  from './Component.jsx'
 import Source     from './Component.jsx?raw'
+import { WithIconsLink } from '@/web/site/Links.jsx'
 
 <Example
   code="iconRight"
@@ -13,4 +14,7 @@ import Source     from './Component.jsx?raw'
 >
   The `iconRight` property can used to define an icon for the left side of
   the trigger.  The `iconRightClass` can be used to add a CSS class for it.
+
+  It can also be an object containing the `name` and any other properties for
+  the icon, e.g. `{ name: 'user', color: 'green-50' }`.  See <WithIconsLink/>.
 </Example>

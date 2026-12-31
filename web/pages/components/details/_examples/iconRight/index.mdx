@@ -2,6 +2,7 @@ import React      from 'react'
 import Example    from '@/page/ExampleSection.jsx'
 import Component  from './Component'
 import Source     from './Component.tsx?raw'
+import { WithIconsLink } from '@/web/site/Links.jsx'
 
 <Example
   code="iconRight"
@@ -14,4 +15,7 @@ import Source     from './Component.tsx?raw'
   The `iconRight` property can be used to add an icon to the right of the
   summary text.  This will be added in addition to the default icon on the
   left.  If you don't want an icon on the left then set `iconLeft` to `false`.
+
+  It can also be an object containing the `name` and any other properties for
+  the icon, e.g. `{ name: 'user', color: 'green-50' }`.  See <WithIconsLink/>.
 </Example>

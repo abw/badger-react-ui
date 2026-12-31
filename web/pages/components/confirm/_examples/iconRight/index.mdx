@@ -2,6 +2,7 @@ import React      from 'react'
 import Example    from '@/page/ExampleSection.jsx'
 import Component  from './Component'
 import Source     from './Component.tsx?raw'
+import { WithIconsLink } from '@/web/site/Links.jsx'
 
 <Example
   code="iconRight"
@@ -14,4 +15,7 @@ import Source     from './Component.tsx?raw'
   The `iconRight` property can be used to add an icon to the right.  Or
   `iconLeft` can be used to add an icon to the left. Or just an `icon` if you
   want an icon without any text.
+
+  It can also be an object containing the `name` and any other properties for
+  the icon, e.g. `{ name: 'user', color: 'green-50' }`.  See <WithIconsLink/>.
 </Example>

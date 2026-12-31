@@ -48,7 +48,7 @@ export const SortableLink     = MakeCodeLink('/components/sortable', 'Sortable')
 export const SpinnerLink      = MakeCodeLink('/components/spinner', 'Spinner')
 export const DivLink          = MakeCodeLink('/elements/div', 'Div')
 export const FlexLink         = MakeCodeLink('/elements/flex', 'Flex')
-export const WithIconsLink    = MakeCodeLink('/utilities/within-icon', 'WithIcons')
+export const WithIconsLink    = MakeCodeLink('/utilities/with-icons', 'WithIcons')
 
 export const BadgerCSSLink     = ExtLinker('https://badgerpower.com/badger-css/',   'Badger CSS')
 export const BadgerFormLink    = ExtLinker('https://badgerpower.com/badger-form/',  'Badger Form')
