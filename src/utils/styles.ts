@@ -34,7 +34,8 @@ export const extractStyleProps = (
           }
           return style
         },
-        (props.style || { }) as PropsObject,
+        // a copy so that we don't modify the style we were given
+        { ...(props.style as PropsObject | undefined) },
       ),
     ...more
   })

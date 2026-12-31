@@ -106,3 +106,15 @@ test(
     '--prop-one': 'one',
   })
 )
+
+
+test(
+  'extractStyleProps() should not modify the style',
+  () => {
+    const style = { foo: 'bar' }
+    expect(
+      extractStyleProps({ propOne: '--prop-one' }, { propOne: 'one', style })
+    ).toEqual({ foo: 'bar', '--prop-one': 'one' })
+    expect(style).toEqual({ foo: 'bar' })
+  }
+)
