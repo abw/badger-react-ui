@@ -70,3 +70,10 @@ test('should pass extra properties to the List and Item', () => {
   expect(List.mock.calls[0][0]).toMatchObject({ extra: 'yes' })
   expect(List.mock.calls[0][0]).not.toHaveProperty('items')
 })
+
+test('items should have a valid role', () => {
+  const Spread = ({ item, setNodeRef, style, listeners, ...props }: SortableItemProps<Animal>) =>
+    <div ref={setNodeRef} style={style} {...props} {...listeners}>{item.name}</div>
+  render(<Sortable items={animals} setOrder={() => {}} Item={Spread}/>)
+  expect(screen.getByRole('button', { name: 'Badger' })).toHaveAttribute('tabindex', '0')
+})

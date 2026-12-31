@@ -7,5 +7,9 @@ as the `style` property, and a set of `listeners` which should also be added
 to the element.  If you only want it to be dragged by a handle then add a
 `SortableHandle` instead of the `listeners`, as shown below.
 
+It's also passed the attributes that make it work from the keyboard and with
+screen readers, including `role`, which is `button`, and `tabIndex`.  The examples
+add these to the element using `...props`.
+
 It will also receive any other custom properties that you pass to the
 `Sortable` component.

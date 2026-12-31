@@ -25,7 +25,6 @@ export const SortableContent = <T extends SortableDataItem = SortableDataItem>({
             item={item}
             Item={Item}
             {...itemProps}
-            role="drag"
           />
       )}
     </List>
