@@ -19,6 +19,8 @@ export const multiSelectRenderDefaults = {
   selectionClass: 'selection',
   selectionsClass: 'selections',
   unselectIcon: 'cross',
+  unselectClass: 'unselect',
+  unselectLabel: (text: string) => `Remove ${text}`,
   dragIcon: 'move',
   dragIconClass: 'drag-icon',
   dragLabel: (text: string) => `Move ${text}`,

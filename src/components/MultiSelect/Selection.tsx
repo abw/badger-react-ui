@@ -1,5 +1,5 @@
 import Context from './Context'
-import WithIcons from '@/components/Icon/WithIcons'
+import MultiSelectUnselect from './Unselect'
 import { MultiSelectSelectionProps } from './types'
 
 export const MultiSelectSelection = Context.Consumer<
@@ -10,7 +10,6 @@ export const MultiSelectSelection = Context.Consumer<
     displaySelection,
     unselectMultiOption,
     selectionClass,
-    unselectIcon,
     dragHandle
   }) =>
     <div
@@ -18,11 +17,8 @@ export const MultiSelectSelection = Context.Consumer<
       onClick={() => unselectMultiOption(selection)}
     >
       {dragHandle}
-      <WithIcons
-        iconRight={unselectIcon}
-      >
-        {displaySelection(selection)}
-      </WithIcons>
+      {displaySelection(selection)}
+      <MultiSelectUnselect selection={selection}/>
     </div>
 )
 

@@ -9,6 +9,7 @@ import { SelectOption } from '@/src/utils/option'
 export const MultiSelectContent = Context.Consumer(
   ({
     contentClass,
+    contentRef,
     sortable,
     Option=DefaultOption,
     Select=DefaultSelect,
@@ -19,7 +20,7 @@ export const MultiSelectContent = Context.Consumer(
     search,
     select
   }) =>
-    <div className={contentClass}>
+    <div ref={contentRef} className={contentClass}>
       <Select
         search={search}
         options={options}

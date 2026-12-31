@@ -1,7 +1,7 @@
 import { Model } from '@abw/react-model'
 import { MultiSelectProps, MultiSelectRenderProps } from './types'
 import { multiSelectDefaults } from './defaults'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { arraysDiffer, classes, debugFunction, SelectOption } from '@/src/utils'
 import { hasValue, isArray, isFunction } from '@abw/badger-utils'
 
@@ -183,6 +183,9 @@ export const MultiSelectContext = Model<MultiSelectProps, MultiSelectRenderProps
       return unselectMultiOption(option) || selectMultiOption(option)
     }
 
+    // the element around everything, used to move the focus
+    const contentRef = useRef<HTMLDivElement>(null)
+
     const contentClass = classes(
       className,
       multiSelectClass
@@ -200,6 +203,7 @@ export const MultiSelectContext = Model<MultiSelectProps, MultiSelectRenderProps
       onSelect,
       setValuesOrder,
       contentClass,
+      contentRef,
       multiSelectClass
     }
   }

@@ -43,6 +43,10 @@
       border: 1px solid var(--selection-border);
       border-radius: var(--selection-radius);
       padding: var(--selection-padding);
+      .unselect {
+        display: flex;
+        align-items: center;
+      }
       &:hover {
         cursor: pointer;
         color: var(--unselect-color);

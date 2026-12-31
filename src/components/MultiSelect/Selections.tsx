@@ -1,18 +1,20 @@
 import Context  from './Context'
 import MultiSelectSelection from './Selection.js'
+import sortItems from './sortItems'
 
 export const MultiSelectSelections = Context.Consumer(
   ({
     values,
+    optionValue,
     selectionsClass='selections',
     Selection=MultiSelectSelection,
   }) =>
     <div className={selectionsClass}>
-      { values.map(
-        (selection, n) =>
+      { sortItems(values, optionValue).map(
+        ({ id, value }) =>
           <Selection
-            key={n}
-            selection={selection}
+            key={id}
+            selection={value}
           />
       )}
     </div>

@@ -24,6 +24,7 @@ export type MultiSelectRenderProps =
   MultiSelectCommonProps & {
   values: SelectOption[]
   contentClass: string
+  contentRef: React.RefObject<HTMLDivElement | null>
   optionValue: MultiSelectModelDefaults['optionValue']
   optionIsSelected: (option: SelectOption) => boolean,
   onSelect: (option: SelectOption) => void
@@ -56,6 +57,10 @@ export type MultiSelectOptionProps = {
 export type MultiSelectSelectionProps = {
   selection: SelectOption,
   dragHandle?: React.JSX.Element
+}
+
+export type MultiSelectUnselectProps = {
+  selection: SelectOption
 }
 
 export type MultiSelectSortItem = SortableDataItem & {
