@@ -1,126 +1,43 @@
-import SortableItem from './SortableItem'
-import { ReactNode, useState } from 'react'
-import { SortableDataItem, SortableDirections, SortableProps } from './types'
-import {
-  DndContext, closestCenter,
-  KeyboardSensor, PointerSensor,
-  useSensor, useSensors, DragOverlay,
-  DragStartEvent,
-  DragEndEvent,
-} from '@dnd-kit/core'
-import {
-  arrayMove,
-  rectSortingStrategy,
-  SortableContext,
-  sortableKeyboardCoordinates,
-  verticalListSortingStrategy,
-  horizontalListSortingStrategy,
-} from '@dnd-kit/sortable'
-import {
-  restrictToParentElement, restrictToWindowEdges,
-  restrictToVerticalAxis, restrictToHorizontalAxis
-} from '@dnd-kit/modifiers'
+import { ReactNode, useRef, useState } from 'react'
+import SortableContent from './Content'
+import SortableContext from './Context'
+import { SortableDataItem, SortableProps } from './types'
 
-const directions: SortableDirections = {
-  default: {
-    modifiers: [restrictToParentElement],
-    strategy: rectSortingStrategy,
-  },
-  vertical: {
-    modifiers: [restrictToVerticalAxis, restrictToWindowEdges, restrictToParentElement],
-    strategy: verticalListSortingStrategy
-  },
-  horizontal: {
-    modifiers: [restrictToHorizontalAxis, restrictToWindowEdges, restrictToParentElement],
-    strategy: horizontalListSortingStrategy
-  }
-}
+// Separates the properties for the context, those for the content and any
+// extra ones, which are passed on to the List, the Item and the Overlay
+const splitProps = <T extends SortableDataItem>({
+  items, setOrder, List, Item,
+  direction, options, modifiers, strategy, Overlay,
+  ...extra
+}: SortableProps<T>) => ({
+    context: {
+      items, setOrder, direction, options, modifiers, strategy, Overlay,
+      overlayProps: extra
+    },
+    content: { items, List, Item, itemProps: extra }
+  })
 
-export const useSortable = <T extends SortableDataItem = SortableDataItem>({
-  items,
-  setOrder,
-  List=({children}) => children,
-  Item,
-  direction = 'default',
-  options = directions[direction] || directions.default,
-  modifiers = options.modifiers,
-  strategy = options.strategy,
-  Overlay,
-  ...props
-}: SortableProps<T>) => {
-  const Context = ({ children }: { children: ReactNode }) => {
-    const [activeIndex, setActiveIndex] = useState<number|null>(null)
-    const sensors = useSensors(
-      useSensor(PointerSensor),
-      useSensor(KeyboardSensor, {
-        coordinateGetter: sortableKeyboardCoordinates,
-      })
-    )
+export const useSortable = <T extends SortableDataItem = SortableDataItem>(
+  props: SortableProps<T>
+) => {
+  const latest = useRef(props)
+  latest.current = props
 
-    const handleDragStart = (event: DragStartEvent) => {
-      const index = items.findIndex(
-        item => item.id === event.active.id
-      )
-      setActiveIndex(index)
-    }
-
-    const handleDragCancel = () =>
-      setActiveIndex(null)
-
-    const handleDragEnd = (event: DragEndEvent) => {
-      const { active, over } = event
-      if (! over) {
-        return
-      }
-      if (active.id !== over?.id) {
-        const oldIndex = items.findIndex( item => item.id === active.id )
-        const newIndex = items.findIndex( item => item.id === over.id )
-        items[oldIndex].moved = true
-        setOrder(arrayMove(items, oldIndex, newIndex))
-      }
-      setActiveIndex(null)
-    }
-
-    return (
-      <DndContext
-        sensors={sensors}
-        collisionDetection={closestCenter}
-        onDragStart={handleDragStart}
-        onDragCancel={handleDragCancel}
-        onDragEnd={handleDragEnd}
-        modifiers={modifiers}
-      >
-        <SortableContext
-          items={items}
-          strategy={strategy}
-        >
+  // The components are only created once.  If there were new ones for each
+  // render then React would discard all the items and create them again, and
+  // they would lose the focus and any state.  So they read the latest
+  // properties, and are rendered again whenever the caller is.
+  const [components] = useState(
+    () => ({
+      Context: ({ children }: { children: ReactNode }) =>
+        <SortableContext<T> {...splitProps(latest.current).context}>
           { children }
-        </SortableContext>
-        { Overlay && activeIndex &&
-        <DragOverlay>
-          <Overlay index={activeIndex} {...props}/>
-        </DragOverlay>
-        }
-      </DndContext>
-    )
-  }
-
-  const Content = () =>
-    <List {...props}>
-      { items.map(
-        item =>
-          <SortableItem<T>
-            key={item.id}
-            id={item.id}
-            item={item}
-            Item={Item}
-            {...props}
-            role="drag"
-          />
-      )}
-    </List>
-
-  return { Context, Content }
+        </SortableContext>,
+      Content: () =>
+        <SortableContent<T> {...splitProps(latest.current).content}/>
+    })
+  )
+  return components
 }
 
 export default useSortable

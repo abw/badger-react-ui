@@ -22,6 +22,18 @@ import SetOrder     from './_examples/setOrder.mdx'
 <Horizontal/>
 <UseSortable/>
 
+## Focus and State
+
+The items keep the focus and any state they have (e.g. what's been typed into an
+`input`) when `items` or any other properties change.  For this to work the
+`Item` component must be the same one each time, so define it outside of the
+component that uses it, or with `useMemo()`.  If it's defined inside, as it is
+in the examples above to keep them short, then React sees a new component each
+time and creates all the items again.
+
+Any extra properties that you add are passed on to `Item`, so an item can have
+a button that calls a function of yours.
+
 ## Typescript Notes
 
 The above examples are written in Typescript.  If you're using plain old
