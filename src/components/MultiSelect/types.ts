@@ -24,6 +24,7 @@ export type MultiSelectRenderProps =
   MultiSelectCommonProps & {
   values: SelectOption[]
   contentClass: string
+  optionValue: MultiSelectModelDefaults['optionValue']
   optionIsSelected: (option: SelectOption) => boolean,
   onSelect: (option: SelectOption) => void
   selectMultiOption: (option: SelectOption) => boolean

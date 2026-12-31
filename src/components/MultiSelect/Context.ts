@@ -193,6 +193,7 @@ export const MultiSelectContext = Model<MultiSelectProps, MultiSelectRenderProps
       ...props,
       options,
       values,
+      optionValue,
       optionIsSelected,
       selectMultiOption,
       unselectMultiOption,
