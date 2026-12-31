@@ -1,5 +1,6 @@
 import { CSS } from '@dnd-kit/utilities'
 import { useSortable } from '@dnd-kit/sortable'
+import SortableHandleContext from './HandleContext'
 import { SortableDataItem, SortableItemWrapperProps } from './types'
 
 export const SortableItem = <
@@ -14,6 +15,7 @@ export const SortableItem = <
     attributes,
     listeners,
     setNodeRef,
+    setActivatorNodeRef,
     transform,
     transition,
   } = useSortable({id})
@@ -22,14 +24,18 @@ export const SortableItem = <
     transition,
   }
   return (
-    <Item
-      item={item}
-      setNodeRef={setNodeRef}
-      style={style}
-      listeners={listeners}
-      {...attributes}
-      {...props}
-    />
+    <SortableHandleContext.Provider
+      value={{ attributes, listeners, setActivatorNodeRef }}
+    >
+      <Item
+        item={item}
+        setNodeRef={setNodeRef}
+        style={style}
+        listeners={listeners}
+        {...attributes}
+        {...props}
+      />
+    </SortableHandleContext.Provider>
   )
 }
 

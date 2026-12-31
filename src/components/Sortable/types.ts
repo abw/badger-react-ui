@@ -1,5 +1,5 @@
 import { SortingStrategy } from '@dnd-kit/sortable'
-import { PropsWithChildren } from 'react'
+import { ComponentPropsWithoutRef, PropsWithChildren } from 'react'
 import { SyntheticListenerMap } from '@dnd-kit/core/dist/hooks/utilities'
 import { DraggableAttributes, Modifier, UniqueIdentifier } from '@dnd-kit/core'
 
@@ -46,6 +46,16 @@ export type SortableItemWrapperProps<
   item: T
   Item: SortableItemComponent<T>
   [key:string]: unknown
+}
+
+export type SortableHandleContextValue = {
+  attributes: DraggableAttributes
+  listeners?: SyntheticListenerMap
+  setActivatorNodeRef: (node: HTMLElement | null) => void
+}
+
+export type SortableHandleProps = ComponentPropsWithoutRef<'div'> & {
+  handleClass?: string
 }
 
 export type SortableOverlayProps = {

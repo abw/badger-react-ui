@@ -1,0 +1,19 @@
+import React      from 'react'
+import Example    from '@/page/ExampleSection.jsx'
+import Component  from './Component'
+import Source     from './Component.tsx?raw'
+
+<Example
+  code="SortableHandle"
+  Component={Component}
+  Source={Source}
+>
+  In the examples above you can drag an item by any part of it.  If you only
+  want it to be dragged by a handle then put a `SortableHandle` inside the
+  `Item`.  You should do this if the item has anything else in it that can be
+  focussed, e.g. a button or a checkbox.
+
+  The handle is the part that has the focus, so don't add the `listeners` or any
+  of the other properties (`...props` in the examples above) to the item itself.
+  Add an `aria-label` to describe it for screen readers.
+</Example>

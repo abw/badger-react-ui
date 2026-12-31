@@ -43,6 +43,24 @@ import DescTable   from '@/web/site/DescTable.jsx'
 <Pager/>
 <StorageKey/>
 
+## Columns Menu
+
+The `Columns` menu has a checkbox to show or hide each column and a handle to
+drag it into a different order.  To use the keyboard, focus the handle with the
+`Tab` key, press `Space` or `Enter` to pick it up, the up and down arrow keys to
+move it and `Space` or `Enter` to drop it, or `Escape` to put it back.
+
+These properties can be used to change the text in the menu.
+
+<DescTable
+  items={[
+    ['columnsText',      'The text for the button that opens the menu.'],
+    ['columnsHelpClick', 'The help text for the checkboxes.'],
+    ['columnsHelpDrag',  'The help text for the handles.'],
+    ['columnsDragLabel', 'A function returning the label for a handle, for screen readers.  It is passed the column heading, and returns `Move` followed by the heading by default.'],
+  ]}
+/>
+
 ## Column Properties
 
 <Type/>

@@ -1,21 +1,20 @@
 import Checkbox from '@/components/Checkbox/Checkbox'
 import Icon from '@/components/Icon/Icon'
-import { SortableItemProps } from '@/components/Sortable'
+import { SortableHandle, SortableItemProps } from '@/components/Sortable'
 import { DataTableSortColumnExtraProps, DataTableSortItem } from '../types'
 
 const DataTableColumn = ({
   item,
   setNodeRef,
   style,
-  listeners,
   toggleVisibleColumn,
   isVisible,
-  ...props
+  dragLabel
 }: SortableItemProps<DataTableSortItem> & DataTableSortColumnExtraProps) =>
   <div
-    ref={setNodeRef} style={style}
+    ref={setNodeRef}
+    style={style}
     className={`sortable item flex middle outline pad-v-none pad-h-1 border mar-b-2 ${item.moved ? 'moved' : ''}`}
-    {...props}
   >
     <Checkbox
       className="fluid flex middle no-focus"
@@ -24,12 +23,12 @@ const DataTableColumn = ({
       onChange={() => toggleVisibleColumn(String(item.id))}
       text={item.heading}
     />
-    <div
-      {...listeners}
+    <SortableHandle
       className="pad-h-2"
+      aria-label={dragLabel(item.heading)}
     >
       <Icon name="drag" className="drag-handle"/>
-    </div>
+    </SortableHandle>
   </div>
 
 export default DataTableColumn

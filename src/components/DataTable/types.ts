@@ -173,6 +173,7 @@ export type DataTableSortItem = SortableDataItem & {
 export type DataTableSortColumnExtraProps =  {
   toggleVisibleColumn: (column: string) => void
   isVisible: Record<string, boolean>
+  dragLabel: (heading: string) => string
 }
 
 export type DataTableHeadingProps = {

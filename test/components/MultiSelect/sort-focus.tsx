@@ -5,18 +5,21 @@ import { MultiSelect } from '@/src/index'
 const items = (container: HTMLElement) =>
   [...container.querySelectorAll<HTMLElement>('.selections .sortable.item')]
 
+const handle = (item: HTMLElement) =>
+  item.querySelector<HTMLElement>('.sortable-handle')
+
 test('sortable selections should keep the focus when another is removed', async () => {
   const values = ['Cat', 'Dog']
   const { container } = render(
     <MultiSelect options={['Ant', 'Cat', 'Dog']} values={values} sortable/>
   )
   const [cat, dog] = items(container)
-  dog.focus()
+  handle(dog)?.focus()
   // a click from a script, which doesn't move the focus
   screen.getByText('Cat').click()
   await expect.poll(() => cat.isConnected).toBe(false)
   expect(items(container)).toEqual([dog])
-  expect(dog).toHaveFocus()
+  expect(handle(dog)).toHaveFocus()
 })
 
 test('sortable selections can have the same value twice', () => {

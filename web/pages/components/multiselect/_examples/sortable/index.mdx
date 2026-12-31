@@ -10,4 +10,12 @@ import Source     from './Component.jsx?raw'
   highlightLines="8"
 >
   The `sortable` property can be set to make the selected items sortable.
+
+  Each one has a handle to drag it by.  To use the keyboard, focus the handle with
+  the `Tab` key, press `Space` or `Enter` to pick it up, the arrow keys to move it
+  and `Space` or `Enter` to drop it, or `Escape` to put it back.
+
+  The handles are labelled for screen readers, e.g. `Move Brenda Badger`.  Use the
+  `dragLabel` property to change this.  It's a function which is passed the text
+  for the item, e.g. ``dragLabel={text => `Reorder ${text}`}``.
 </Example>

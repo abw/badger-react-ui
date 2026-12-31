@@ -21,6 +21,7 @@ export const multiSelectRenderDefaults = {
   unselectIcon: 'cross',
   dragIcon: 'move',
   dragIconClass: 'drag-icon',
+  dragLabel: (text: string) => `Move ${text}`,
   // unselectedIcon,
   // displayOption=defaultRenderer('displayOption'),
 }

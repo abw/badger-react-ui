@@ -45,6 +45,7 @@ export const dataTableRenderDefaults = {
   columnsText: 'Columns',
   columnsHelpClick: 'Click checkbox to show/hide.',
   columnsHelpDrag: 'Drag handle to order.',
+  columnsDragLabel: (heading: string) => `Move ${heading}`,
   tableClass: 'celled striped',
   selectableClass: DATATABLE_SELECTABLE_CLASS,
   scrollXClass: SCROLL_X,

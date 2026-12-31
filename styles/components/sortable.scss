@@ -47,6 +47,8 @@ $sortable-moving-bg-color:   mix($white, $sortable-moving-color, 95%) !default;
     color: var(--sortable-moved-color);
     background-color: var(--sortable-moved-background);
   }
+  // the item is either dragged by a handle inside it or it's all draggable
+  &:has(.sortable-handle[aria-pressed='true']),
   &[aria-pressed='true'] {
     --border-color: var(--sortable-moving-border);
     color: var(--sortable-moving-color);
@@ -102,6 +104,7 @@ table.sortable {
     }
   }
 }
+.sortable.item:has(.sortable-handle[aria-pressed='true']),
 .sortable.item[aria-pressed='true'] {
   td, th {
     --border-color: var(--sortable-moving-border);

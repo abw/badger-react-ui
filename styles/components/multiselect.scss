@@ -63,6 +63,7 @@
       background-color: var(--sortable-background);
       border-color: var(--sortable-border);
     }
+    .sortable.item .selection:has(.sortable-handle[aria-pressed='true']),
     .sortable.item[aria-pressed='true'] .selection,
     .sortable.item[aria-pressed='true'] .selection:has(.drag-icon:hover) {
       color: var(--sorting-color);

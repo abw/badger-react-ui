@@ -9,12 +9,13 @@ import { SortableItemProps } from '../../Sortable'
 export const DataTableColumnItem = (
   props: SortableItemProps<DataTableSortItem>
 ) => {
-  const { visibleColumns, toggleVisibleColumn } = useDataTable()
+  const { visibleColumns, toggleVisibleColumn, columnsDragLabel } = useDataTable()
   return (
     <Column
       {...props}
       isVisible={splitHash(visibleColumns) as Record<string, boolean>}
       toggleVisibleColumn={toggleVisibleColumn}
+      dragLabel={columnsDragLabel}
     />
   )
 }
