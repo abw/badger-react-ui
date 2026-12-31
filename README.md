@@ -52,6 +52,9 @@ Most code written for version 1 will run without any changes. See the
 [upgrade guide](https://badgerpower.com/badger-react-ui/getting-started/upgrading)
 for the things that have changed.
 
+The [release notes](https://badgerpower.com/badger-react-ui/getting-started/release-notes)
+list the changes in each version.
+
 ## Notes for Maintainers
 
 Check out the repository.

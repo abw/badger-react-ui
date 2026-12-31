@@ -1,0 +1,72 @@
+import {
+  AccordionLink, BadgerCSSLink, ButtonLink, DataTableLink, DetailsLink, MultiSelectLink,
+  RangeLink, SortableLink, WithIconsLink
+} from '@/site/Links.jsx'
+import { Link } from '@abw/badger-website'
+
+# Release Notes
+
+## Version 2.1.0
+
+31st December 2026
+
+This release is mostly about making components work from the keyboard and with
+screen readers.
+
+### Things to Check
+
+* If you have CSS that uses `.sortable.item[aria-pressed='true']` to style an item
+  being dragged in the <DataTableLink/> columns menu or a sortable
+  <MultiSelectLink/>, then change it to
+  `.sortable.item:has(.sortable-handle[aria-pressed='true'])`. The attribute is
+  now on the drag handle.
+* An `Item` for <SortableLink/> that adds `...props` to its element now has the
+  `button` role. It used to be `drag`, which isn't a valid role.
+
+### New Features
+
+* The summaries in <DetailsLink/> and <AccordionLink/> can be focussed, and opened
+  and closed with the `Enter` and `Space` keys. Screen readers are told if they're
+  open. A custom `Summary` component is passed `isOpen` so that it can do the same.
+* The drag handles in the <DataTableLink/> columns menu and a sortable
+  <MultiSelectLink/> can be used from the keyboard.
+* The selections in a <MultiSelectLink/> can be removed from the keyboard.
+* The new `SortableHandle` component adds a drag handle to the items in
+  a <SortableLink/>.
+* The labels for screen readers can be changed with the new `columnsDragLabel`
+  property for <DataTableLink/>, and `dragLabel` and `unselectLabel`
+  for <MultiSelectLink/>.
+
+### Bug Fixes
+
+* The types for `icon`, `iconLeft` and `iconRight` now allow an object as well as
+  a string, in <WithIconsLink/> and the components that use it, e.g. <ButtonLink/>.
+* An icon passed as an object is no longer modified. The CSS class was added to it
+  again each time it was rendered.
+* A `style` object passed to <RangeLink/> is no longer modified.
+
+### Dependencies
+
+* Updated <BadgerCSSLink/> to 2.0.1. This fixes the layout of a dialog inside an
+  alert, and of items that span more than one column in a stacked grid.
+
+## Version 2.0.1
+
+31st December 2026
+
+### Bug Fixes
+
+* The items in a <SortableLink/> keep the focus, and any state they have, when they
+  change. This also applies to the <DataTableLink/> columns menu and a sortable
+  <MultiSelectLink/>.
+* The `Overlay` for a <SortableLink/> is now displayed when dragging the first item,
+  and is removed if an item is dropped outside the list.
+
+## Version 2.0.0
+
+25th December 2026
+
+The library is now written in TypeScript and ships with complete types. Most code
+written for version 1 will run without any changes.
+See <Link to="/getting-started/upgrading" text="Upgrading to Version 2"/> for
+the things that have changed.
